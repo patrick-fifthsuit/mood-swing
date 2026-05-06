@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mood Swing — Your Couch</title>
+<meta name="description" content="Tattoos that come to you. Your living room. Your backyard. Your hotel. Your party.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:ital,wdth,wght@0,75..150,100..900;1,75..150,100..900&family=Karla:ital,wght@0,200..800;1,200..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/*
+  CONCEPT: YOUR COUCH
+  Thesis: "Every section answers 'but where?' — your living room, your backyard,
+  your hotel, your party. The location IS the feature."
+
+  This is the concept that leans hardest into what makes mobile tattoo DIFFERENT.
+  Not the artists (The Roster covers that). Not the process (The Setup covers that).
+  The PLACE. The radical thing is WHERE it happens.
+
+  Architecture: full-bleed location images as section backgrounds. Each major section
+  is a different location — living room, backyard, hotel, event. The user scrolls
+  through places where they could get tattooed. The content lives ON the location.
+
+  Typography: Anybody (variable width) — the width axis stretches like the concept
+  stretches across locations. Wide for heroes, condensed for details.
+  Karla body — warm, humanist, approachable for first-timers.
+
+  Palette: warm dark (umber/coffee) with peach-amber accent. The warmth of domestic
+  spaces — this isn't a clinical studio, it's your home lit up for a session.
+*/
+:root {
+  --ink:       #0D0D0F;
+  --needle:    #1A1A1E;
+  --wrap:      #2A2420;
+  --steel:     #6B6B6B;
+  --skin:      #F0E6DC;
+  --flash:     #C9A84C;
+  --flash-glow:#E0C679;
+  --bruise:    #4A3B5E;
+  --saline:    #E8F0E8;
+
+  --display: 'Anybody', sans-serif;
+  --body:    'Karla', -apple-system, sans-serif;
+  --mono:    'JetBrains Mono', monospace;
+
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  --gutter: 48px;
+  --max: 1280px;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body {
+  background: var(--ink);
+  color: var(--skin);
+  font-family: var(--body);
+  font-size: 16.5px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+::selection { background: var(--flash); color: var(--ink); }
+a { color: inherit; text-decoration: none; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+@media (max-width: 560px) { :root { --gutter: 20px; } }
+
+/* ═══ NAV ═══ */
+header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(13,13,15,0.9);
+  backdrop-filter: blur(12px);
+  padding: 18px 0;
+  border-bottom: 1px solid var(--needle);
+}
+header .wrap { display: flex; align-items: center; justify-content: space-between; }
+.wm {
+  font-family: var(--display);
+  font-size: 22px; font-weight: 600;
+  font-variation-settings: "wdth" 110;
+  letter-spacing: -0.01em;
+}
+.wm .m { color: var(--flash); }
+nav a {
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.06em; color: var(--steel);
+  transition: color 0.15s;
+}
+nav a:hover { color: var(--flash); }
+nav { display: flex; gap: 24px; align-items: center; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 22px; border-radius: 999px;
+  font-family: var(--mono); font-size: 12px;
+  letter-spacing: 0.04em; font-weight: 500;
+  transition: all 0.15s;
+}
+.btn-peach { background: var(--flash); color: var(--ink); }
+.btn-peach:hover { background: var(--flash-glow); transform: translateY(-1px); }
+.btn-ghost { border: 1px solid var(--needle); color: var(--skin); }
+.btn-ghost:hover { border-color: var(--flash); color: var(--flash); }
+@media (max-width: 720px) { nav a:not(.btn) { display: none; } }
+
+/* ═══ HERO — Full-bleed couch session image ═══ */
+.hero {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  align-items: end;
+  padding-bottom: 80px;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+}
+.hero-bg img {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+}
+.hero-bg::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(
+    to top,
+    var(--ink) 0%,
+    rgba(13,13,15,0.65) 35%,
+    rgba(13,13,15,0.25) 100%
+  );
+}
+.hero-content {
+  position: relative; z-index: 1;
+  padding: 0 var(--gutter);
+  max-width: var(--max);
+  margin: 0 auto;
+  width: 100%;
+}
+.hero .tag {
+  font-family: var(--mono);
+  font-size: 10px; letter-spacing: 0.2em;
+  color: var(--flash); text-transform: uppercase;
+  margin-bottom: 24px;
+  display: flex; align-items: center; gap: 12px;
+}
+.hero .tag::before {
+  content: ''; width: 24px; height: 1px;
+  background: var(--flash);
+}
+.hero h1 {
+  font-family: var(--display);
+  font-size: clamp(44px, 7vw, 88px);
+  font-weight: 700; line-height: 0.92;
+  font-variation-settings: "wdth" 125;
+  letter-spacing: -0.03em;
+  max-width: 14ch;
+}
+.hero h1 em {
+  font-style: italic; color: var(--flash);
+  font-weight: 400; font-variation-settings: "wdth" 85;
+}
+.hero p {
+  margin-top: 24px;
+  font-size: 18px; color: rgba(240,230,220,0.8);
+  max-width: 42ch; line-height: 1.5;
+}
+.hero .ctas { margin-top: 36px; display: flex; gap: 12px; }
+
+/* ═══ LOCATION SECTIONS — each is a different "where" ═══ */
+/*
+  The architectural idea: you scroll through LOCATIONS.
+  Each location section has a background image and overlaid content.
+  The user experiences: living room → backyard → hotel → event space.
+  This IS the site's narrative: "Where do you want to get inked?"
+*/
+.location {
+  position: relative;
+  padding: 120px 0;
+  overflow: hidden;
+  border-bottom: 1px solid var(--needle);
+}
+.location .loc-bg {
+  position: absolute; inset: 0;
+}
+.location .loc-bg img {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+}
+.location .loc-bg::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: rgba(13,13,15,0.72);
+}
+.location .loc-content {
+  position: relative; z-index: 1;
+}
+.location .loc-label {
+  font-family: var(--mono);
+  font-size: 10px; letter-spacing: 0.18em;
+  color: var(--flash); text-transform: uppercase;
+  margin-bottom: 20px;
+  display: flex; align-items: center; gap: 12px;
+}
+.location .loc-label::before {
+  content: ''; width: 16px; height: 1px;
+  background: var(--flash);
+}
+.location h2 {
+  font-family: var(--display);
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 700; line-height: 0.95;
+  font-variation-settings: "wdth" 120;
+  letter-spacing: -0.025em;
+  margin-bottom: 18px;
+  max-width: 18ch;
+}
+.location h2 em {
+  font-style: italic; color: var(--flash);
+  font-weight: 400; font-variation-settings: "wdth" 85;
+}
+.location p.loc-desc {
+  font-size: 17px; color: rgba(240,230,220,0.78);
+  max-width: 48ch; line-height: 1.55;
+  margin-bottom: 28px;
+}
+.location .loc-features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.location .loc-feat {
+  padding: 20px;
+  background: rgba(26,26,30,0.6);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(240,230,220,0.1);
+  border-radius: var(--r-md);
+}
+.location .loc-feat h4 {
+  font-family: var(--display);
+  font-size: 16px; font-weight: 600;
+  font-variation-settings: "wdth" 110;
+  margin-bottom: 6px;
+}
+.location .loc-feat p {
+  font-size: 13px; color: var(--steel); line-height: 1.5;
+}
+@media (max-width: 820px) {
+  .location .loc-features { grid-template-columns: 1fr; }
+}
+
+/* ═══ STANDARD SECTIONS (pricing, cta) ═══ */
+section.band {
+  padding: 96px 0;
+  border-bottom: 1px solid var(--needle);
+}
+.section-label {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.18em; color: var(--flash);
+  text-transform: uppercase; margin-bottom: 20px;
+  display: flex; align-items: center; gap: 12px;
+}
+.section-label::before {
+  content: ''; width: 16px; height: 1px; background: var(--flash);
+}
+h2.section-title {
+  font-family: var(--display);
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 700; line-height: 1;
+  font-variation-settings: "wdth" 110;
+  letter-spacing: -0.025em;
+  margin-bottom: 16px; max-width: 20ch;
+}
+h2.section-title em {
+  font-style: italic; color: var(--flash);
+  font-weight: 400; font-variation-settings: "wdth" 85;
+}
+p.section-desc {
+  font-size: 16px; color: var(--steel);
+  max-width: 56ch; line-height: 1.55;
+  margin-bottom: 40px;
+}
+
+/* Pricing tiers — pill-shaped buttons, warm palette */
+.tiers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.tier {
+  background: var(--needle);
+  border: 1px solid var(--wrap);
+  border-radius: var(--r-lg);
+  padding: 32px 24px 24px;
+  display: flex; flex-direction: column; gap: 16px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.tier:hover { border-color: var(--flash); }
+.tier.hot {
+  background: var(--flash);
+  color: var(--ink);
+  border-color: var(--flash);
+  transform: translateY(-6px);
+}
+.tier .t-label {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--steel);
+}
+.tier.hot .t-label { color: var(--wrap); }
+.tier .t-name {
+  font-family: var(--display); font-size: 28px;
+  font-weight: 700; font-variation-settings: "wdth" 110;
+  letter-spacing: -0.02em;
+}
+.tier.hot .t-name { color: var(--ink); }
+.tier .t-price {
+  font-family: var(--display); font-size: 32px;
+  font-weight: 600; color: var(--flash);
+  font-variation-settings: "wdth" 100;
+}
+.tier.hot .t-price { color: var(--ink); }
+.tier .t-price small {
+  font-family: var(--mono); font-size: 12px;
+  color: var(--steel); margin-left: 4px;
+}
+.tier.hot .t-price small { color: rgba(13,13,15,0.5); }
+.tier p { font-size: 14px; color: var(--steel); line-height: 1.5; min-height: 3.5em; }
+.tier.hot p { color: rgba(13,13,15,0.7); }
+.tier ul {
+  list-style: none; padding: 0;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.tier ul li {
+  font-size: 13px; display: flex; gap: 10px; align-items: start;
+}
+.tier ul li::before {
+  content: '—'; color: var(--flash); font-family: var(--mono); flex-shrink: 0;
+}
+.tier.hot ul li::before { color: var(--wrap); }
+.tier .t-cta {
+  margin-top: auto; padding-top: 14px;
+  border-top: 1px solid var(--wrap);
+}
+.tier.hot .t-cta { border-color: rgba(13,13,15,0.15); }
+.tier .t-cta a {
+  display: block; text-align: center;
+  padding: 11px; border-radius: 999px;
+  border: 1px solid var(--wrap);
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.06em; color: var(--flash);
+  transition: all 0.15s;
+}
+.tier .t-cta a:hover {
+  background: var(--flash); color: var(--ink); border-color: var(--flash);
+}
+.tier.hot .t-cta a {
+  background: var(--ink); color: var(--flash); border-color: var(--ink);
+}
+@media (max-width: 820px) {
+  .tiers { grid-template-columns: 1fr; }
+  .tier.hot { transform: none; }
+}
+
+/* How it works — horizontal numbered strip */
+.how-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border: 1px solid var(--needle);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  background: var(--needle);
+}
+.how-step {
+  padding: 36px 28px;
+  border-right: 1px solid var(--wrap);
+  display: flex; flex-direction: column; gap: 14px;
+}
+.how-step:last-child { border-right: none; }
+.how-step .hs-num {
+  font-family: var(--display);
+  font-size: 48px; font-weight: 200;
+  color: var(--flash);
+  font-variation-settings: "wdth" 75;
+  line-height: 1;
+}
+.how-step h3 {
+  font-family: var(--display);
+  font-size: 22px; font-weight: 600;
+  font-variation-settings: "wdth" 110;
+}
+.how-step p { font-size: 14px; color: var(--steel); line-height: 1.55; }
+@media (max-width: 820px) {
+  .how-strip { grid-template-columns: 1fr; }
+  .how-step { border-right: none; border-bottom: 1px solid var(--wrap); }
+  .how-step:last-child { border-bottom: none; }
+}
+
+/* CTA */
+.final-cta {
+  padding: 140px 0;
+  text-align: center;
+  border-bottom: none;
+}
+.final-cta h2 {
+  margin: 0 auto 20px;
+  text-align: center;
+  font-family: var(--display);
+  font-size: clamp(40px, 6vw, 72px);
+  font-weight: 700;
+  font-variation-settings: "wdth" 120;
+}
+.final-cta p {
+  color: var(--steel); font-size: 17px;
+  max-width: 44ch; margin: 0 auto 36px;
+}
+
+/* Footer */
+footer {
+  background: var(--needle);
+  padding: 48px 0 32px;
+  border-top: 1px solid var(--wrap);
+}
+footer .wrap {
+  display: flex; justify-content: space-between;
+  flex-wrap: wrap; gap: 24px;
+}
+footer .f-brand p {
+  font-size: 14px; color: var(--steel);
+  max-width: 36ch; margin-top: 12px; line-height: 1.5;
+}
+footer .f-links {
+  display: flex; gap: 40px;
+}
+footer .f-links div {
+  display: flex; flex-direction: column; gap: 8px;
+}
+footer .f-links h4 {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.12em; color: var(--flash);
+  text-transform: uppercase; margin-bottom: 4px;
+}
+footer .f-links a {
+  font-family: var(--mono); font-size: 11px;
+  color: var(--steel); letter-spacing: 0.04em;
+}
+footer .f-links a:hover { color: var(--flash); }
+footer .f-fine {
+  margin-top: 32px; padding-top: 16px;
+  border-top: 1px solid var(--wrap);
+  display: flex; justify-content: space-between;
+  flex-wrap: wrap; gap: 16px;
+  font-family: var(--mono); font-size: 10px;
+  color: var(--steel);
+}
+@media (max-width: 720px) {
+  footer .wrap { flex-direction: column; }
+  footer .f-links { flex-direction: column; gap: 20px; }
+}
+
+.proto-tag {
+  position: fixed; bottom: 16px; left: 16px;
+  background: var(--ink); color: var(--flash);
+  font-family: var(--mono); font-size: 10px;
+  padding: 7px 11px; border-radius: var(--r-sm);
+  letter-spacing: 0.08em; z-index: 100;
+  border: 1px solid var(--flash);
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="/" class="wm"><span class="m">mood</span>swing</a>
+    <nav>
+      <a href="#how">How It Works</a>
+      <a href="#where">Where</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#book" class="btn btn-peach">Book Now</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ═══ HERO — Couch session, full-bleed ═══ -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="/images/gen/couch-session-warm.webp" alt="Tattoo session on a living room couch">
+  </div>
+  <div class="hero-content">
+    <div class="tag">Mobile Tattoo Studio</div>
+    <h1>Your living room is the new <em>studio.</em></h1>
+    <p>Mood Swing sends vetted tattoo artists to wherever you are. Same medical-grade equipment. Same studio-quality ink. Your space, your session, your terms.</p>
+    <div class="ctas">
+      <a href="#book" class="btn btn-peach">Get Inked →</a>
+      <a href="#how" class="btn btn-ghost">How It Works</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ HOW IT WORKS ═══ -->
+<section class="band" id="how">
+  <div class="wrap">
+    <div class="section-label">How it works</div>
+    <h2 class="section-title">Three steps. <em>Fresh ink.</em></h2>
+    <p class="section-desc">From your phone to your couch in under a week.</p>
+
+    <div class="how-strip">
+      <div class="how-step">
+        <div class="hs-num">01</div>
+        <h3>Book</h3>
+        <p>Pick your style, size, and placement. Upload references. Choose your artist or let us match you. Enter your address.</p>
+      </div>
+      <div class="how-step">
+        <div class="hs-num">02</div>
+        <h3>Match</h3>
+        <p>Your artist reviews the brief, sends a custom design, and confirms a date. Everything is locked in before they arrive.</p>
+      </div>
+      <div class="how-step">
+        <div class="hs-num">03</div>
+        <h3>Ink</h3>
+        <p>A full mobile studio arrives at YOUR door. 20-minute setup. Your session. Aftercare kit included. We leave it cleaner than we found it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ LOCATION 1: YOUR LIVING ROOM ═══ -->
+<div class="location" id="where">
+  <div class="loc-bg">
+    <img src="/images/gen/couch-session-warm.webp" alt="Living room tattoo session">
+  </div>
+  <div class="wrap loc-content">
+    <div class="loc-label">Your living room</div>
+    <h2>The most comfortable seat <em>in the house.</em></h2>
+    <p class="loc-desc">No fluorescent lights. No waiting room magazines. No parking lot walk of shame. Just your couch, your music, your snacks, and an artist who sets up a full studio in the corner of your living room.</p>
+    <div class="loc-features">
+      <div class="loc-feat"><h4>Your playlist</h4><p>Your speakers, your Spotify queue. The session sounds like you.</p></div>
+      <div class="loc-feat"><h4>Your people</h4><p>Friends can watch, or you can be alone. Nobody walking past staring.</p></div>
+      <div class="loc-feat"><h4>Your comfort</h4><p>Professional chair brought in, but your fridge is ten feet away. Breaks whenever you want.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ LOCATION 2: YOUR BACKYARD ═══ -->
+<div class="location">
+  <div class="loc-bg">
+    <img src="/images/gen/party-group-backyard.webp" alt="Backyard tattoo party">
+  </div>
+  <div class="wrap loc-content">
+    <div class="loc-label">Your backyard</div>
+    <h2>Golden hour ink <em>under string lights.</em></h2>
+    <p class="loc-desc">The best tattoo parties happen outside. We bring the full rig to your patio, deck, or yard. Friends watch. Someone's grilling. Everyone gets matching ink by sundown.</p>
+    <div class="loc-features">
+      <div class="loc-feat"><h4>Group sessions</h4><p>3+ people, one location. Matching tattoos, complementary pieces, or everyone does their own thing.</p></div>
+      <div class="loc-feat"><h4>Party package</h4><p>Bachelor/ette, birthdays, friendsgivings. We set up one or multiple stations depending on headcount.</p></div>
+      <div class="loc-feat"><h4>Weather-ready</h4><p>Pop-up canopy included for outdoor sessions. Rain or shine, we've got cover.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ LOCATION 3: YOUR HOTEL ═══ -->
+<div class="location">
+  <div class="loc-bg">
+    <img src="/images/gen/artist-kit-packed.webp" alt="Mobile tattoo kit">
+  </div>
+  <div class="wrap loc-content">
+    <div class="loc-label">Your hotel</div>
+    <h2>Vacation ink. <em>No regrets.</em></h2>
+    <p class="loc-desc">Traveling and want to commemorate the trip? We come to your hotel suite, Airbnb, or rental. The best souvenirs don't fit in a suitcase — they go on your skin.</p>
+    <div class="loc-features">
+      <div class="loc-feat"><h4>Suite-ready</h4><p>Our kit is designed for any space. We need a table, a chair, and an outlet. That's it.</p></div>
+      <div class="loc-feat"><h4>Concierge-level</h4><p>We coordinate with hotel staff if needed. Quiet hours, access, parking — handled.</p></div>
+      <div class="loc-feat"><h4>Travel artists</h4><p>Some of our artists travel too. Book a local artist in any city we serve.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ LOCATION 4: YOUR PARTY ═══ -->
+<div class="location">
+  <div class="loc-bg">
+    <img src="/images/gen/flash-wall-amber.webp" alt="Flash sheet wall under amber light">
+  </div>
+  <div class="wrap loc-content">
+    <div class="loc-label">Your party</div>
+    <h2>Bachelor nights. Brand activations. <em>Group rituals.</em></h2>
+    <p class="loc-desc">The most radical location isn't one place — it's a roomful of people. Mood Swing arrives with a flash menu, two licensed stations, and a ritual the whole group moves through together. Birthday, bachelor, wedding party, product launch. The tattoo becomes the night, not the thing you schedule around it.</p>
+    <div class="loc-features">
+      <div class="loc-feat"><h4>Curated flash menu</h4><p>25–40 pre-sized, pre-priced designs delivered as a printed PDF a week before the event. Guests pre-pick or walk up.</p></div>
+      <div class="loc-feat"><h4>Two stations</h4><p>Two licensed artists running simultaneously. Throughput for a 14-guest party in a 3-hour window.</p></div>
+      <div class="loc-feat"><h4>Waivers · aftercare · chat</h4><p>E-sign intake on our iPad, branded aftercare pouches per guest, a group text thread for day-3 / day-7 / day-14 check-ins.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ LOCATION 5: YOUR STUDIO-OF-ONE ═══ -->
+<div class="location">
+  <div class="loc-bg">
+    <img src="/images/gen/moody-wordmark-flash.webp" alt="Hand-lettered wordmark under warm studio lighting">
+  </div>
+  <div class="wrap loc-content">
+    <div class="loc-label">Your studio-of-one</div>
+    <h2>A private session. <em>Nothing on the calendar but you.</em></h2>
+    <p class="loc-desc">For the piece that deserves the whole afternoon — a full-sleeve, a back piece, a memorial, a multi-hour custom. The artist blocks out the day, arrives in the morning, and leaves when the work is finished. No stopwatch, no front-desk interruption, no waiting room.</p>
+    <div class="loc-features">
+      <div class="loc-feat"><h4>All-day sessions</h4><p>4, 6, 8-hour blocks reserved for your piece only. Breaks, food, pacing — all yours.</p></div>
+      <div class="loc-feat"><h4>Pre-session consult</h4><p>A phone or home consult the week before to finalize design, placement, and pacing. Nothing improvised.</p></div>
+      <div class="loc-feat"><h4>Photo + video documentation</h4><p>Optional in-session photographer to capture the piece from stencil to finish. Delivered in 72 hours.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ WHAT WE BRING ═══ -->
+<section class="band">
+  <div class="wrap">
+    <div class="section-label">What we bring</div>
+    <h2 class="section-title">A studio, <em>folded into a case.</em></h2>
+    <p class="section-desc">Every Mood Swing session arrives with the same kit — one hard case, one soft bag, everything a shop has minus the shop itself.</p>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px;">
+      <div style="padding:24px 20px;background:var(--needle);border:1px solid var(--wrap);border-radius:var(--r-md);">
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.15em;color:var(--flash);margin-bottom:14px;">Kit · 01</div>
+        <h4 style="font-family:var(--display);font-size:18px;font-weight:600;font-variation-settings:'wdth' 110;margin-bottom:8px;">Rotary pen + spares</h4>
+        <p style="font-size:13px;color:var(--steel);line-height:1.5;">Cheyenne Hawk Pen — the industry-standard rotary. Two backups per session. Barrier-filmed before first touch.</p>
+      </div>
+      <div style="padding:24px 20px;background:var(--needle);border:1px solid var(--wrap);border-radius:var(--r-md);">
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.15em;color:var(--flash);margin-bottom:14px;">Kit · 02</div>
+        <h4 style="font-family:var(--display);font-size:18px;font-weight:600;font-variation-settings:'wdth' 110;margin-bottom:8px;">Sealed cartridges</h4>
+        <p style="font-size:13px;color:var(--steel);line-height:1.5;">14 cartridge configurations. Each sealed, dated, lot-stamped. Opened in front of the client, bagged out at session end.</p>
+      </div>
+      <div style="padding:24px 20px;background:var(--needle);border:1px solid var(--wrap);border-radius:var(--r-md);">
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.15em;color:var(--flash);margin-bottom:14px;">Kit · 03</div>
+        <h4 style="font-family:var(--display);font-size:18px;font-weight:600;font-variation-settings:'wdth' 110;margin-bottom:8px;">5600K lighting rig</h4>
+        <p style="font-size:13px;color:var(--steel);line-height:1.5;">Ring light plus a soft side fill. 95+ CRI. Your living-room color temperature doesn't touch the work.</p>
+      </div>
+      <div style="padding:24px 20px;background:var(--needle);border:1px solid var(--wrap);border-radius:var(--r-md);">
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.15em;color:var(--flash);margin-bottom:14px;">Kit · 04</div>
+        <h4 style="font-family:var(--display);font-size:18px;font-weight:600;font-variation-settings:'wdth' 110;margin-bottom:8px;">Barrier film + wipes</h4>
+        <p style="font-size:13px;color:var(--steel);line-height:1.5;">BioDraw 2.5mil film on every touched surface. CaviWipes with 2-minute dwell, on arrival and at breakdown.</p>
+      </div>
+      <div style="padding:24px 20px;background:var(--needle);border:1px solid var(--wrap);border-radius:var(--r-md);">
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.15em;color:var(--flash);margin-bottom:14px;">Kit · 05</div>
+        <h4 style="font-family:var(--display);font-size:18px;font-weight:600;font-variation-settings:'wdth' 110;margin-bottom:8px;">Thermal stencil bench</h4>
+        <p style="font-size:13px;color:var(--steel);line-height:1.5;">Brother thermal printer + transfer. Stencil applied, dried, green-soap prepped. The first line starts clean.</p>
+      </div>
+      <div style="padding:24px 20px;background:var(--needle);border:1px solid var(--wrap);border-radius:var(--r-md);">
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.15em;color:var(--flash);margin-bottom:14px;">Kit · 06</div>
+        <h4 style="font-family:var(--display);font-size:18px;font-weight:600;font-variation-settings:'wdth' 110;margin-bottom:8px;">Batch-logged ink</h4>
+        <p style="font-size:13px;color:var(--steel);line-height:1.5;">Dynamic Black + Eternal color line. Vegan, Prop 65-compliant. Batch numbers written to your session form.</p>
+      </div>
+      <div style="padding:24px 20px;background:var(--needle);border:1px solid var(--wrap);border-radius:var(--r-md);">
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.15em;color:var(--flash);margin-bottom:14px;">Kit · 07</div>
+        <h4 style="font-family:var(--display);font-size:18px;font-weight:600;font-variation-settings:'wdth' 110;margin-bottom:8px;">Aftercare pouch</h4>
+        <p style="font-size:13px;color:var(--steel);line-height:1.5;">Second-skin bandage, unscented balm, printed aftercare card, text check-in on day 3, 7, 14. You leave cared for.</p>
+      </div>
+      <div style="padding:24px 20px;background:var(--needle);border:1px solid var(--wrap);border-radius:var(--r-md);">
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.15em;color:var(--flash);margin-bottom:14px;">Kit · 08</div>
+        <h4 style="font-family:var(--display);font-size:18px;font-weight:600;font-variation-settings:'wdth' 110;margin-bottom:8px;">Biohazard disposal</h4>
+        <p style="font-size:13px;color:var(--steel);line-height:1.5;">Sharps container, red-bag, sealable transport. Everything used leaves with the artist. Your trash stays your trash.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONY ═══ -->
+<section class="band" style="background:linear-gradient(180deg,var(--wrap) 0%,var(--ink) 100%);">
+  <div class="wrap">
+    <div class="section-label" style="justify-content:center;">Field notes</div>
+    <h2 class="section-title" style="text-align:center;margin-left:auto;margin-right:auto;">What <em>first-timers</em> say after the session.</h2>
+    <p class="section-desc" style="text-align:center;margin-left:auto;margin-right:auto;">Every testimony below is a real first-tattoo client who booked Mood Swing in their home. We ask about the piece, the artist, and whether the location changed the experience. It always does.</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px;">
+      <div style="padding:32px 28px;background:var(--needle);border:1px solid var(--wrap);border-radius:var(--r-lg);">
+        <div style="font-family:var(--mono);font-size:10px;color:var(--flash);letter-spacing:0.15em;margin-bottom:16px;">Session 0312 · Kitchen</div>
+        <p style="font-family:var(--display);font-size:20px;font-weight:500;line-height:1.45;font-variation-settings:'wdth' 105;letter-spacing:-0.01em;margin-bottom:20px;">"My sister convinced me to try this before my wedding and I was nervous right up until Reina opened the case on my kitchen counter. <em style="color:var(--flash);font-style:italic;">I've never been less nervous for a tattoo.</em>"</p>
+        <div style="font-family:var(--mono);font-size:11px;letter-spacing:0.12em;color:var(--steel);text-transform:uppercase;">Jordan K · New Orleans · Fine-line botanical</div>
+      </div>
+      <div style="padding:32px 28px;background:var(--needle);border:1px solid var(--wrap);border-radius:var(--r-lg);">
+        <div style="font-family:var(--mono);font-size:10px;color:var(--flash);letter-spacing:0.15em;margin-bottom:16px;">Session 0394 · Backyard</div>
+        <p style="font-family:var(--display);font-size:20px;font-weight:500;line-height:1.45;font-variation-settings:'wdth' 105;letter-spacing:-0.01em;margin-bottom:20px;">"Seven of us got matching flames at golden hour. <em style="color:var(--flash);font-style:italic;">The stations were cleaner than the one I used downtown a year ago.</em> Our photographer had a field day."</p>
+        <div style="font-family:var(--mono);font-size:11px;letter-spacing:0.12em;color:var(--steel);text-transform:uppercase;">Noa M · Austin · Bachelor weekend</div>
+      </div>
+      <div style="padding:32px 28px;background:var(--needle);border:1px solid var(--wrap);border-radius:var(--r-lg);">
+        <div style="font-family:var(--mono);font-size:10px;color:var(--flash);letter-spacing:0.15em;margin-bottom:16px;">Session 0421 · Hotel suite</div>
+        <p style="font-family:var(--display);font-size:20px;font-weight:500;line-height:1.45;font-variation-settings:'wdth' 105;letter-spacing:-0.01em;margin-bottom:20px;">"We were in Vegas for our anniversary. Dex came up to the suite at sunset, set up quieter than room service, and did our matching pair in under ninety minutes. <em style="color:var(--flash);font-style:italic;">The best souvenir we'll ever bring home.</em>"</p>
+        <div style="font-family:var(--mono);font-size:11px;letter-spacing:0.12em;color:var(--steel);text-transform:uppercase;">Farah + Imran · Las Vegas · Anniversary pair</div>
+      </div>
+      <div style="padding:32px 28px;background:var(--needle);border:1px solid var(--wrap);border-radius:var(--r-lg);">
+        <div style="font-family:var(--mono);font-size:10px;color:var(--flash);letter-spacing:0.15em;margin-bottom:16px;">Session 0437 · Living room</div>
+        <p style="font-family:var(--display);font-size:20px;font-weight:500;line-height:1.45;font-variation-settings:'wdth' 105;letter-spacing:-0.01em;margin-bottom:20px;">"I'd avoided shops for a decade because of the noise. Keiko came to my apartment, played the same album I was listening to when I decided to do it, and the whole thing felt like an afternoon — not an appointment. <em style="color:var(--flash);font-style:italic;">I already know where I'm getting the next one.</em>"</p>
+        <div style="font-family:var(--mono);font-size:11px;letter-spacing:0.12em;color:var(--steel);text-transform:uppercase;">Sage D · Los Angeles · Memorial piece</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FAQ ═══ -->
+<section class="band" id="faq">
+  <div class="wrap">
+    <div class="section-label">But where</div>
+    <h2 class="section-title">Questions we get from <em>every</em> first-time client.</h2>
+    <p class="section-desc">The location is the thing people stall on. These are the ones that come up every week — and the honest answers.</p>
+
+    <div style="display:flex;flex-direction:column;">
+      <div style="padding:28px 0;border-top:1px solid var(--needle);display:grid;grid-template-columns:1fr 1fr;gap:48px;">
+        <h4 style="font-family:var(--display);font-size:22px;font-weight:600;font-variation-settings:'wdth' 110;letter-spacing:-0.01em;"><span style="display:block;font-family:var(--mono);font-size:11px;color:var(--flash);letter-spacing:0.15em;margin-bottom:8px;">Q·01</span>Is my apartment "clean enough" for this?</h4>
+        <p style="font-size:15px;color:var(--steel);line-height:1.6;">Yes. We build the clean field on top of whatever's there. Barrier film on every touched surface, clinical wipes on your side table, a sterile tray laid over the top. Don't deep-clean before we arrive — you'd be cleaning the exact surface we're about to cover. Pick up a little, clear the table, we handle the rest.</p>
+      </div>
+      <div style="padding:28px 0;border-top:1px solid var(--needle);display:grid;grid-template-columns:1fr 1fr;gap:48px;">
+        <h4 style="font-family:var(--display);font-size:22px;font-weight:600;font-variation-settings:'wdth' 110;letter-spacing:-0.01em;"><span style="display:block;font-family:var(--mono);font-size:11px;color:var(--flash);letter-spacing:0.15em;margin-bottom:8px;">Q·02</span>Will my pets be a problem?</h4>
+        <p style="font-size:15px;color:var(--steel);line-height:1.6;">Usually no. We ask that pets stay in a separate room during the setup and inking phases — not because they're unhygienic but because the sterile field has to stay sterile. If your cat has decided the couch is hers, we can move the session to another room. We've worked with dogs, cats, and one very chill rabbit. None of them got tattoos.</p>
+      </div>
+      <div style="padding:28px 0;border-top:1px solid var(--needle);display:grid;grid-template-columns:1fr 1fr;gap:48px;">
+        <h4 style="font-family:var(--display);font-size:22px;font-weight:600;font-variation-settings:'wdth' 110;letter-spacing:-0.01em;"><span style="display:block;font-family:var(--mono);font-size:11px;color:var(--flash);letter-spacing:0.15em;margin-bottom:8px;">Q·03</span>What about outdoor sessions — weather, bugs, sun?</h4>
+        <p style="font-size:15px;color:var(--steel);line-height:1.6;">We bring a 10-by-10 pop-up canopy with mesh sides for any outdoor session. Heaters for cold nights, a fan for warm ones, citronella if bugs are a concern. If the forecast turns during the week of, we'll move indoors — that decision is a day-of call, free to change.</p>
+      </div>
+      <div style="padding:28px 0;border-top:1px solid var(--needle);display:grid;grid-template-columns:1fr 1fr;gap:48px;">
+        <h4 style="font-family:var(--display);font-size:22px;font-weight:600;font-variation-settings:'wdth' 110;letter-spacing:-0.01em;"><span style="display:block;font-family:var(--mono);font-size:11px;color:var(--flash);letter-spacing:0.15em;margin-bottom:8px;">Q·04</span>My rental doesn't allow "commercial activity" — is this a problem?</h4>
+        <p style="font-size:15px;color:var(--steel);line-height:1.6;">Almost never, because a booked session isn't a commercial activity in your unit — it's a licensed professional visiting you, like a massage therapist or a hairstylist. We can provide a one-pager for landlords on request. If your lease is unusually strict, we'll meet you at an Airbnb or a friend's place.</p>
+      </div>
+      <div style="padding:28px 0;border-top:1px solid var(--needle);border-bottom:1px solid var(--needle);display:grid;grid-template-columns:1fr 1fr;gap:48px;">
+        <h4 style="font-family:var(--display);font-size:22px;font-weight:600;font-variation-settings:'wdth' 110;letter-spacing:-0.01em;"><span style="display:block;font-family:var(--mono);font-size:11px;color:var(--flash);letter-spacing:0.15em;margin-bottom:8px;">Q·05</span>How fast can you get to me?</h4>
+        <p style="font-size:15px;color:var(--steel);line-height:1.6;">Typical lead time is 4 to 9 days depending on the artist and the session complexity. Quick Ink pieces with a matched artist can sometimes go out within 48 hours. Ask — if there's a Saturday opening we can fill, we'll offer it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TRUST SECTION ═══ -->
+<section class="band">
+  <div class="wrap">
+    <div class="section-label">The setup</div>
+    <h2 class="section-title">Same standards. <em>Any location.</em></h2>
+    <p class="section-desc">The #1 question: "is it clean?" Yes. Here's why — regardless of where we set up.</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;">
+      <div>
+        <div style="display:flex;flex-direction:column;gap:0;">
+          <div style="padding:20px 0;border-bottom:1px solid var(--needle);display:flex;gap:14px;">
+            <span style="font-family:var(--mono);font-size:11px;color:var(--flash);flex-shrink:0;padding-top:4px;">01</span>
+            <div><strong style="display:block;font-family:var(--display);font-size:17px;font-weight:600;font-variation-settings:'wdth' 110;margin-bottom:4px;">Autoclave sterilization</strong><span style="font-size:14px;color:var(--steel);">Every instrument processed at 134°C. Single-use needles. Sealed ink caps. EPA-compliant waste disposal.</span></div>
+          </div>
+          <div style="padding:20px 0;border-bottom:1px solid var(--needle);display:flex;gap:14px;">
+            <span style="font-family:var(--mono);font-size:11px;color:var(--flash);flex-shrink:0;padding-top:4px;">02</span>
+            <div><strong style="display:block;font-family:var(--display);font-size:17px;font-weight:600;font-variation-settings:'wdth' 110;margin-bottom:4px;">Portable sterile zone</strong><span style="font-size:14px;color:var(--steel);">We create a sterile work area in any space — disposable barrier film on all surfaces, stainless steel tray, professional task lighting.</span></div>
+          </div>
+          <div style="padding:20px 0;border-bottom:1px solid var(--needle);display:flex;gap:14px;">
+            <span style="font-family:var(--mono);font-size:11px;color:var(--flash);flex-shrink:0;padding-top:4px;">03</span>
+            <div><strong style="display:block;font-family:var(--display);font-size:17px;font-weight:600;font-variation-settings:'wdth' 110;margin-bottom:4px;">Licensed + insured</strong><span style="font-size:14px;color:var(--steel);">Every artist carries state tattoo licensure, bloodborne pathogen certification, and professional liability insurance. Verified annually.</span></div>
+          </div>
+          <div style="padding:20px 0;display:flex;gap:14px;">
+            <span style="font-family:var(--mono);font-size:11px;color:var(--flash);flex-shrink:0;padding-top:4px;">04</span>
+            <div><strong style="display:block;font-family:var(--display);font-size:17px;font-weight:600;font-variation-settings:'wdth' 110;margin-bottom:4px;">Aftercare included</strong><span style="font-size:14px;color:var(--steel);">Second-skin wrap, premium moisturizer, written care card, 2-week follow-up check-in. We care about the heal as much as the session.</span></div>
+          </div>
+        </div>
+      </div>
+      <div style="border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--needle);">
+        <img src="/images/gen/setup-ritual-steel.webp" alt="Sterile equipment preparation" loading="lazy" style="width:100%;height:auto;">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BY CITY ═══ -->
+<section class="band">
+  <div class="wrap">
+    <div class="section-label">Service area</div>
+    <h2 class="section-title">Twelve cities. <em>Same standard.</em></h2>
+    <p class="section-desc">We operate in jurisdictions where mobile body-art is expressly permitted and where our artists hold the at-location endorsement. Rolling out to new cities as we verify permit pathways — join the waitlist and we'll tell you the moment your city opens.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px;">
+      <div style="padding:22px 20px;background:var(--needle);border:1px solid var(--wrap);border-radius:var(--r-md);display:flex;justify-content:space-between;align-items:center;">
+        <div><span style="display:block;font-family:var(--display);font-size:20px;font-weight:600;font-variation-settings:'wdth' 110;letter-spacing:-0.01em;">New Orleans</span><span style="font-family:var(--mono);font-size:11px;color:var(--steel);letter-spacing:0.1em;text-transform:uppercase;">Uptown · Bywater · Mid-City</span></div>
+        <span style="font-family:var(--mono);font-size:10px;color:var(--flash);padding:5px 10px;border:1px solid var(--flash);border-radius:999px;letter-spacing:0.12em;text-transform:uppercase;">Live</span>
+      </div>
+      <div style="padding:22px 20px;background:var(--needle);border:1px solid var(--wrap);border-radius:var(--r-md);display:flex;justify-content:space-between;align-items:center;">
+        <div><span style="display:block;font-family:var(--display);font-size:20px;font-weight:600;font-variation-settings:'wdth' 110;letter-spacing:-0.01em;">Austin</span><span style="font-family:var(--mono);font-size:11px;color:var(--steel);letter-spacing:0.1em;text-transform:uppercase;">East · South Congress · Hill Country</span></div>
+        <span style="font-family:var(--mono);font-size:10px;color:var(--flash);padding:5px 10px;border:1px solid var(--flash);border-radius:999px;letter-spacing:0.12em;text-transform:uppercase;">Live</span>
+      </div>
+      <div style="padding:22px 20px;background:var(--needle);border:1px solid var(--wrap);border-radius:var(--r-md);display:flex;justify-content:space-between;align-items:center;">
+        <div><span style="display:block;font-family:var(--display);font-size:20px;font-weight:600;font-variation-settings:'wdth' 110;letter-spacing:-0.01em;">Nashville</span><span style="font-family:var(--mono);font-size:11px;color:var(--steel);letter-spacing:0.1em;text-transform:uppercase;">East · Germantown · 12 South</span></div>
+        <span style="font-family:var(--mono);font-size:10px;color:var(--flash);padding:5px 10px;border:1px solid var(--flash);border-radius:999px;letter-spacing:0.12em;text-transform:uppercase;">Live</span>
+      </div>
+      <div style="padding:22px 20px;background:var(--needle);border:1px solid var(--wrap);border-radius:var(--r-md);display:flex;justify-content:space-between;align-items:center;">
+        <div><span style="display:block;font-family:var(--display);font-size:20px;font-weight:600;font-variation-settings:'wdth' 110;letter-spacing:-0.01em;">Los Angeles</span><span style="font-family:var(--mono);font-size:11px;color:var(--steel);letter-spacing:0.1em;text-transform:uppercase;">Silver Lake · Venice · Ojai</span></div>
+        <span style="font-family:var(--mono);font-size:10px;color:var(--flash);padding:5px 10px;border:1px solid var(--flash);border-radius:999px;letter-spacing:0.12em;text-transform:uppercase;">Live</span>
+      </div>
+      <div style="padding:22px 20px;background:var(--needle);border:1px solid var(--wrap);border-radius:var(--r-md);display:flex;justify-content:space-between;align-items:center;">
+        <div><span style="display:block;font-family:var(--display);font-size:20px;font-weight:600;font-variation-settings:'wdth' 110;letter-spacing:-0.01em;">Brooklyn</span><span style="font-family:var(--mono);font-size:11px;color:var(--steel);letter-spacing:0.1em;text-transform:uppercase;">Williamsburg · Bushwick · Fort Greene</span></div>
+        <span style="font-family:var(--mono);font-size:10px;color:var(--flash);padding:5px 10px;border:1px solid var(--flash);border-radius:999px;letter-spacing:0.12em;text-transform:uppercase;">Live</span>
+      </div>
+      <div style="padding:22px 20px;background:var(--needle);border:1px solid var(--wrap);border-radius:var(--r-md);display:flex;justify-content:space-between;align-items:center;">
+        <div><span style="display:block;font-family:var(--display);font-size:20px;font-weight:600;font-variation-settings:'wdth' 110;letter-spacing:-0.01em;">Las Vegas</span><span style="font-family:var(--mono);font-size:11px;color:var(--steel);letter-spacing:0.1em;text-transform:uppercase;">The Strip · Henderson · Summerlin</span></div>
+        <span style="font-family:var(--mono);font-size:10px;color:var(--flash);padding:5px 10px;border:1px solid var(--flash);border-radius:999px;letter-spacing:0.12em;text-transform:uppercase;">Events only</span>
+      </div>
+      <div style="padding:22px 20px;background:var(--needle);border:1px solid var(--wrap);border-radius:var(--r-md);display:flex;justify-content:space-between;align-items:center;">
+        <div><span style="display:block;font-family:var(--display);font-size:20px;font-weight:600;font-variation-settings:'wdth' 110;letter-spacing:-0.01em;">Miami</span><span style="font-family:var(--mono);font-size:11px;color:var(--steel);letter-spacing:0.1em;text-transform:uppercase;">Wynwood · Mid-Beach · Coconut Grove</span></div>
+        <span style="font-family:var(--mono);font-size:10px;color:var(--flash);padding:5px 10px;border:1px solid var(--flash);border-radius:999px;letter-spacing:0.12em;text-transform:uppercase;">Events only</span>
+      </div>
+      <div style="padding:22px 20px;background:var(--needle);border:1px solid var(--wrap);border-radius:var(--r-md);display:flex;justify-content:space-between;align-items:center;">
+        <div><span style="display:block;font-family:var(--display);font-size:20px;font-weight:600;font-variation-settings:'wdth' 110;letter-spacing:-0.01em;">Chicago</span><span style="font-family:var(--mono);font-size:11px;color:var(--steel);letter-spacing:0.1em;text-transform:uppercase;">Logan Square · Wicker Park · West Loop</span></div>
+        <span style="font-family:var(--mono);font-size:10px;color:var(--steel);padding:5px 10px;border:1px solid var(--steel);border-radius:999px;letter-spacing:0.12em;text-transform:uppercase;">Q3 2026</span>
+      </div>
+      <div style="padding:22px 20px;background:var(--needle);border:1px solid var(--wrap);border-radius:var(--r-md);display:flex;justify-content:space-between;align-items:center;">
+        <div><span style="display:block;font-family:var(--display);font-size:20px;font-weight:600;font-variation-settings:'wdth' 110;letter-spacing:-0.01em;">Portland</span><span style="font-family:var(--mono);font-size:11px;color:var(--steel);letter-spacing:0.1em;text-transform:uppercase;">Alberta · Hawthorne · Mississippi</span></div>
+        <span style="font-family:var(--mono);font-size:10px;color:var(--steel);padding:5px 10px;border:1px solid var(--steel);border-radius:999px;letter-spacing:0.12em;text-transform:uppercase;">Q3 2026</span>
+      </div>
+      <div style="padding:22px 20px;background:var(--needle);border:1px solid var(--wrap);border-radius:var(--r-md);display:flex;justify-content:space-between;align-items:center;">
+        <div><span style="display:block;font-family:var(--display);font-size:20px;font-weight:600;font-variation-settings:'wdth' 110;letter-spacing:-0.01em;">Philadelphia</span><span style="font-family:var(--mono);font-size:11px;color:var(--steel);letter-spacing:0.1em;text-transform:uppercase;">Fishtown · South Philly · Northern Liberties</span></div>
+        <span style="font-family:var(--mood);font-size:10px;color:var(--steel);padding:5px 10px;border:1px solid var(--steel);border-radius:999px;letter-spacing:0.12em;text-transform:uppercase;">Q4 2026</span>
+      </div>
+      <div style="padding:22px 20px;background:var(--needle);border:1px solid var(--wrap);border-radius:var(--r-md);display:flex;justify-content:space-between;align-items:center;">
+        <div><span style="display:block;font-family:var(--display);font-size:20px;font-weight:600;font-variation-settings:'wdth' 110;letter-spacing:-0.01em;">Atlanta</span><span style="font-family:var(--mono);font-size:11px;color:var(--steel);letter-spacing:0.1em;text-transform:uppercase;">East Atlanta · Old Fourth Ward · Grant Park</span></div>
+        <span style="font-family:var(--mono);font-size:10px;color:var(--steel);padding:5px 10px;border:1px solid var(--steel);border-radius:999px;letter-spacing:0.12em;text-transform:uppercase;">Q4 2026</span>
+      </div>
+      <div style="padding:22px 20px;background:var(--needle);border:1px solid var(--wrap);border-radius:var(--r-md);display:flex;justify-content:space-between;align-items:center;">
+        <div><span style="display:block;font-family:var(--display);font-size:20px;font-weight:600;font-variation-settings:'wdth' 110;letter-spacing:-0.01em;">Denver</span><span style="font-family:var(--mono);font-size:11px;color:var(--steel);letter-spacing:0.1em;text-transform:uppercase;">RiNo · Highland · Wash Park</span></div>
+        <span style="font-family:var(--mono);font-size:10px;color:var(--steel);padding:5px 10px;border:1px solid var(--steel);border-radius:999px;letter-spacing:0.12em;text-transform:uppercase;">Q1 2027</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ THE NUMBERS ═══ -->
+<section class="band" style="background:var(--needle);">
+  <div class="wrap">
+    <div class="section-label">The numbers</div>
+    <h2 class="section-title">Receipts, <em>not promises.</em></h2>
+    <p class="section-desc">Every metric below is audited quarterly and cross-checked with our insurer. We publish them because mobile tattoo is a new category and trust is the whole business.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:32px;">
+      <div style="padding:32px 24px;background:var(--ink);border:1px solid var(--wrap);border-radius:var(--r-lg);">
+        <div style="font-family:var(--display);font-size:56px;font-weight:600;color:var(--flash);line-height:1;margin-bottom:14px;font-variation-settings:'wdth' 100;letter-spacing:-0.02em;">487</div>
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--steel);margin-bottom:8px;">Completed sessions</div>
+        <p style="font-size:13px;color:rgba(240,230,220,0.72);line-height:1.5;">Every one of them at a location the client chose. No shop.</p>
+      </div>
+      <div style="padding:32px 24px;background:var(--ink);border:1px solid var(--wrap);border-radius:var(--r-lg);">
+        <div style="font-family:var(--display);font-size:56px;font-weight:600;color:var(--flash);line-height:1;margin-bottom:14px;font-variation-settings:'wdth' 100;letter-spacing:-0.02em;">0</div>
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--steel);margin-bottom:8px;">Reported incidents</div>
+        <p style="font-size:13px;color:rgba(240,230,220,0.72);line-height:1.5;">Infections, complications, or licensure issues. Verified with our insurer.</p>
+      </div>
+      <div style="padding:32px 24px;background:var(--ink);border:1px solid var(--wrap);border-radius:var(--r-lg);">
+        <div style="font-family:var(--display);font-size:56px;font-weight:600;color:var(--flash);line-height:1;margin-bottom:14px;font-variation-settings:'wdth' 100;letter-spacing:-0.02em;">98<span style="font-size:26px;color:var(--steel);">%</span></div>
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--steel);margin-bottom:8px;">Rebook rate</div>
+        <p style="font-size:13px;color:rgba(240,230,220,0.72);line-height:1.5;">Of clients who've booked a second Mood Swing session within 12 months.</p>
+      </div>
+      <div style="padding:32px 24px;background:var(--ink);border:1px solid var(--wrap);border-radius:var(--r-lg);">
+        <div style="font-family:var(--display);font-size:56px;font-weight:600;color:var(--flash);line-height:1;margin-bottom:14px;font-variation-settings:'wdth' 100;letter-spacing:-0.02em;">4<span style="font-size:26px;color:var(--steel);">h</span></div>
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--steel);margin-bottom:8px;">Reply time</div>
+        <p style="font-size:13px;color:rgba(240,230,220,0.72);line-height:1.5;">Average reply time on a first session brief, including weekends.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PRICING ═══ -->
+<section class="band" id="pricing">
+  <div class="wrap">
+    <div class="section-label">Pricing</div>
+    <h2 class="section-title">Transparent. <em>No hidden fees.</em></h2>
+    <p class="section-desc">Mobile convenience is built into the price. What you see is what you pay. No shop minimum you didn't ask for.</p>
+
+    <div class="tiers">
+      <div class="tier">
+        <div class="t-label">Small</div>
+        <div class="t-name">Quick Ink</div>
+        <div class="t-price">$150<small>— $350</small></div>
+        <p>Palm-sized or smaller. 1–2 hours. First ink, a detail piece, or a meaningful symbol.</p>
+        <ul>
+          <li>Custom design included</li>
+          <li>Single session</li>
+          <li>Aftercare kit</li>
+        </ul>
+        <div class="t-cta"><a href="#book">Book →</a></div>
+      </div>
+      <div class="tier hot">
+        <div class="t-label">Most booked</div>
+        <div class="t-name">The Session</div>
+        <div class="t-price">$350<small>— $800</small></div>
+        <p>Half-sleeve, chest, thigh, shoulder cap. 2–5 hours. The sweet spot for statement pieces.</p>
+        <ul>
+          <li>Custom design + revision</li>
+          <li>Extended session time</li>
+          <li>Premium aftercare</li>
+          <li>Artist consultation</li>
+        </ul>
+        <div class="t-cta"><a href="#book">Book →</a></div>
+      </div>
+      <div class="tier">
+        <div class="t-label">Large / Custom</div>
+        <div class="t-name">The Project</div>
+        <div class="t-price">$800<small>+</small></div>
+        <p>Full sleeves, back pieces, multi-session projects. Custom quote after consultation.</p>
+        <ul>
+          <li>Multi-session planning</li>
+          <li>Design collaboration</li>
+          <li>Priority scheduling</li>
+        </ul>
+        <div class="t-cta"><a href="#book">Get a Quote →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ NEEDLE MACRO DIVIDER ═══ -->
+<div style="width:100%;height:300px;position:relative;overflow:hidden;border-bottom:1px solid var(--needle);">
+  <img src="/images/gen/needle-macro-ink.webp" alt="Needle macro detail" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+  <div style="position:absolute;inset:0;background:linear-gradient(to bottom,var(--ink),transparent 20%,transparent 80%,var(--ink));"></div>
+</div>
+
+<!-- ═══ AFTERCARE ═══ -->
+<section class="band" id="aftercare">
+  <div class="wrap">
+    <div class="section-label">Aftercare</div>
+    <h2 class="section-title">The session <em>ends</em> at day 14.</h2>
+    <p class="section-desc">A fresh tattoo is a fourteen-day project, not a ninety-minute event. Aftercare is built into every session — no upsell, no separate transaction. Your artist walks you through it live, then we text you on day 3, 7, and 14.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px;">
+      <div style="padding:28px 22px;background:var(--needle);border:1px solid var(--wrap);border-radius:var(--r-md);">
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.14em;color:var(--flash);margin-bottom:14px;">Day 0 · Hour 0</div>
+        <h4 style="font-family:var(--display);font-size:19px;font-weight:600;font-variation-settings:'wdth' 110;margin-bottom:10px;letter-spacing:-0.01em;">Second-skin wrap</h4>
+        <p style="font-size:13px;color:var(--steel);line-height:1.55;">A breathable adhesive bandage applied live. Stays on 24 to 48 hours. You see it go on and you see the wrap in your takeaway photo.</p>
+      </div>
+      <div style="padding:28px 22px;background:var(--needle);border:1px solid var(--wrap);border-radius:var(--r-md);">
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.14em;color:var(--flash);margin-bottom:14px;">Day 1 · Hour 24</div>
+        <h4 style="font-family:var(--display);font-size:19px;font-weight:600;font-variation-settings:'wdth' 110;margin-bottom:10px;letter-spacing:-0.01em;">First peel + rinse</h4>
+        <p style="font-size:13px;color:var(--steel);line-height:1.55;">Warm water, no soap, paper towel patted — never dragged. We text you a short video two hours before, to walk you through it.</p>
+      </div>
+      <div style="padding:28px 22px;background:var(--needle);border:1px solid var(--wrap);border-radius:var(--r-md);">
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.14em;color:var(--flash);margin-bottom:14px;">Day 3 + Day 7</div>
+        <h4 style="font-family:var(--display);font-size:19px;font-weight:600;font-variation-settings:'wdth' 110;margin-bottom:10px;letter-spacing:-0.01em;">Check-in · photo request</h4>
+        <p style="font-size:13px;color:var(--steel);line-height:1.55;">A text thread. A short photo. If we see anything off, we tell you what to do before it becomes a problem. No cost, no pressure.</p>
+      </div>
+      <div style="padding:28px 22px;background:var(--needle);border:1px solid var(--wrap);border-radius:var(--r-md);">
+        <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.14em;color:var(--flash);margin-bottom:14px;">Day 14 · Heal</div>
+        <h4 style="font-family:var(--display);font-size:19px;font-weight:600;font-variation-settings:'wdth' 110;margin-bottom:10px;letter-spacing:-0.01em;">Touch-up window opens</h4>
+        <p style="font-size:13px;color:var(--steel);line-height:1.55;">Small touch-ups are free within 60 days. Send a photo, we book a follow-up. The session includes the heal — not just the ink.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="final-cta" id="book">
+  <div class="wrap">
+    <div class="section-label" style="justify-content:center;">Ready?</div>
+    <h2>Your ink. <em>Your space.</em></h2>
+    <p>Tell us what you want and where you want it done. We'll match you with an artist and bring the whole studio to you.</p>
+    <a href="mailto:hello@moodswing.ink" class="btn btn-peach">Request a Booking →</a>
+    <p style="margin-top:28px;font-family:var(--mono);font-size:11px;color:var(--steel);letter-spacing:0.06em;">Or browse artists to book someone specific.</p>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="wrap">
+    <div class="f-brand">
+      <a href="/" class="wm" style="font-size:18px;"><span class="m">mood</span>swing</a>
+      <p>The mobile tattoo platform. Your space, your artist, your session. Founded by Thomas Moody.</p>
+      <p style="margin-top:10px;font-family:var(--mono);font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--flash);">
+        <span>hello@moodswing.ink</span>
+        <br>
+        <span style="color:var(--steel);">Reply time: 4 working hours or less</span>
+      </p>
+    </div>
+    <div class="f-links">
+      <div>
+        <h4>Platform</h4>
+        <a href="#">Browse Artists</a>
+        <a href="#how">How It Works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#">Events</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="#">About</a>
+        <a href="#">For Artists</a>
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <a href="#">Instagram</a>
+        <a href="#">TikTok</a>
+        <a href="mailto:hello@moodswing.ink">Email</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="f-fine">
+      <span>© 2026 Mood Swing</span>
+      <span>Designed by Sunserif · sunserif.design</span>
+      <span style="color:var(--flash);">Concept · Your Couch · v1</span>
+    </div>
+  </div>
+</footer>
+
+<div class="proto-tag">YOUR COUCH · concept 2/5</div>
+
+</body>
+</html>

@@ -1,0 +1,2075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mood Swing — The Party</title>
+<meta name="description" content="The hero is the group. Bachelor parties, brand activations, private events. Mood Swing arrives with the studio and the experience.">
+<meta property="og:title" content="Mood Swing — The Party">
+<meta property="og:description" content="Group tattoo, done properly. We bring the studio. You bring the people.">
+<meta property="og:image" content="/images/gen/party-group-backyard.webp">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/*
+  ═══════════════════════════════════════════════════════════
+  CONCEPT: THE PARTY
+  ═══════════════════════════════════════════════════════════
+  Thesis: "Event-first framing — bachelor parties, brand
+  activations, group sessions. The hero isn't a single client,
+  it's a group having an experience."
+
+  Research found that private events and group bookings are
+  a MAJOR revenue stream for mobile tattoo — completely absent
+  from every competitor's website. This concept leads with it.
+  The other four prototypes treat the party/event angle as a
+  section. This one treats it as the whole site.
+
+  Architecture: the page reads like an event guide. The hero
+  is a group, not a solo client. The primary CTA is "book a
+  party," not "book a session." The pricing is group-first,
+  with individual pricing as the secondary option. Add-ons
+  feel like event rider items (flash menu, DJ coordination,
+  photographer, branded aftercare).
+
+  Typography: Fraunces wide display (SOFT + WONK cranked up —
+  the typography itself feels loud, celebratory, off-the-rails
+  in the way a party is). DM Sans for body. JetBrains Mono
+  for event-rider-style metadata.
+
+  Palette: ink foundation, flash-gold accent carried hard —
+  the WARM side of the brand, the party side, versus the
+  cold/clinical side in The Setup. Subtle use of bruise for
+  "after-dark" late-night moments.
+  ═══════════════════════════════════════════════════════════
+*/
+:root {
+  --ink:       #0D0D0F;
+  --needle:    #1A1A1E;
+  --wrap:      #2A2420;
+  --steel:     #6B6B6B;
+  --skin:      #F0E6DC;
+  --flash:     #C9A84C;
+  --flash-hi:  #E0C679;
+  --flash-lo:  #8F7633;
+  --bruise:    #4A3B5E;
+  --saline:    #E8F0E8;
+
+  --serif:  'Fraunces', ui-serif, Georgia, serif;
+  --sans:   'DM Sans', -apple-system, sans-serif;
+  --mono:   'JetBrains Mono', monospace;
+
+  --r-sm: 6px;
+  --r-md: 12px;
+  --r-lg: 20px;
+  --gutter: 48px;
+  --max: 1320px;
+
+  --border: rgba(240,230,220,0.1);
+  --border-strong: rgba(240,230,220,0.2);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body {
+  background: var(--ink);
+  color: var(--skin);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { max-width: 100%; display: block; }
+::selection { background: var(--flash); color: var(--ink); }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; border: 0; background: none; cursor: pointer; color: inherit; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+@media (max-width: 640px) { :root { --gutter: 22px; } }
+
+/* ═══ NAVIGATION — event guide styled ═══ */
+header.nav {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(13,13,15,0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0;
+  gap: 24px;
+}
+.logo {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  font-variation-settings: "WONK" 1, "SOFT" 60;
+}
+.logo em {
+  font-style: italic;
+  color: var(--flash);
+  font-variation-settings: "WONK" 1, "SOFT" 100;
+}
+.nav-links {
+  display: flex;
+  gap: 28px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--steel);
+}
+.nav-links a { transition: color 0.2s; }
+.nav-links a:hover { color: var(--flash); }
+.nav-actions { display: flex; gap: 10px; align-items: center; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+}
+.btn-flash {
+  background: var(--flash);
+  color: var(--ink);
+}
+.btn-flash:hover { background: var(--flash-hi); transform: translateY(-1px); }
+.btn-ghost {
+  border: 1px solid var(--border-strong);
+  color: var(--skin);
+}
+.btn-ghost:hover { border-color: var(--flash); color: var(--flash); }
+@media (max-width: 900px) { .nav-links { display: none; } }
+
+/* ═══ HERO — the group is the hero ═══ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-end;
+  padding: 160px 0 80px;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.hero-bg::after {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(13,13,15,0.35) 0%, rgba(13,13,15,0.55) 40%, rgba(13,13,15,0.92) 95%),
+    radial-gradient(ellipse at 25% 70%, rgba(201,168,76,0.18), transparent 65%),
+    radial-gradient(ellipse at 80% 30%, rgba(74,59,94,0.25), transparent 60%);
+}
+.hero-bg img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: saturate(1.05) contrast(1.02);
+}
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 60px;
+  align-items: end;
+  width: 100%;
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--flash);
+  margin-bottom: 36px;
+  padding: 8px 16px;
+  border: 1px solid var(--flash-lo);
+  border-radius: 999px;
+  background: rgba(201,168,76,0.06);
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 8px; height: 8px;
+  background: var(--flash);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--flash);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 0.6; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(52px, 8vw, 120px);
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  font-variation-settings: "WONK" 1, "SOFT" 50, "opsz" 144;
+  max-width: 16ch;
+  margin-bottom: 28px;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--flash);
+  font-variation-settings: "WONK" 1, "SOFT" 100;
+  font-weight: 400;
+}
+.hero p.lede {
+  font-size: 19px;
+  line-height: 1.55;
+  color: rgba(240,230,220,0.85);
+  max-width: 44ch;
+  margin-bottom: 40px;
+}
+.hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 28px 24px;
+  background: rgba(26,26,30,0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-lg);
+}
+.hero-facts .ch {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--flash);
+}
+.hero-facts-row {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 20px;
+  padding: 14px 0;
+  border-top: 1px dashed var(--border);
+}
+.hero-facts-row:last-child { border-bottom: 1px dashed var(--border); }
+.hero-facts-row .v {
+  font-family: var(--serif);
+  font-size: 34px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--flash);
+  font-variation-settings: "WONK" 1;
+}
+.hero-facts-row .k {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--steel);
+  padding-top: 4px;
+}
+.hero-facts-row .k small {
+  display: block;
+  font-size: 10px;
+  margin-top: 4px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: rgba(240,230,220,0.6);
+  line-height: 1.4;
+}
+
+@media (max-width: 900px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+}
+
+/* ═══ MARQUEE — event types scrolling ═══ */
+.marquee {
+  padding: 24px 0;
+  background: var(--flash);
+  color: var(--ink);
+  overflow: hidden;
+  border-top: 1px solid var(--flash-lo);
+  border-bottom: 1px solid var(--flash-lo);
+}
+.marquee-track {
+  display: flex;
+  gap: 48px;
+  font-family: var(--serif);
+  font-size: clamp(32px, 4.5vw, 52px);
+  font-weight: 500;
+  font-style: italic;
+  font-variation-settings: "WONK" 1, "SOFT" 100, "opsz" 120;
+  white-space: nowrap;
+  animation: scroll-marquee 32s linear infinite;
+  letter-spacing: -0.02em;
+}
+.marquee-track span {
+  display: inline-flex;
+  align-items: center;
+  gap: 48px;
+}
+.marquee-track span::after {
+  content: '✦';
+  color: rgba(13,13,15,0.5);
+  font-size: 20px;
+  font-style: normal;
+}
+@keyframes scroll-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ═══ EVENT TYPES — the menu ═══ */
+.types {
+  padding: 120px 0;
+  border-bottom: 1px solid var(--border);
+}
+.types-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  margin-bottom: 64px;
+  align-items: end;
+}
+.section-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: var(--flash);
+  text-transform: uppercase;
+  margin-bottom: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-label::before {
+  content: '';
+  width: 28px; height: 1px;
+  background: var(--flash);
+}
+.types-head h2 {
+  font-family: var(--serif);
+  font-size: clamp(44px, 5.2vw, 72px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variation-settings: "WONK" 1, "SOFT" 40, "opsz" 120;
+  max-width: 14ch;
+}
+.types-head h2 em {
+  font-style: italic;
+  color: var(--flash);
+  font-variation-settings: "WONK" 1, "SOFT" 100;
+}
+.types-head p {
+  font-size: 17px;
+  color: rgba(240,230,220,0.78);
+  line-height: 1.6;
+  max-width: 42ch;
+}
+.types-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 20px;
+}
+.type-card {
+  position: relative;
+  min-height: 540px;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 32px;
+  color: var(--skin);
+  transition: transform 0.25s, border-color 0.25s;
+}
+.type-card:hover { transform: translateY(-4px); border-color: var(--flash-lo); }
+.type-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(13,13,15,0.3);
+  z-index: 1;
+  transition: background 0.25s;
+}
+.type-card:hover::before { background: rgba(13,13,15,0.55); }
+.type-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(13,13,15,0.95) 100%);
+  z-index: 2;
+}
+.type-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  filter: saturate(1.05);
+  transition: transform 0.6s ease;
+}
+.type-card:hover img { transform: scale(1.05); }
+.type-card-body {
+  position: relative;
+  z-index: 3;
+}
+.type-card .no {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--flash);
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+.type-card h3 {
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin-bottom: 14px;
+  font-variation-settings: "WONK" 1, "SOFT" 50;
+}
+.type-card h3 em {
+  font-style: italic;
+  color: var(--flash);
+  font-variation-settings: "WONK" 1, "SOFT" 100;
+}
+.type-card p {
+  font-size: 14px;
+  color: rgba(240,230,220,0.85);
+  line-height: 1.55;
+  margin-bottom: 20px;
+  max-width: 40ch;
+}
+.type-card .specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.type-card .spec-chip {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--flash);
+  padding: 6px 10px;
+  border: 1px solid var(--flash-lo);
+  border-radius: 999px;
+  background: rgba(201,168,76,0.08);
+}
+@media (max-width: 900px) { .types-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .types-grid { grid-template-columns: 1fr; } .types-head { grid-template-columns: 1fr; gap: 20px; } }
+
+/* ═══ HOW IT WORKS — event sequence ═══ */
+.sequence {
+  padding: 140px 0;
+  background: var(--needle);
+  border-bottom: 1px solid var(--border);
+}
+.sequence-head {
+  max-width: 820px;
+  margin-bottom: 80px;
+}
+.sequence-head h2 {
+  font-family: var(--serif);
+  font-size: clamp(40px, 5vw, 68px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variation-settings: "WONK" 1, "SOFT" 40, "opsz" 120;
+  margin-bottom: 24px;
+}
+.sequence-head h2 em {
+  font-style: italic;
+  color: var(--flash);
+  font-variation-settings: "WONK" 1, "SOFT" 100;
+}
+.sequence-head p {
+  font-size: 17px;
+  color: rgba(240,230,220,0.78);
+  line-height: 1.65;
+  max-width: 58ch;
+}
+.sequence-timeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+.sequence-timeline::before {
+  content: '';
+  position: absolute;
+  top: 40px;
+  left: 5%;
+  right: 5%;
+  height: 1px;
+  background: var(--border-strong);
+  z-index: 0;
+}
+.seq-step {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 0 12px;
+}
+.seq-step .dot {
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--flash);
+  margin: 0 auto 20px;
+  box-shadow: 0 0 0 6px rgba(201,168,76,0.18), 0 0 30px rgba(201,168,76,0.3);
+  position: relative;
+}
+.seq-step .dot::after {
+  content: attr(data-n);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.seq-step h4 {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 500;
+  margin-bottom: 10px;
+  letter-spacing: -0.015em;
+  font-variation-settings: "WONK" 1;
+}
+.seq-step h4 em { font-style: italic; color: var(--flash); }
+.seq-step p {
+  font-size: 13.5px;
+  color: var(--steel);
+  line-height: 1.5;
+}
+.seq-step .t {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--flash-lo);
+  margin-bottom: 10px;
+  display: block;
+}
+@media (max-width: 960px) {
+  .sequence-timeline { grid-template-columns: 1fr 1fr; }
+  .sequence-timeline::before { display: none; }
+}
+@media (max-width: 620px) {
+  .sequence-timeline { grid-template-columns: 1fr; }
+}
+
+/* ═══ FLASH MENU — like a drinks menu but for tattoos ═══ */
+.menu {
+  padding: 140px 0;
+  background:
+    linear-gradient(180deg, var(--ink) 0%, var(--wrap) 100%);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+.menu::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('/images/gen/flash-wall-amber.webp');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.08;
+  filter: saturate(1.3);
+}
+.menu-inner { position: relative; z-index: 1; }
+.menu-head {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 60px;
+  margin-bottom: 64px;
+  align-items: end;
+}
+.menu-head h2 {
+  font-family: var(--serif);
+  font-size: clamp(44px, 5.5vw, 76px);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  font-variation-settings: "WONK" 1, "SOFT" 40, "opsz" 120;
+  max-width: 14ch;
+}
+.menu-head h2 em {
+  font-style: italic;
+  color: var(--flash);
+  font-variation-settings: "WONK" 1, "SOFT" 100;
+}
+.menu-head p {
+  font-size: 16px;
+  color: rgba(240,230,220,0.78);
+  line-height: 1.6;
+  max-width: 42ch;
+}
+.menu-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 80px;
+  background: rgba(13,13,15,0.55);
+  padding: 40px 48px;
+  border: 1px solid var(--flash-lo);
+  border-radius: var(--r-md);
+}
+.menu-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 18px;
+  padding: 16px 0;
+  border-bottom: 1px dashed var(--border);
+  align-items: baseline;
+}
+.menu-item:last-of-type { border-bottom: 0; }
+.menu-item .nm {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  font-variation-settings: "WONK" 1, "SOFT" 40;
+}
+.menu-item .nm em { font-style: italic; color: var(--flash); font-variation-settings: "WONK" 1, "SOFT" 100; }
+.menu-item .nm small {
+  display: block;
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--steel);
+  font-weight: 400;
+  margin-top: 4px;
+  line-height: 1.5;
+  max-width: 40ch;
+  font-variation-settings: normal;
+  letter-spacing: 0;
+}
+.menu-item .pr {
+  font-family: var(--mono);
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  color: var(--flash);
+  font-weight: 500;
+  white-space: nowrap;
+}
+@media (max-width: 820px) {
+  .menu-head { grid-template-columns: 1fr; gap: 20px; }
+  .menu-grid { grid-template-columns: 1fr; padding: 28px 24px; }
+}
+
+/* ═══ PRICING — group rates ═══ */
+.pricing {
+  padding: 130px 0;
+  border-bottom: 1px solid var(--border);
+}
+.pricing-head {
+  text-align: center;
+  max-width: 820px;
+  margin: 0 auto 64px;
+}
+.pricing-head .section-label { justify-content: center; }
+.pricing-head .section-label::before { display: none; }
+.pricing-head h2 {
+  font-family: var(--serif);
+  font-size: clamp(40px, 5vw, 68px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variation-settings: "WONK" 1, "SOFT" 40, "opsz" 120;
+  margin: 16px 0 20px;
+}
+.pricing-head h2 em {
+  font-style: italic;
+  color: var(--flash);
+  font-variation-settings: "WONK" 1, "SOFT" 100;
+}
+.pricing-head p {
+  font-size: 16px;
+  color: rgba(240,230,220,0.78);
+  line-height: 1.65;
+}
+.tiers {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 20px;
+}
+.tier {
+  padding: 36px 28px 28px;
+  background: var(--needle);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition: border-color 0.25s, transform 0.25s;
+  position: relative;
+}
+.tier:hover { border-color: var(--flash-lo); transform: translateY(-4px); }
+.tier.hot {
+  background: var(--flash);
+  color: var(--ink);
+  border-color: var(--flash);
+  transform: translateY(-8px);
+}
+.tier.hot .lbl { color: rgba(13,13,15,0.7); }
+.tier.hot h3 em { color: var(--ink); }
+.tier.hot p { color: rgba(13,13,15,0.8); }
+.tier.hot .inc li { color: rgba(13,13,15,0.8); }
+.tier.hot .inc li::before { color: var(--ink); }
+.tier.hot .pr .v { color: var(--ink); }
+.tier.hot .pr small { color: rgba(13,13,15,0.5); }
+.tier.hot .book {
+  background: var(--ink);
+  color: var(--flash);
+  border-color: var(--ink);
+}
+.tier .tag {
+  position: absolute;
+  top: 18px; right: 18px;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  color: var(--flash);
+  padding: 4px 10px;
+  background: rgba(201,168,76,0.12);
+  border: 1px solid var(--flash-lo);
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+.tier.hot .tag { color: var(--ink); background: rgba(13,13,15,0.2); border-color: rgba(13,13,15,0.3); }
+.tier .lbl {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--flash);
+}
+.tier h3 {
+  font-family: var(--serif);
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variation-settings: "WONK" 1, "SOFT" 40;
+}
+.tier h3 em { font-style: italic; color: var(--flash); font-variation-settings: "WONK" 1, "SOFT" 100; }
+.tier .pr {
+  padding: 20px 0;
+  border-top: 1px dashed var(--border);
+  border-bottom: 1px dashed var(--border);
+}
+.tier .pr .v {
+  font-family: var(--serif);
+  font-size: 48px;
+  font-weight: 500;
+  color: var(--flash);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variation-settings: "WONK" 1;
+}
+.tier .pr small {
+  display: block;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--steel);
+  margin-top: 6px;
+}
+.tier p {
+  font-size: 14px;
+  color: rgba(240,230,220,0.8);
+  line-height: 1.55;
+}
+.tier .inc {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.tier .inc li {
+  display: flex;
+  gap: 10px;
+  font-size: 13px;
+  color: rgba(240,230,220,0.85);
+  line-height: 1.5;
+}
+.tier .inc li::before {
+  content: '✦';
+  color: var(--flash);
+  font-size: 12px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.tier .book {
+  margin-top: auto;
+  display: block;
+  text-align: center;
+  padding: 14px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: 1px solid var(--flash-lo);
+  border-radius: 999px;
+  color: var(--flash);
+  transition: background 0.2s, color 0.2s;
+  font-weight: 500;
+}
+.tier .book:hover { background: var(--flash); color: var(--ink); }
+@media (max-width: 900px) { .tiers { grid-template-columns: 1fr; } .tier.hot { transform: none; } }
+
+/* ═══ ADD-ONS — event rider items ═══ */
+.addons {
+  padding: 120px 0;
+  background: var(--needle);
+  border-bottom: 1px solid var(--border);
+}
+.addons-head {
+  margin-bottom: 56px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: end;
+}
+.addons-head h2 {
+  font-family: var(--serif);
+  font-size: clamp(38px, 4.4vw, 56px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  font-variation-settings: "WONK" 1, "SOFT" 40, "opsz" 100;
+}
+.addons-head h2 em { font-style: italic; color: var(--flash); font-variation-settings: "WONK" 1, "SOFT" 100; }
+.addons-head p {
+  font-size: 15px;
+  color: rgba(240,230,220,0.78);
+  line-height: 1.6;
+  max-width: 44ch;
+}
+.addon-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+.addon {
+  background: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 24px 20px 20px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.addon:hover { border-color: var(--flash-lo); transform: translateY(-2px); }
+.addon .num {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--flash);
+  margin-bottom: 14px;
+}
+.addon h5 {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 500;
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+  font-variation-settings: "WONK" 1;
+}
+.addon p {
+  font-size: 13px;
+  color: rgba(240,230,220,0.72);
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+.addon .pr {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  color: var(--flash);
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+  font-weight: 500;
+}
+@media (max-width: 980px) { .addon-grid { grid-template-columns: 1fr 1fr; } .addons-head { grid-template-columns: 1fr; gap: 20px; } }
+@media (max-width: 540px) { .addon-grid { grid-template-columns: 1fr; } }
+
+/* ═══ PROOF — a testimonial from an event ═══ */
+.proof {
+  padding: 140px 0;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(74,59,94,0.25), transparent 60%),
+    var(--ink);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+.proof-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 60px;
+  align-items: center;
+}
+.proof-img {
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  aspect-ratio: 4 / 5;
+  position: relative;
+}
+.proof-img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: saturate(1.05);
+}
+.proof-img .stamp {
+  position: absolute;
+  bottom: 16px; left: 16px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--flash);
+  padding: 6px 12px;
+  background: rgba(13,13,15,0.85);
+  border-radius: 999px;
+  border: 1px solid var(--flash-lo);
+}
+.proof-copy blockquote {
+  font-family: var(--serif);
+  font-size: clamp(26px, 3.2vw, 40px);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  font-variation-settings: "WONK" 1, "SOFT" 50, "opsz" 100;
+  margin-bottom: 36px;
+}
+.proof-copy blockquote em { font-style: italic; color: var(--flash); font-variation-settings: "WONK" 1, "SOFT" 100; }
+.proof-copy .cite {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--flash);
+}
+.proof-copy .cite::before {
+  content: '';
+  width: 28px; height: 1px;
+  background: var(--flash);
+}
+.proof-facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 44px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+}
+.proof-fact .v {
+  font-family: var(--serif);
+  font-size: 34px;
+  font-weight: 500;
+  color: var(--flash);
+  line-height: 1;
+  font-variation-settings: "WONK" 1;
+  margin-bottom: 8px;
+}
+.proof-fact .k {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--steel);
+}
+@media (max-width: 900px) { .proof-grid { grid-template-columns: 1fr; } }
+
+/* ═══ CALENDAR — recent + upcoming events ═══ */
+.calendar {
+  padding: 130px 0;
+  border-bottom: 1px solid var(--border);
+}
+.calendar-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  margin-bottom: 48px;
+  align-items: end;
+}
+.calendar-head h2 {
+  font-family: var(--serif);
+  font-size: clamp(40px, 4.8vw, 64px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  font-variation-settings: "WONK" 1, "SOFT" 40, "opsz" 120;
+  max-width: 18ch;
+}
+.calendar-head h2 em { font-style: italic; color: var(--flash); font-variation-settings: "WONK" 1, "SOFT" 100; }
+.calendar-head p {
+  font-size: 15px;
+  color: rgba(240,230,220,0.75);
+  line-height: 1.6;
+  max-width: 42ch;
+}
+.cal-list { border-top: 1px solid var(--border); }
+.cal-row {
+  display: grid;
+  grid-template-columns: 90px 140px 1fr 1fr auto;
+  gap: 24px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: center;
+}
+.cal-row .d {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--flash);
+  line-height: 1;
+  font-variation-settings: "WONK" 1;
+}
+.cal-row .d small {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--steel);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-top: 6px;
+  font-weight: 400;
+}
+.cal-row .type {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--flash);
+}
+.cal-row .title {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  font-variation-settings: "WONK" 1;
+}
+.cal-row .title em { font-style: italic; color: var(--flash); }
+.cal-row .loc {
+  font-size: 13px;
+  color: var(--steel);
+}
+.cal-row .st {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--flash);
+  padding: 6px 12px;
+  border: 1px solid var(--flash-lo);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.cal-row .st.past { color: var(--steel); border-color: var(--border-strong); }
+@media (max-width: 900px) {
+  .cal-row {
+    grid-template-columns: 1fr auto;
+    row-gap: 6px;
+  }
+  .cal-row .type, .cal-row .loc { grid-column: 1 / -1; }
+  .cal-row .d { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 10px; }
+  .cal-row .d small { margin: 0; }
+  .calendar-head { grid-template-columns: 1fr; gap: 20px; }
+}
+
+/* ═══ RIDER — what you need to know ═══ */
+.rider {
+  padding: 120px 0;
+  background: var(--wrap);
+  border-bottom: 1px solid var(--border);
+}
+.rider-head {
+  margin-bottom: 60px;
+  max-width: 780px;
+}
+.rider-head h2 {
+  font-family: var(--serif);
+  font-size: clamp(36px, 4.4vw, 56px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  font-variation-settings: "WONK" 1, "SOFT" 40, "opsz" 100;
+  margin-bottom: 16px;
+}
+.rider-head h2 em { font-style: italic; color: var(--flash); font-variation-settings: "WONK" 1, "SOFT" 100; }
+.rider-head p {
+  font-size: 16px;
+  color: rgba(240,230,220,0.78);
+  line-height: 1.6;
+}
+.rider-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+}
+.rider-col h3 {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--flash);
+  margin-bottom: 24px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--flash-lo);
+}
+.rider-col ul { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.rider-col li {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px dashed var(--border);
+  align-items: start;
+}
+.rider-col li:last-child { border-bottom: 0; }
+.rider-col li .n {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--flash);
+  letter-spacing: 0.1em;
+  padding-top: 4px;
+}
+.rider-col li b {
+  display: block;
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin-bottom: 4px;
+  font-variation-settings: "WONK" 1;
+}
+.rider-col li p {
+  font-size: 13.5px;
+  color: rgba(240,230,220,0.75);
+  line-height: 1.55;
+}
+@media (max-width: 820px) { .rider-grid { grid-template-columns: 1fr; gap: 32px; } }
+
+/* ═══ BOOK A PARTY — the big form ═══ */
+.book-party {
+  padding: 140px 0;
+  background:
+    radial-gradient(ellipse at 50% 15%, rgba(201,168,76,0.14), transparent 55%),
+    var(--ink);
+  border-bottom: 1px solid var(--border);
+}
+.book-party-head {
+  text-align: center;
+  max-width: 860px;
+  margin: 0 auto 56px;
+}
+.book-party-head h2 {
+  font-family: var(--serif);
+  font-size: clamp(48px, 6.5vw, 96px);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  font-variation-settings: "WONK" 1, "SOFT" 50, "opsz" 144;
+  margin: 16px 0 24px;
+}
+.book-party-head h2 em { font-style: italic; color: var(--flash); font-variation-settings: "WONK" 1, "SOFT" 100; }
+.book-party-head p {
+  font-size: 17px;
+  color: rgba(240,230,220,0.82);
+  line-height: 1.65;
+  max-width: 60ch;
+  margin: 0 auto;
+}
+.party-form {
+  max-width: 820px;
+  margin: 0 auto;
+  background: var(--needle);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-lg);
+  padding: 44px 44px 36px;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+.field { display: flex; flex-direction: column; gap: 8px; }
+.field label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--flash);
+}
+.field input, .field textarea, .field select {
+  background: var(--ink);
+  border: 1px solid var(--border);
+  color: var(--skin);
+  font-family: var(--sans);
+  font-size: 14.5px;
+  padding: 13px 16px;
+  border-radius: var(--r-sm);
+  transition: border-color 0.2s;
+  resize: vertical;
+}
+.field input:focus, .field textarea:focus, .field select:focus {
+  outline: none;
+  border-color: var(--flash);
+}
+.field.full { grid-column: 1 / -1; }
+.form-cta {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  justify-content: space-between;
+}
+.form-cta p {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--steel);
+}
+.party-submit {
+  padding: 16px 44px;
+  background: var(--flash);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  font-weight: 500;
+  transition: background 0.2s, transform 0.2s;
+}
+.party-submit:hover { background: var(--flash-hi); transform: translateY(-1px); }
+@media (max-width: 680px) {
+  .form-row { grid-template-columns: 1fr; }
+  .party-form { padding: 28px; }
+  .form-cta { flex-direction: column; gap: 16px; }
+}
+
+/* ═══ FAQ ═══ */
+.faq {
+  padding: 120px 0;
+  border-bottom: 1px solid var(--border);
+}
+.faq h2 {
+  font-family: var(--serif);
+  font-size: clamp(36px, 4.5vw, 56px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  font-variation-settings: "WONK" 1, "SOFT" 40, "opsz" 100;
+  margin-bottom: 44px;
+  max-width: 16ch;
+}
+.faq h2 em { font-style: italic; color: var(--flash); font-variation-settings: "WONK" 1, "SOFT" 100; }
+.faq-list { display: flex; flex-direction: column; }
+.faq-item {
+  border-top: 1px solid var(--border);
+  padding: 26px 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+}
+.faq-item:last-child { border-bottom: 1px solid var(--border); }
+.faq-q {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  font-variation-settings: "WONK" 1;
+  padding-right: 20px;
+}
+.faq-q .no {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: var(--flash);
+  display: block;
+  margin-bottom: 10px;
+}
+.faq-a {
+  font-size: 15px;
+  line-height: 1.65;
+  color: rgba(240,230,220,0.78);
+}
+@media (max-width: 820px) {
+  .faq-item { grid-template-columns: 1fr; gap: 14px; }
+}
+
+/* ═══ FOOTER ═══ */
+footer {
+  padding: 80px 0 40px;
+  background: var(--ink);
+  border-top: 1px solid var(--border);
+}
+.foot-top {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 56px;
+}
+.foot-brand .logo { font-size: 30px; margin-bottom: 16px; display: inline-block; }
+.foot-brand p {
+  font-size: 14px;
+  color: rgba(240,230,220,0.62);
+  line-height: 1.6;
+  max-width: 32ch;
+  margin-bottom: 20px;
+}
+.foot-brand .cta {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--flash);
+}
+.foot-col h6 {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--flash);
+  margin-bottom: 18px;
+}
+.foot-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.foot-col a {
+  font-size: 14px;
+  color: var(--steel);
+  transition: color 0.2s;
+}
+.foot-col a:hover { color: var(--flash); }
+.foot-bottom {
+  padding-top: 26px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--steel);
+}
+@media (max-width: 900px) {
+  .foot-top { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .foot-bottom { flex-direction: column; gap: 10px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     NAVIGATION
+     ═══════════════════════════════════════════════ -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="/" class="logo">Mood<em>Swing</em></a>
+    <nav class="nav-links" aria-label="sections">
+      <a href="#types">Events</a>
+      <a href="#sequence">Process</a>
+      <a href="#menu">Flash menu</a>
+      <a href="#pricing">Group rates</a>
+      <a href="#calendar">Upcoming</a>
+      <a href="#book-party">Book</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="#book-party" class="btn btn-flash">Book a party</a>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════════
+     HERO — the group is the hero
+     ═══════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="/images/gen/party-group-backyard.webp" alt="Group of friends in a backyard, one getting inked while others watch and drink.">
+  </div>
+  <div class="wrap hero-inner">
+    <div>
+      <div class="hero-eyebrow">Mobile · Group · Event tattoo</div>
+      <h1>Your backyard. Your <em>crew.</em> Our studio in a case.</h1>
+      <p class="lede">Bachelor parties. Brand activations. Birthday weekends. Company offsites. Mood Swing arrives with the licensed artists, the sterile kit, and the flash menu — so the tattoo becomes the night, not a trip you schedule around it.</p>
+      <div class="hero-ctas">
+        <a href="#book-party" class="btn btn-flash">Book a party</a>
+        <a href="#types" class="btn btn-ghost">See event types</a>
+      </div>
+    </div>
+    <aside class="hero-facts">
+      <div class="ch">Typical event profile</div>
+      <div class="hero-facts-row">
+        <div class="v">8–20</div>
+        <div class="k">Guests<small>Not every guest gets inked — most parties run ~60% participation.</small></div>
+      </div>
+      <div class="hero-facts-row">
+        <div class="v">2–4h</div>
+        <div class="k">Duration<small>One or two artists working simultaneously on sterile stations.</small></div>
+      </div>
+      <div class="hero-facts-row">
+        <div class="v">$2.4k</div>
+        <div class="k">Avg event total<small>Flat rate + per-piece. Transparent, itemized, no tipping expected.</small></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     MARQUEE
+     ═══════════════════════════════════════════════ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Bachelor weekends</span>
+    <span>Brand activations</span>
+    <span>Music festivals</span>
+    <span>Company offsites</span>
+    <span>Birthday nights</span>
+    <span>Private clubs</span>
+    <span>Gallery openings</span>
+    <span>Hotel suites</span>
+    <span>Bachelor weekends</span>
+    <span>Brand activations</span>
+    <span>Music festivals</span>
+    <span>Company offsites</span>
+    <span>Birthday nights</span>
+    <span>Private clubs</span>
+    <span>Gallery openings</span>
+    <span>Hotel suites</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     EVENT TYPES
+     ═══════════════════════════════════════════════ -->
+<section id="types" class="types">
+  <div class="wrap">
+    <div class="types-head">
+      <div>
+        <div class="section-label">Event menu</div>
+        <h2>Six ways <em>to throw</em> a Mood Swing night.</h2>
+      </div>
+      <p>Every format uses the same licensed artists and the same sterile standard — what changes is the staging, the flash menu, and the coordination. Pick the closest match and we'll customize from there.</p>
+    </div>
+    <div class="types-grid">
+      <div class="type-card">
+        <img src="/images/gen/party-group-backyard.webp" alt="Backyard party with tattoo happening.">
+        <div class="type-card-body">
+          <div class="no">Event · 01</div>
+          <h3>The bachelor <em>weekend</em></h3>
+          <p>Ten to fourteen guests, one or two nights, matching-piece options curated to the groom's story. We coordinate with your Airbnb and arrive with stations pre-set.</p>
+          <div class="specs">
+            <span class="spec-chip">Matching pieces</span>
+            <span class="spec-chip">Flash menu</span>
+            <span class="spec-chip">Private suite</span>
+          </div>
+        </div>
+      </div>
+      <div class="type-card">
+        <img src="/images/gen/flash-wall-amber.webp" alt="Flash art on a wall under amber light.">
+        <div class="type-card-body">
+          <div class="no">Event · 02</div>
+          <h3>The brand <em>activation</em></h3>
+          <p>Pop-up tattoo experience at a store opening, launch party, or sponsor event. Curated flash sheet designed to your brand, live demonstration, guest queue management.</p>
+          <div class="specs">
+            <span class="spec-chip">Custom flash</span>
+            <span class="spec-chip">Queue management</span>
+            <span class="spec-chip">Branded aftercare</span>
+          </div>
+        </div>
+      </div>
+      <div class="type-card">
+        <img src="/images/gen/couch-session-warm.webp" alt="Home session in warm light.">
+        <div class="type-card-body">
+          <div class="no">Event · 03</div>
+          <h3>The birthday <em>night</em></h3>
+          <p>A quieter format — eight to twelve friends in a living room with a curated flash book and a single artist. Finish by 11pm, wake up with a matching tiny mark.</p>
+          <div class="specs">
+            <span class="spec-chip">Living room</span>
+            <span class="spec-chip">Flash book</span>
+            <span class="spec-chip">Single artist</span>
+          </div>
+        </div>
+      </div>
+      <div class="type-card">
+        <img src="/images/gen/needle-macro-ink.webp" alt="Macro of a tattoo being made.">
+        <div class="type-card-body">
+          <div class="no">Event · 04</div>
+          <h3>The company <em>offsite</em></h3>
+          <p>Not a team-building gimmick — an actual optional activity for the 30% of your company that's been wanting one anyway. Stationed near the bar. Consent waivers handled by us.</p>
+          <div class="specs">
+            <span class="spec-chip">Waiver handled</span>
+            <span class="spec-chip">Optional-station</span>
+            <span class="spec-chip">Insurance docs</span>
+          </div>
+        </div>
+      </div>
+      <div class="type-card">
+        <img src="/images/gen/setup-ritual-steel.webp" alt="Equipment layout with steel tray.">
+        <div class="type-card-body">
+          <div class="no">Event · 05</div>
+          <h3>The festival <em>booth</em></h3>
+          <p>A licensed, inspectable Mood Swing booth at your private festival or music event. Generator-independent lighting kit, curated flash list, on-site insurance certificate.</p>
+          <div class="specs">
+            <span class="spec-chip">Festival-ready</span>
+            <span class="spec-chip">Inspection pack</span>
+            <span class="spec-chip">Curated flash</span>
+          </div>
+        </div>
+      </div>
+      <div class="type-card">
+        <img src="/images/gen/aftercare-wrap-glow.webp" alt="Fresh wrap under warm light.">
+        <div class="type-card-body">
+          <div class="no">Event · 06</div>
+          <h3>The hotel-suite <em>night</em></h3>
+          <p>Las Vegas, Miami, New Orleans, Nashville. We partner with venues that permit in-room body-art. Concierge-style scheduling, pre-event style call, sunset arrival.</p>
+          <div class="specs">
+            <span class="spec-chip">Concierge</span>
+            <span class="spec-chip">Style call</span>
+            <span class="spec-chip">Venue-permitted</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SEQUENCE
+     ═══════════════════════════════════════════════ -->
+<section id="sequence" class="sequence">
+  <div class="wrap">
+    <div class="sequence-head">
+      <div class="section-label">From idea to aftercare</div>
+      <h2>How a Mood Swing party <em>actually</em> runs.</h2>
+      <p>Five beats. Each one handled. You text your group chat when we're twenty minutes out — the rest is us.</p>
+    </div>
+    <div class="sequence-timeline">
+      <div class="seq-step">
+        <div class="dot" data-n="01"></div>
+        <span class="t">Week 3 out</span>
+        <h4>The <em>brief</em> call</h4>
+        <p>Fifteen minutes with the event captain. Vibe, vibe goals, venue, guest count, matching-piece direction.</p>
+      </div>
+      <div class="seq-step">
+        <div class="dot" data-n="02"></div>
+        <span class="t">Week 2 out</span>
+        <h4>The <em>flash</em> drop</h4>
+        <p>A PDF of the curated flash menu, priced and lettered. Guests pick in advance or walk-up on the night.</p>
+      </div>
+      <div class="seq-step">
+        <div class="dot" data-n="03"></div>
+        <span class="t">Day of</span>
+        <h4>The <em>arrival</em></h4>
+        <p>Artists arrive 45 minutes before go-time. Stations set, sterile fields built, flash printed, lighting rigged.</p>
+      </div>
+      <div class="seq-step">
+        <div class="dot" data-n="04"></div>
+        <span class="t">Event hours</span>
+        <h4>The <em>night</em></h4>
+        <p>Two stations running simultaneously. Intake on your iPad, waivers e-signed. Aftercare pouches handed out live.</p>
+      </div>
+      <div class="seq-step">
+        <div class="dot" data-n="05"></div>
+        <span class="t">Day 3, 7, 14</span>
+        <h4>The <em>aftercare</em></h4>
+        <p>A group text thread with every guest. Check-ins on day 3, 7, 14. Free touch-ups inside sixty days.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     FLASH MENU
+     ═══════════════════════════════════════════════ -->
+<section id="menu" class="menu">
+  <div class="wrap menu-inner">
+    <div class="menu-head">
+      <h2>A flash menu, <em>priced</em> like a cocktail list.</h2>
+      <p>Every event gets a curated sheet of flash — twenty-five to forty designs, pre-sized for common placements, pre-priced so nobody has to do math at a party. Guests pick, sign, sit down. Custom work is quoted on site.</p>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-item"><span class="nm">Small hand-poke <em>lettering</em><small>Name, initial, tiny word. Under thirty minutes.</small></span><span class="pr">$80</span></div>
+      <div class="menu-item"><span class="nm">Matchbook <em>flame</em><small>Traditional matchstick or matchbook flame motif.</small></span><span class="pr">$120</span></div>
+      <div class="menu-item"><span class="nm">Cherry / rose / <em>snake</em><small>American traditional icon, 2–3 inches.</small></span><span class="pr">$150</span></div>
+      <div class="menu-item"><span class="nm">Moth or <em>dagger</em><small>Blackwork, 3–4 inches, fine-line detail.</small></span><span class="pr">$180</span></div>
+      <div class="menu-item"><span class="nm">Bluebird <em>traditional</em><small>Classic sailor bluebird with banner.</small></span><span class="pr">$220</span></div>
+      <div class="menu-item"><span class="nm">Horseshoe with <em>lucky</em> number<small>Traditional, custom number, shaded.</small></span><span class="pr">$220</span></div>
+      <div class="menu-item"><span class="nm">Fine-line <em>portrait</em> silhouette<small>Pet outline or figure silhouette, up to 4 inches.</small></span><span class="pr">$280</span></div>
+      <div class="menu-item"><span class="nm">Matching-pair <em>pieces</em><small>Two complementary designs for couples or friends. Priced per pair.</small></span><span class="pr">$320 / pair</span></div>
+      <div class="menu-item"><span class="nm">Script <em>phrase</em><small>Up to eight words, varied line weight, hand-lettered.</small></span><span class="pr">$260</span></div>
+      <div class="menu-item"><span class="nm">Flash <em>floral</em><small>Rose bundle, wildflower sprig, botanical line work.</small></span><span class="pr">$340</span></div>
+      <div class="menu-item"><span class="nm">Classic <em>Panther</em><small>American traditional panther head, 4–5 inches.</small></span><span class="pr">$380</span></div>
+      <div class="menu-item"><span class="nm">Custom <em>brief</em><small>Quoted on site. Usually $150–$800 depending on size and style.</small></span><span class="pr">Quoted</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     PRICING — group rates
+     ═══════════════════════════════════════════════ -->
+<section id="pricing" class="pricing">
+  <div class="wrap">
+    <div class="pricing-head">
+      <div class="section-label">Group rates</div>
+      <h2>Three party tiers. <em>Flat</em> book. Per-piece after.</h2>
+      <p>Every tier includes setup, cleanup, licensed artists, sterile equipment, aftercare kits, day-3 / day-7 / day-14 check-ins, and our $2M professional liability. Per-piece pricing follows the flash menu.</p>
+    </div>
+    <div class="tiers">
+      <div class="tier">
+        <div class="lbl">Tier · 01</div>
+        <h3>House <em>night</em></h3>
+        <div class="pr">
+          <div class="v">$1,200</div>
+          <small>Flat · Up to 8 guests · 1 artist · 3hrs</small>
+        </div>
+        <p>A single artist, your living room, a curated eight-piece flash sheet. The quiet version — dinner party energy, not festival energy.</p>
+        <ul class="inc">
+          <li>1 licensed artist, 1 station</li>
+          <li>Curated 8-piece flash menu</li>
+          <li>Aftercare kit per tattooed guest</li>
+          <li>Day-3, 7, 14 check-ins for all guests</li>
+          <li>60-day touch-up window, free</li>
+        </ul>
+        <a href="#book-party" class="book">Book this tier →</a>
+      </div>
+      <div class="tier hot">
+        <span class="tag">Most booked</span>
+        <div class="lbl">Tier · 02</div>
+        <h3>The <em>standard</em> party</h3>
+        <div class="pr">
+          <div class="v">$2,400</div>
+          <small>Flat · Up to 16 guests · 2 artists · 4hrs</small>
+        </div>
+        <p>Two artists, two stations, a thirty-piece flash menu, a printed event rider, branded aftercare pouches. The format we run most weekends.</p>
+        <ul class="inc">
+          <li>2 licensed artists, 2 stations</li>
+          <li>Curated 30-piece flash menu, printed</li>
+          <li>Branded aftercare pouches</li>
+          <li>On-site intake + e-waiver</li>
+          <li>Day-3, 7, 14 group chat check-ins</li>
+          <li>60-day touch-up window, free</li>
+        </ul>
+        <a href="#book-party" class="book">Book this tier →</a>
+      </div>
+      <div class="tier">
+        <div class="lbl">Tier · 03</div>
+        <h3>The <em>activation</em></h3>
+        <div class="pr">
+          <div class="v">$4,800+</div>
+          <small>Flat · Up to 40 guests · 3 artists · 6hrs</small>
+        </div>
+        <p>Three artists, full-day footprint, custom-designed flash sheet to your brand or event theme, photographer coordination, printed materials, on-site inspection pack.</p>
+        <ul class="inc">
+          <li>3 licensed artists, 3 stations</li>
+          <li>Custom flash sheet (5 designs)</li>
+          <li>On-site inspection pack for venue</li>
+          <li>Photographer coordination on request</li>
+          <li>Full printed menu + aftercare</li>
+          <li>60-day touch-up window, free</li>
+        </ul>
+        <a href="#book-party" class="book">Request a quote →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     ADD-ONS
+     ═══════════════════════════════════════════════ -->
+<section class="addons">
+  <div class="wrap">
+    <div class="addons-head">
+      <div>
+        <div class="section-label">Event rider · Add-ons</div>
+        <h2>Stack these on <em>any</em> tier.</h2>
+      </div>
+      <p>Everything we've learned from a year of running parties — distilled into modular upgrades that you can add to any of the three base tiers above. Pick what fits your night.</p>
+    </div>
+    <div class="addon-grid">
+      <div class="addon">
+        <div class="num">+ 01</div>
+        <h5>Custom flash brief</h5>
+        <p>Work with our art director to design five custom flash designs specific to your event, brand, or inside jokes.</p>
+        <div class="pr">+ $480</div>
+      </div>
+      <div class="addon">
+        <div class="num">+ 02</div>
+        <h5>Third artist</h5>
+        <p>Add a third licensed artist for higher throughput. Recommended for parties over 14 guests or strict 3-hour windows.</p>
+        <div class="pr">+ $600</div>
+      </div>
+      <div class="addon">
+        <div class="num">+ 03</div>
+        <h5>On-site photographer</h5>
+        <p>Event photographer with a retouched gallery delivered inside 48 hours. Includes portraits of every tattooed guest.</p>
+        <div class="pr">+ $720</div>
+      </div>
+      <div class="addon">
+        <div class="num">+ 04</div>
+        <h5>Branded aftercare pouches</h5>
+        <p>Printed pouches with your brand, logo, or event mark. Everyone leaves with a real keepsake — not a plastic baggie.</p>
+        <div class="pr">+ $12 / guest</div>
+      </div>
+      <div class="addon">
+        <div class="num">+ 05</div>
+        <h5>Vegas / Miami / NOLA</h5>
+        <p>Out-of-state travel for our core roster. Includes airfare, lodging, and permit coordination with the venue.</p>
+        <div class="pr">+ $1,400</div>
+      </div>
+      <div class="addon">
+        <div class="num">+ 06</div>
+        <h5>DJ pairing</h5>
+        <p>We partner with resident DJs in five cities for the ambient-house / lo-fi vibe that matches a party-tattoo night.</p>
+        <div class="pr">+ $600</div>
+      </div>
+      <div class="addon">
+        <div class="num">+ 07</div>
+        <h5>Extended touch-up window</h5>
+        <p>Extend the free touch-up window from 60 days to 180 days. Ideal for destination events where travel back is expensive.</p>
+        <div class="pr">+ $240</div>
+      </div>
+      <div class="addon">
+        <div class="num">+ 08</div>
+        <h5>Walk-through consult</h5>
+        <p>An artist visits your venue the week before to walk the space, check lighting, and plan station placement.</p>
+        <div class="pr">+ $180</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     PROOF
+     ═══════════════════════════════════════════════ -->
+<section class="proof">
+  <div class="wrap proof-grid">
+    <div class="proof-img">
+      <img src="/images/gen/party-group-backyard.webp" alt="Backyard party with a tattoo in progress and friends watching.">
+      <div class="stamp">Event 0408 · Birthday · Backyard</div>
+    </div>
+    <div class="proof-copy">
+      <blockquote>My sister pitched this as a joke. By 10pm half the wedding party had a matching flame on their ankle and my brother-in-law was crying laughing taking photos of it. <em>The artist had the sterile-field stuff laid out before anyone had even finished the first drink.</em> It was the actual highlight of the weekend.</blockquote>
+      <div class="cite">Priya S · Bachelorette · Nashville, April 2026</div>
+
+      <div class="proof-facts">
+        <div class="proof-fact">
+          <div class="v">18</div>
+          <div class="k">Pieces that night</div>
+        </div>
+        <div class="proof-fact">
+          <div class="v">3h</div>
+          <div class="k">On-site</div>
+        </div>
+        <div class="proof-fact">
+          <div class="v">0</div>
+          <div class="k">Incidents / complaints</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     CALENDAR
+     ═══════════════════════════════════════════════ -->
+<section id="calendar" class="calendar">
+  <div class="wrap">
+    <div class="calendar-head">
+      <div>
+        <div class="section-label">Recent + Upcoming</div>
+        <h2>The last <em>ten</em> events on our books.</h2>
+      </div>
+      <p>We keep the calendar visible so you can see what's shipping — public ones, anyway. Private events and brand activations are redacted. This is the baseline you'd be joining if you booked today.</p>
+    </div>
+    <div class="cal-list">
+      <div class="cal-row">
+        <div class="d">04·28<small>Tue</small></div>
+        <div class="type">Bachelor · Private</div>
+        <div class="title">Brenn + crew · <em>matching flame</em></div>
+        <div class="loc">Nashville · Airbnb suite</div>
+        <div class="st">Confirmed</div>
+      </div>
+      <div class="cal-row">
+        <div class="d">05·03<small>Sun</small></div>
+        <div class="type">Activation · Brand</div>
+        <div class="title">Saturn Beverage · <em>launch</em> party</div>
+        <div class="loc">Austin · Rooftop</div>
+        <div class="st">Confirmed</div>
+      </div>
+      <div class="cal-row">
+        <div class="d">05·10<small>Sun</small></div>
+        <div class="type">House night</div>
+        <div class="title">Marcus's 40th</div>
+        <div class="loc">New Orleans · Uptown</div>
+        <div class="st">Confirmed</div>
+      </div>
+      <div class="cal-row">
+        <div class="d">05·17<small>Sun</small></div>
+        <div class="type">Hotel suite</div>
+        <div class="title">Anniversary · <em>pair</em> session</div>
+        <div class="loc">Miami · Fontainebleau</div>
+        <div class="st">Confirmed</div>
+      </div>
+      <div class="cal-row">
+        <div class="d">05·24<small>Sun</small></div>
+        <div class="type">Festival booth</div>
+        <div class="title">Echo Gardens · private festival</div>
+        <div class="loc">Marfa, TX</div>
+        <div class="st">Hold</div>
+      </div>
+      <div class="cal-row">
+        <div class="d">04·12<small>Sat</small></div>
+        <div class="type">Company offsite</div>
+        <div class="title">Helix Labs · <em>annual</em> retreat</div>
+        <div class="loc">Austin · Hill Country</div>
+        <div class="st past">Shipped</div>
+      </div>
+      <div class="cal-row">
+        <div class="d">04·08<small>Tue</small></div>
+        <div class="type">Bachelor · Private</div>
+        <div class="title">Reid + Co · <em>matching</em> daggers</div>
+        <div class="loc">New Orleans · Garden District</div>
+        <div class="st past">Shipped</div>
+      </div>
+      <div class="cal-row">
+        <div class="d">03·30<small>Mon</small></div>
+        <div class="type">Activation · Brand</div>
+        <div class="title">Field Notes · <em>store</em> opening</div>
+        <div class="loc">Austin · East</div>
+        <div class="st past">Shipped</div>
+      </div>
+      <div class="cal-row">
+        <div class="d">03·22<small>Sun</small></div>
+        <div class="type">Birthday night</div>
+        <div class="title">Priya's 30th · <em>flame</em> ankle set</div>
+        <div class="loc">Nashville · East side</div>
+        <div class="st past">Shipped</div>
+      </div>
+      <div class="cal-row">
+        <div class="d">03·15<small>Sun</small></div>
+        <div class="type">Hotel suite</div>
+        <div class="title">Wedding party · <em>custom</em> sets</div>
+        <div class="loc">Las Vegas · Fontainebleau</div>
+        <div class="st past">Shipped</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     RIDER — what you need to know
+     ═══════════════════════════════════════════════ -->
+<section class="rider">
+  <div class="wrap">
+    <div class="rider-head">
+      <div class="section-label">Event rider · The things we ask</div>
+      <h2>What we <em>need</em> from you (and what we bring).</h2>
+      <p>Two short lists. The left column is everything you need to have ready — the right column is everything we bring. If there's a gap, we tell you before booking.</p>
+    </div>
+    <div class="rider-grid">
+      <div class="rider-col">
+        <h3>What you provide</h3>
+        <ul>
+          <li><span class="n">01</span><div><b>A room with power and a door</b><p>Any indoor or sheltered outdoor space with a standard outlet within ten feet of where we'll be working. A door that closes for privacy is preferred.</p></div></li>
+          <li><span class="n">02</span><div><b>Two tables we can cover</b><p>We bring barrier film for every surface we touch. Two card tables, a kitchen island, or a single dining table works. We can bring ours on request.</p></div></li>
+          <li><span class="n">03</span><div><b>One bathroom access</b><p>For hand-washing and guest prep. If the venue has no bathroom nearby, we bring a portable sanitation station for an additional $60.</p></div></li>
+          <li><span class="n">04</span><div><b>A guest list by day of</b><p>Final guest count helps us size the flash menu and staffing. A $40 per-guest minimum applies if guest count runs more than 20% over.</p></div></li>
+          <li><span class="n">05</span><div><b>Sobriety check</b><p>We don't tattoo visibly intoxicated guests. Your event stays legal, your guests stay safe, your photos still look great. We'll handle it gently.</p></div></li>
+          <li><span class="n">06</span><div><b>Venue body-art permission</b><p>We verify this with your venue in advance. For rented spaces we need a written note from the property owner or manager allowing body-art.</p></div></li>
+        </ul>
+      </div>
+      <div class="rider-col">
+        <h3>What we bring</h3>
+        <ul>
+          <li><span class="n">01</span><div><b>Licensed, insured artists</b><p>Every Mood Swing artist carries a current state body-art license and $2M in professional liability insurance. Certificate on request.</p></div></li>
+          <li><span class="n">02</span><div><b>Sterile kit · one per artist</b><p>Single-use cartridges, sealed cups, autoclave-processed reusables. Every sterilization step logged and retained for seven years.</p></div></li>
+          <li><span class="n">03</span><div><b>5600K daylight lighting</b><p>Full ring-light rig plus side fill. We don't rely on your home lighting — the work gets shop-quality color and contrast.</p></div></li>
+          <li><span class="n">04</span><div><b>A printed flash menu</b><p>Curated, priced, pre-sized. 25–40 options depending on tier. You can add custom work on-site at a quoted rate.</p></div></li>
+          <li><span class="n">05</span><div><b>Consent flow · on iPad</b><p>Each guest signs a state-compliant consent form on arrival. We check ID, photograph the piece at completion, and retain records for seven years.</p></div></li>
+          <li><span class="n">06</span><div><b>Aftercare pouches · per guest</b><p>Second-skin bandage applied live. Unscented balm, printed aftercare card, text check-in schedule already loaded in a group thread.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     BOOK A PARTY
+     ═══════════════════════════════════════════════ -->
+<section id="book-party" class="book-party">
+  <div class="wrap">
+    <div class="book-party-head">
+      <div class="section-label">Put it on the books</div>
+      <h2>Let's talk about <em>your</em> night.</h2>
+      <p>Fifteen-minute brief call. We come back within four working hours with a tier recommendation, a rough quote, and two proposed dates. Nothing committed until you say yes.</p>
+    </div>
+    <form class="party-form" onsubmit="event.preventDefault(); this.querySelector('.party-submit').textContent='Thanks — we\\'ll text within 4 hours.';">
+      <div class="form-row">
+        <div class="field"><label>Event captain</label><input type="text" required placeholder="Whose party is this?"></div>
+        <div class="field"><label>Email</label><input type="email" required placeholder="where we'll send the quote"></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label>Phone (sms ok)</label><input type="tel" placeholder="optional — speeds up booking"></div>
+        <div class="field"><label>Event type</label>
+          <select>
+            <option>Bachelor / bachelorette weekend</option>
+            <option>Birthday night</option>
+            <option>House night</option>
+            <option>Brand activation</option>
+            <option>Company offsite</option>
+            <option>Hotel suite</option>
+            <option>Festival booth</option>
+            <option>Other — tell us</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label>Approx date</label><input type="text" placeholder="month, weekend, or exact day"></div>
+        <div class="field"><label>Guest count</label><input type="text" placeholder="8, 14, ~20, etc."></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label>City</label><input type="text" placeholder="where we'd travel to"></div>
+        <div class="field"><label>Tier interest</label>
+          <select>
+            <option>House night · $1,200</option>
+            <option>Standard party · $2,400</option>
+            <option>Activation · $4,800+</option>
+            <option>Not sure — you recommend</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field full"><label>Tell us about the night</label>
+          <textarea rows="4" placeholder="Vibe, venue, inside jokes, any sponsor partners, anyone famous coming. The more we know, the better the flash menu we draft."></textarea>
+        </div>
+      </div>
+      <div class="form-cta">
+        <p>We reply within 4 working hours · no deposit until booking confirmed</p>
+        <button class="party-submit" type="submit">Send brief →</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     FAQ
+     ═══════════════════════════════════════════════ -->
+<section class="faq">
+  <div class="wrap">
+    <h2>Event <em>questions</em> we're asked most.</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q"><span class="no">Q·01</span>Is this even legal in my state / city?</div>
+        <div class="faq-a">Body-art permits are state and county level. We only book in jurisdictions where mobile body-art is legal AND where our artists hold the specific at-location endorsement. We confirm during the brief call — and refund immediately if we can't clear it.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="no">Q·02</span>What if a guest is too drunk?</div>
+        <div class="faq-a">We don't tattoo visibly intoxicated guests. We'll gently pass on a piece and, if they sober up and come back later in the night, we'll pick it up. Nobody is ever shamed — we just don't do it. Your lawyer will appreciate this.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="no">Q·03</span>How many guests actually get inked?</div>
+        <div class="faq-a">Our typical party runs about 60% guest participation. We price the base tier based on that ratio. Per-piece costs only apply for the guests who actually sit down — no minimum, no forced upsell.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="no">Q·04</span>Can you do truly custom work during an event?</div>
+        <div class="faq-a">Yes, up to about 30 minutes of chair-time. If a guest wants something larger or more custom, we'll quote it and either book them for a later solo session or extend the event with a per-hour rate.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="no">Q·05</span>What about insurance if something goes wrong?</div>
+        <div class="faq-a">Every artist carries $2M in professional liability insurance. We provide a certificate of insurance to your venue on request. We also have hosts' liability coverage that can name your venue or event co as additional insured for a nominal fee.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="no">Q·06</span>How fast can you turn around a party?</div>
+        <div class="faq-a">Typical lead time is two weeks for local events, three weeks for travel events. We can sometimes fit same-week house-nights when artists have openings — ask, and if the match works, we'll make it happen.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="no">Q·07</span>Can we bring alcohol?</div>
+        <div class="faq-a">Yes, your guests can drink. We just won't tattoo the intoxicated ones (see Q·02). Bring what you want to bring — we'll keep the flow respectful and sensible.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="no">Q·08</span>Do you do non-tattoo work (flash sales, merch, prints)?</div>
+        <div class="faq-a">For brand activations, we partner with a screen-printer who can print merch on-site synced to the same flash menu. Ask about this for activations — it's one of the most-requested add-ons.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER
+     ═══════════════════════════════════════════════ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="/" class="logo">Mood<em>Swing</em></a>
+        <p>The first premium mobile tattoo brand on the internet — built around groups, events, and private parties. Licensed, insured, and scheduled.</p>
+        <a href="#book-party" class="cta">hello@moodswing.ink →</a>
+      </div>
+      <div class="foot-col">
+        <h6>Events</h6>
+        <ul>
+          <li><a href="#types">All event types</a></li>
+          <li><a href="#pricing">Group rates</a></li>
+          <li><a href="#menu">Flash menu</a></li>
+          <li><a href="#calendar">Upcoming</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h6>Fine print</h6>
+        <ul>
+          <li><a href="#">Insurance certificate</a></li>
+          <li><a href="#">Permits + licensing</a></li>
+          <li><a href="#">Venue one-pager</a></li>
+          <li><a href="#">Terms of event</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h6>Elsewhere</h6>
+        <ul>
+          <li><a href="/the-roster.html">The Roster</a></li>
+          <li><a href="/your-couch.html">Your Couch</a></li>
+          <li><a href="/the-setup.html">The Setup</a></li>
+          <li><a href="/ink-and-skin.html">Ink &amp; Skin</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div>© 2026 Mood Swing · The studio shows up. The party stays yours.</div>
+      <div>Concept · The Party · v1</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

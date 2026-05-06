@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mood Swing — The Roster</title>
+<meta name="description" content="Browse artists. Pick your person. They come to you. Mood Swing is the Uber for tattoos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/*
+  CONCEPT: THE ROSTER
+  Thesis: "The site is a talent platform — you browse artists like a roster,
+  pick your person, they come to you."
+
+  Thomas pitched Uber/Airbnb for tattoos. That's a PLATFORM, not a studio.
+  This prototype makes the artist roster the hero. The first thing you see
+  isn't a headline — it's the people who do the work.
+
+  Token names from the tattoo process:
+  --ink: black tattoo ink (foundation dark)
+  --needle: surgical steel in low light (surface)
+  --wrap: second-skin bandage (elevated surface)
+  --steel: autoclave/equipment (muted)
+  --skin: human skin under warm light (primary text)
+  --flash: flash-sheet gold (accent)
+  --bruise: fresh tattoo purple (secondary accent)
+  --saline: sterile wash green (trust sections)
+*/
+:root {
+  --ink:       #0D0D0F;
+  --needle:    #1A1A1E;
+  --wrap:      #2A2420;
+  --steel:     #6B6B6B;
+  --skin:      #F0E6DC;
+  --flash:     #C9A84C;
+  --flash-glow:#E8D48B;
+  --bruise:    #4A3B5E;
+  --saline:    #E8F0E8;
+
+  --serif:  'Fraunces', ui-serif, Georgia, serif;
+  --sans:   'DM Sans', -apple-system, sans-serif;
+  --mono:   'JetBrains Mono', monospace;
+
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  --gutter: 48px;
+  --max: 1280px;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   RESET + BASE
+   ═══════════════════════════════════════════════════════════ */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body {
+  background: var(--ink);
+  color: var(--skin);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+img { max-width: 100%; display: block; }
+::selection { background: var(--flash); color: var(--ink); }
+a { color: inherit; text-decoration: none; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+@media (max-width: 560px) { :root { --gutter: 20px; } }
+
+/* ═══════════════════════════════════════════════════════════
+   NAVIGATION — platform-style with wordmark + dual CTAs
+   ═══════════════════════════════════════════════════════════ */
+header.nav-bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(13,13,15,0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--needle);
+  padding: 16px 0;
+}
+header.nav-bar .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.wordmark {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 400;
+  font-variation-settings: "opsz" 144, "WONK" 1, "SOFT" 80;
+  letter-spacing: -0.02em;
+}
+.wordmark .mood { color: var(--flash); }
+.wordmark .swing { color: var(--skin); font-variation-settings: "opsz" 144, "WONK" 0, "SOFT" 20; }
+nav.links {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+}
+nav.links a {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--steel);
+  transition: color 0.15s;
+}
+nav.links a:hover { color: var(--flash); }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: var(--r-md);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  font-weight: 500;
+  transition: all 0.15s;
+  cursor: pointer;
+}
+.btn-flash {
+  background: var(--flash);
+  color: var(--ink);
+}
+.btn-flash:hover {
+  background: var(--flash-glow);
+  transform: translateY(-1px);
+}
+.btn-outline {
+  border: 1px solid var(--needle);
+  color: var(--skin);
+  background: transparent;
+}
+.btn-outline:hover {
+  border-color: var(--flash);
+  color: var(--flash);
+}
+@media (max-width: 720px) {
+  nav.links a:not(.btn) { display: none; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   HERO — The Roster is the hero.
+   No big headline first. The ARTISTS are the first thing you see.
+   A horizontal-scrolling roster of artist cards.
+   The headline is secondary, beneath the roster.
+   ═══════════════════════════════════════════════════════════ */
+section.hero-roster {
+  padding: 64px 0 48px;
+  border-bottom: 1px solid var(--needle);
+}
+.hero-eyebrow {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--flash);
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 20px;
+  height: 1px;
+  background: var(--flash);
+}
+/* Artist roster — horizontal scroll on all viewports */
+.roster {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding: 8px 0 24px;
+  margin: 0 calc(-1 * var(--gutter));
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+.roster::-webkit-scrollbar { height: 4px; }
+.roster::-webkit-scrollbar-track { background: var(--needle); border-radius: 2px; }
+.roster::-webkit-scrollbar-thumb { background: var(--flash); border-radius: 2px; }
+.artist-card {
+  flex: 0 0 320px;
+  scroll-snap-align: start;
+  background: var(--needle);
+  border: 1px solid var(--wrap);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  transition: border-color 0.2s, transform 0.2s;
+  cursor: pointer;
+}
+.artist-card:hover {
+  border-color: var(--flash);
+  transform: translateY(-4px);
+}
+.artist-card .card-image {
+  aspect-ratio: 1 / 1;
+  background: var(--wrap);
+  overflow: hidden;
+  position: relative;
+}
+.artist-card .card-image img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+.artist-card:hover .card-image img {
+  transform: scale(1.05);
+}
+/* Style tags on artist card */
+.artist-card .styles {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.artist-card .styles span {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(13,13,15,0.75);
+  backdrop-filter: blur(8px);
+  color: var(--skin);
+}
+.artist-card .card-info {
+  padding: 20px 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.artist-card .card-name {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 400;
+  font-variation-settings: "opsz" 144, "WONK" 0, "SOFT" 40;
+}
+.artist-card .card-meta {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--steel);
+  letter-spacing: 0.06em;
+  display: flex;
+  gap: 16px;
+}
+.artist-card .card-rating {
+  color: var(--flash);
+}
+.artist-card .card-book {
+  margin-top: 12px;
+  display: block;
+  text-align: center;
+  padding: 10px;
+  border: 1px solid var(--wrap);
+  border-radius: var(--r-sm);
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--flash);
+  letter-spacing: 0.06em;
+  transition: all 0.15s;
+}
+.artist-card:hover .card-book {
+  background: var(--flash);
+  color: var(--ink);
+  border-color: var(--flash);
+}
+/* Below the roster: the headline + sub */
+.hero-text {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: end;
+}
+.hero-text h1 {
+  font-family: var(--serif);
+  font-size: clamp(40px, 5.5vw, 72px);
+  font-weight: 400;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+  font-variation-settings: "opsz" 144, "WONK" 1, "SOFT" 60;
+}
+.hero-text h1 em {
+  font-style: italic;
+  color: var(--flash);
+  font-variation-settings: "opsz" 144, "WONK" 1, "SOFT" 100;
+}
+.hero-right {
+  max-width: 44ch;
+}
+.hero-right p {
+  font-size: 17px;
+  color: var(--steel);
+  line-height: 1.55;
+  margin-bottom: 28px;
+}
+.hero-right .ctas {
+  display: flex;
+  gap: 12px;
+}
+@media (max-width: 820px) {
+  .hero-text { grid-template-columns: 1fr; gap: 24px; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SECTION SCAFFOLDING
+   ═══════════════════════════════════════════════════════════ */
+section.band {
+  padding: 96px 0;
+  border-bottom: 1px solid var(--needle);
+}
+.section-head {
+  margin-bottom: 56px;
+}
+.section-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--flash);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.section-label::before {
+  content: '';
+  width: 16px;
+  height: 1px;
+  background: var(--flash);
+}
+h2 {
+  font-family: var(--serif);
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  font-variation-settings: "opsz" 144, "WONK" 0, "SOFT" 40;
+  max-width: 20ch;
+  margin-bottom: 16px;
+}
+h2 em {
+  font-style: italic;
+  color: var(--flash);
+  font-variation-settings: "opsz" 144, "WONK" 1, "SOFT" 80;
+}
+p.section-desc {
+  font-size: 16px;
+  color: var(--steel);
+  max-width: 56ch;
+  line-height: 1.55;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   HOW IT WORKS — Three steps with flash-sheet numbering
+   ═══════════════════════════════════════════════════════════ */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border: 1px solid var(--needle);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+.step {
+  padding: 40px 32px;
+  border-right: 1px solid var(--needle);
+  background: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.step:last-child { border-right: none; }
+.step .step-num {
+  font-family: var(--serif);
+  font-size: 56px;
+  font-weight: 300;
+  color: var(--flash);
+  line-height: 1;
+  font-variation-settings: "opsz" 144, "WONK" 1, "SOFT" 80;
+  /* The numbers reference flash-sheet style — hand-drawn feeling */
+}
+.step h3 {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 400;
+  font-variation-settings: "opsz" 144, "WONK" 0, "SOFT" 40;
+}
+.step p {
+  font-size: 15px;
+  color: var(--steel);
+  line-height: 1.55;
+}
+.step .step-detail {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--needle);
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--flash);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+@media (max-width: 820px) {
+  .steps-grid { grid-template-columns: 1fr; }
+  .step { border-right: none; border-bottom: 1px solid var(--needle); }
+  .step:last-child { border-bottom: none; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   IMAGE DIVIDER — full-bleed with fade edges
+   ═══════════════════════════════════════════════════════════ */
+.img-divider {
+  width: 100%;
+  height: 360px;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--needle);
+}
+.img-divider img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.img-divider::before,
+.img-divider::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0;
+  height: 80px;
+  z-index: 1;
+}
+.img-divider::before {
+  top: 0;
+  background: linear-gradient(to bottom, var(--ink), transparent);
+}
+.img-divider::after {
+  bottom: 0;
+  background: linear-gradient(to top, var(--ink), transparent);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   THE SETUP — Trust section with split layout
+   Two columns: the argument on left, the proof on right.
+   ═══════════════════════════════════════════════════════════ */
+.trust-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: start;
+}
+.trust-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+.trust-list li {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--needle);
+  display: flex;
+  gap: 16px;
+  align-items: start;
+}
+.trust-list li:last-child { border-bottom: none; }
+.trust-list .trust-icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-sm);
+  background: var(--needle);
+  border: 1px solid var(--wrap);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--flash);
+}
+.trust-list strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 400;
+  margin-bottom: 4px;
+  font-variation-settings: "opsz" 144, "SOFT" 40;
+}
+.trust-list span {
+  font-size: 14px;
+  color: var(--steel);
+  line-height: 1.5;
+}
+.trust-image {
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border: 1px solid var(--needle);
+}
+.trust-image img {
+  width: 100%;
+  height: auto;
+}
+/* Saline-tinted trust badge */
+.trust-badge {
+  margin-top: 24px;
+  padding: 16px 20px;
+  border-radius: var(--r-md);
+  background: rgba(232, 240, 232, 0.06);
+  border: 1px solid rgba(232, 240, 232, 0.15);
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--saline);
+  line-height: 1.5;
+  display: flex;
+  gap: 12px;
+  align-items: start;
+}
+.trust-badge .badge-dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--saline);
+  margin-top: 4px;
+}
+@media (max-width: 820px) {
+  .trust-split { grid-template-columns: 1fr; gap: 32px; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PRICING — Three tiers, platform style
+   ═══════════════════════════════════════════════════════════ */
+.pricing-tiers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.price-card {
+  background: var(--needle);
+  border: 1px solid var(--wrap);
+  border-radius: var(--r-lg);
+  padding: 36px 28px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  transition: border-color 0.2s, transform 0.2s;
+  position: relative;
+}
+.price-card:hover { border-color: var(--flash); }
+.price-card.popular {
+  border-color: var(--flash);
+  background: linear-gradient(160deg, var(--needle), rgba(201,168,76,0.06));
+  transform: translateY(-6px);
+}
+.price-card.popular::before {
+  content: 'Most booked';
+  position: absolute;
+  top: -11px;
+  left: 24px;
+  background: var(--flash);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-weight: 500;
+}
+.price-card .tier-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--steel);
+  text-transform: uppercase;
+}
+.price-card .tier-name {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 400;
+  font-variation-settings: "opsz" 144, "WONK" 0, "SOFT" 40;
+}
+.price-card .tier-price {
+  font-family: var(--serif);
+  font-size: 36px;
+  font-weight: 300;
+  color: var(--flash);
+  font-variation-settings: "opsz" 144, "SOFT" 40;
+  line-height: 1;
+}
+.price-card .tier-price small {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--steel);
+  margin-left: 4px;
+}
+.price-card .tier-desc {
+  font-size: 14px;
+  color: var(--steel);
+  line-height: 1.55;
+  min-height: 3.5em;
+}
+.price-card .tier-features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0;
+}
+.price-card .tier-features li {
+  font-size: 13.5px;
+  color: var(--skin);
+  display: flex;
+  gap: 12px;
+  align-items: start;
+  line-height: 1.5;
+}
+.price-card .tier-features li::before {
+  content: '—';
+  color: var(--flash);
+  font-family: var(--mono);
+  flex-shrink: 0;
+}
+.price-card .tier-cta {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--wrap);
+}
+.price-card .tier-cta a {
+  display: block;
+  text-align: center;
+  padding: 11px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--wrap);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--flash);
+  transition: all 0.15s;
+}
+.price-card .tier-cta a:hover {
+  background: var(--flash);
+  color: var(--ink);
+  border-color: var(--flash);
+}
+.price-card.popular .tier-cta a {
+  background: var(--flash);
+  color: var(--ink);
+  border-color: var(--flash);
+}
+.price-card.popular .tier-cta a:hover {
+  background: var(--flash-glow);
+}
+@media (max-width: 820px) {
+  .pricing-tiers { grid-template-columns: 1fr; }
+  .price-card.popular { transform: none; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   EVENTS — The party angle. Separate section, different energy.
+   Uses the bruise accent for variety.
+   ═══════════════════════════════════════════════════════════ */
+.events-section {
+  background: var(--needle);
+  border-bottom: 1px solid var(--wrap);
+}
+.events-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+.events-grid .events-text h2 {
+  color: var(--skin);
+}
+.events-grid .events-text h2 em {
+  color: var(--bruise);
+  font-variation-settings: "opsz" 144, "WONK" 1, "SOFT" 80;
+}
+.event-types {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 28px;
+}
+.event-type {
+  padding: 16px;
+  background: var(--ink);
+  border: 1px solid var(--wrap);
+  border-radius: var(--r-md);
+}
+.event-type h4 {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 400;
+  margin-bottom: 4px;
+  font-variation-settings: "opsz" 144, "SOFT" 40;
+}
+.event-type p {
+  font-size: 12px;
+  color: var(--steel);
+  line-height: 1.45;
+}
+.events-image {
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border: 1px solid var(--wrap);
+}
+.events-image img {
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 820px) {
+  .events-grid { grid-template-columns: 1fr; gap: 32px; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SERVICE AREA — Where do we go?
+   ═══════════════════════════════════════════════════════════ */
+.area-callout {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 28px 32px;
+  background: var(--needle);
+  border: 1px solid var(--wrap);
+  border-radius: var(--r-lg);
+}
+.area-callout .area-dot {
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--flash);
+  box-shadow: 0 0 16px var(--flash);
+}
+.area-callout p {
+  font-size: 16px;
+  color: var(--skin);
+}
+.area-callout p strong {
+  color: var(--flash);
+}
+.area-callout .area-cta {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+@media (max-width: 700px) {
+  .area-callout { flex-direction: column; text-align: center; }
+  .area-callout .area-cta { margin-left: 0; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   CTA — Final conversion section
+   ═══════════════════════════════════════════════════════════ */
+section.final-cta {
+  padding: 140px 0;
+  text-align: center;
+  border-bottom: none;
+  position: relative;
+  overflow: hidden;
+}
+section.final-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 50% at 50% 40%, rgba(201,168,76,0.08), transparent 70%);
+  pointer-events: none;
+}
+section.final-cta .inner { position: relative; }
+section.final-cta h2 {
+  max-width: 16ch;
+  margin: 0 auto 20px;
+  text-align: center;
+}
+section.final-cta p {
+  color: var(--steel);
+  font-size: 17px;
+  max-width: 44ch;
+  margin: 0 auto 36px;
+}
+section.final-cta .mono-note {
+  margin-top: 32px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--steel);
+  letter-spacing: 0.06em;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   FOOTER
+   ═══════════════════════════════════════════════════════════ */
+footer.site-footer {
+  background: var(--needle);
+  padding: 56px 0 36px;
+  border-top: 1px solid var(--wrap);
+}
+footer.site-footer .wrap {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 40px;
+  align-items: start;
+}
+footer .foot-brand .wordmark {
+  font-size: 20px;
+  margin-bottom: 16px;
+  display: block;
+}
+footer .foot-brand p {
+  font-size: 14px;
+  color: var(--steel);
+  max-width: 36ch;
+  line-height: 1.5;
+}
+footer .foot-links {
+  display: flex;
+  gap: 48px;
+}
+footer .foot-links div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+footer .foot-links h4 {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--flash);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+footer .foot-links a {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--steel);
+  letter-spacing: 0.04em;
+  transition: color 0.15s;
+}
+footer .foot-links a:hover { color: var(--flash); }
+footer .foot-fine {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--wrap);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--steel);
+  letter-spacing: 0.04em;
+}
+@media (max-width: 720px) {
+  footer.site-footer .wrap { grid-template-columns: 1fr; }
+  footer .foot-links { flex-direction: column; gap: 28px; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PROTOTYPE TAG
+   ═══════════════════════════════════════════════════════════ */
+.proto-tag {
+  position: fixed;
+  bottom: 16px;
+  left: 16px;
+  background: var(--ink);
+  color: var(--flash);
+  font-family: var(--mono);
+  font-size: 10px;
+  padding: 7px 11px;
+  border-radius: var(--r-sm);
+  letter-spacing: 0.08em;
+  z-index: 100;
+  border: 1px solid var(--flash);
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ NAV ═══════════════ -->
+<header class="nav-bar">
+  <div class="wrap">
+    <a href="/" class="wordmark"><span class="mood">mood</span><span class="swing">swing</span></a>
+    <nav class="links">
+      <a href="#artists">Artists</a>
+      <a href="#how">How It Works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#events">Events</a>
+      <a href="#book" class="btn btn-flash">Book Now</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ═══════════════ HERO: THE ROSTER ═══════════════ -->
+<section class="hero-roster" id="artists">
+  <div class="wrap">
+    <div class="hero-eyebrow">Browse the roster</div>
+
+    <div class="roster">
+      <!-- Artist 1 -->
+      <div class="artist-card">
+        <div class="card-image">
+          <img src="/images/gen/setup-ritual-steel.webp" alt="Reina Voss — sterile setup on steel tray">
+          <div class="styles">
+            <span>Neo-traditional</span>
+            <span>Blackwork</span>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-name">Reina Voss</div>
+          <div class="card-meta">
+            <span>7 yrs</span>
+            <span class="card-rating">&#9733; 4.9</span>
+            <span>203 sessions</span>
+          </div>
+          <a href="#book" class="card-book">Book Reina →</a>
+        </div>
+      </div>
+      <!-- Artist 2 -->
+      <div class="artist-card">
+        <div class="card-image">
+          <img src="/images/gen/flash-wall-amber.webp" alt="Dex Morrow — flash wall under warm lamp">
+          <div class="styles">
+            <span>Fine Line</span>
+            <span>Geometric</span>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-name">Dex Morrow</div>
+          <div class="card-meta">
+            <span>5 yrs</span>
+            <span class="card-rating">&#9733; 4.8</span>
+            <span>147 sessions</span>
+          </div>
+          <a href="#book" class="card-book">Book Dex →</a>
+        </div>
+      </div>
+      <!-- Artist 3 -->
+      <div class="artist-card">
+        <div class="card-image">
+          <img src="/images/gen/needle-macro-ink.webp" alt="Sage Kimura — macro of ink entering skin">
+          <div class="styles">
+            <span>Realism</span>
+            <span>Portraits</span>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-name">Sage Kimura</div>
+          <div class="card-meta">
+            <span>9 yrs</span>
+            <span class="card-rating">&#9733; 5.0</span>
+            <span>312 sessions</span>
+          </div>
+          <a href="#book" class="card-book">Book Sage →</a>
+        </div>
+      </div>
+      <!-- Artist 4 -->
+      <div class="artist-card">
+        <div class="card-image">
+          <img src="/images/gen/artist-kit-packed.webp" alt="Jules Torres — travel kit open, ready">
+          <div class="styles">
+            <span>Traditional</span>
+            <span>Color</span>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-name">Jules Torres</div>
+          <div class="card-meta">
+            <span>6 yrs</span>
+            <span class="card-rating">&#9733; 4.7</span>
+            <span>178 sessions</span>
+          </div>
+          <a href="#book" class="card-book">Book Jules →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-text">
+      <h1>Browse artists.<br>Pick your person.<br><em>They come to you.</em></h1>
+      <div class="hero-right">
+        <p>Mood Swing is the platform for mobile tattoo. Vetted artists with 5+ years experience, medical-grade rigs, and a booking system that puts you in control. No shop. No wait. Your space.</p>
+        <div class="ctas">
+          <a href="#book" class="btn btn-flash">Get Inked →</a>
+          <a href="#how" class="btn btn-outline">How It Works</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FLASH WALL DIVIDER ═══════════════ -->
+<div class="img-divider">
+  <img src="/images/gen/flash-wall-amber.webp" alt="Traditional tattoo flash art on studio wall" loading="lazy">
+</div>
+
+<!-- ═══════════════ HOW IT WORKS ═══════════════ -->
+<section class="band" id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-label">How it works</div>
+      <h2>Three steps. <em>Fresh ink.</em></h2>
+      <p class="section-desc">From your phone to your couch in under a week. Every session starts with a brief and ends with aftercare.</p>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Book</h3>
+        <p>Pick your style, size, and placement. Upload references or describe your vision. Browse the roster and choose your artist — or let us match you.</p>
+        <div class="step-detail">Takes 5 minutes</div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>Match</h3>
+        <p>Your artist reviews the brief, sends a custom design for approval, and locks in a date and time. Everything happens before they arrive. No surprises.</p>
+        <div class="step-detail">24–48 hours</div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Ink</h3>
+        <p>A fully equipped mobile studio arrives at your door. Autoclave, single-use needles, professional lighting, adjustable chair. Your living room becomes the studio.</p>
+        <div class="step-detail">Your space, your session</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SETUP RITUAL DIVIDER ═══════════════ -->
+<div class="img-divider">
+  <img src="/images/gen/setup-ritual-steel.webp" alt="Artist preparing sterile equipment tray" loading="lazy">
+</div>
+
+<!-- ═══════════════ THE SETUP (Trust) ═══════════════ -->
+<section class="band" id="setup">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-label">The setup</div>
+      <h2>Not a house call. <em>A studio visit.</em></h2>
+      <p class="section-desc">The #1 question people ask is "is it clean?" Here's the answer — shown, not just said.</p>
+    </div>
+
+    <div class="trust-split">
+      <div>
+        <ul class="trust-list">
+          <li>
+            <div class="trust-icon">01</div>
+            <div>
+              <strong>Hospital-grade sterilization</strong>
+              <span>Autoclave-processed equipment, single-use needles, sealed ink caps, EPA-compliant waste disposal. Same standards as any licensed shop — inspected before every session.</span>
+            </div>
+          </li>
+          <li>
+            <div class="trust-icon">02</div>
+            <div>
+              <strong>Purpose-built mobile rigs</strong>
+              <span>Professional tattoo chair, ring light, independent power supply, stainless steel work surface. We don't improvise — we deploy a complete studio from a purpose-built kit.</span>
+            </div>
+          </li>
+          <li>
+            <div class="trust-icon">03</div>
+            <div>
+              <strong>Your space, your rules</strong>
+              <span>Living room, backyard, hotel suite, office, event venue. You pick the location. We arrive, set up in 20 minutes, and leave it cleaner than we found it.</span>
+            </div>
+          </li>
+          <li>
+            <div class="trust-icon">04</div>
+            <div>
+              <strong>Aftercare included</strong>
+              <span>Premium aftercare kit with every session — second-skin wrap, moisturizer, written care instructions. Follow-up check-in at 2 weeks. We care about the heal.</span>
+            </div>
+          </li>
+        </ul>
+        <div class="trust-badge">
+          <span class="badge-dot"></span>
+          <span>Every Mood Swing artist carries current bloodborne pathogen certification, professional liability insurance, and state-issued tattoo licensure. We verify credentials annually.</span>
+        </div>
+      </div>
+      <div class="trust-image">
+        <img src="/images/gen/artist-kit-packed.webp" alt="Professional mobile tattoo kit, organized" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ PRICING ═══════════════ -->
+<section class="band" id="pricing">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="section-label">Pricing</div>
+      <h2>Transparent. <em>No surprises.</em></h2>
+      <p class="section-desc">No hidden fees. No shop minimum you didn't ask for. Mobile convenience fee is built into the price — what you see is what you pay.</p>
+    </div>
+
+    <div class="pricing-tiers">
+      <div class="price-card">
+        <div class="tier-label">Small</div>
+        <div class="tier-name">Quick Ink</div>
+        <div class="tier-price">$150<small>— $350</small></div>
+        <p class="tier-desc">Palm-sized or smaller. 1–2 hours. Perfect for first ink, a meaningful symbol, or a detail piece.</p>
+        <ul class="tier-features">
+          <li>Single session, start to finish</li>
+          <li>Custom design included</li>
+          <li>Aftercare kit included</li>
+          <li>15-min setup, 15-min teardown</li>
+        </ul>
+        <div class="tier-cta"><a href="#book">Book a small piece →</a></div>
+      </div>
+
+      <div class="price-card popular">
+        <div class="tier-label">Medium</div>
+        <div class="tier-name">The Session</div>
+        <div class="tier-price">$350<small>— $800</small></div>
+        <p class="tier-desc">Half-sleeve panels, chest pieces, thigh work, shoulder caps. 2–5 hours. The sweet spot for statement pieces.</p>
+        <ul class="tier-features">
+          <li>Extended session time</li>
+          <li>Custom design with revision</li>
+          <li>Premium aftercare kit</li>
+          <li>Dedicated artist consultation</li>
+        </ul>
+        <div class="tier-cta"><a href="#book">Book a session →</a></div>
+      </div>
+
+      <div class="price-card">
+        <div class="tier-label">Large / Custom</div>
+        <div class="tier-name">The Project</div>
+        <div class="tier-price">$800<small>+</small></div>
+        <p class="tier-desc">Full sleeves, back pieces, multi-session projects. Custom quote after artist consultation. This is the long game.</p>
+        <ul class="tier-features">
+          <li>Multi-session planning</li>
+          <li>Detailed design collaboration</li>
+          <li>Priority artist scheduling</li>
+          <li>Progress documentation</li>
+        </ul>
+        <div class="tier-cta"><a href="#book">Request a quote →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ COUCH SESSION DIVIDER ═══════════════ -->
+<div class="img-divider">
+  <img src="/images/gen/couch-session-warm.webp" alt="Tattoo session on a living room couch" loading="lazy">
+</div>
+
+<!-- ═══════════════ EVENTS ═══════════════ -->
+<section class="band events-section" id="events">
+  <div class="wrap">
+    <div class="events-grid">
+      <div class="events-text">
+        <div class="section-label" style="color:var(--bruise);">Events + parties</div>
+        <h2>Bring the studio to <em>the party.</em></h2>
+        <p class="section-desc">Group sessions, brand activations, bachelor parties, corporate events. We set up a full station — or multiple stations — wherever the event is.</p>
+        <div class="event-types">
+          <div class="event-type">
+            <h4>Private parties</h4>
+            <p>Bachelor/ette, birthdays, friendsgivings. Everyone gets inked, nobody drives anywhere.</p>
+          </div>
+          <div class="event-type">
+            <h4>Brand activations</h4>
+            <p>Pop-up tattoo station at your launch, festival, or retail event. Branded experience, real ink.</p>
+          </div>
+          <div class="event-type">
+            <h4>Corporate team</h4>
+            <p>Team-building that people actually remember. Small pieces, matching designs, shared experience.</p>
+          </div>
+          <div class="event-type">
+            <h4>Group bookings</h4>
+            <p>3+ people, one location, one session. Friends get matching ink. Couples get complementary pieces.</p>
+          </div>
+        </div>
+      </div>
+      <div class="events-image">
+        <img src="/images/gen/party-group-backyard.webp" alt="Group tattoo session at a backyard party" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SERVICE AREA ═══════════════ -->
+<section class="band">
+  <div class="wrap">
+    <div class="area-callout">
+      <div class="area-dot"></div>
+      <p>Currently serving the <strong>Greater Metro area</strong>. Expanding soon. Enter your zip at booking to check coverage.</p>
+      <div class="area-cta">
+        <a href="#book" class="btn btn-outline">Check your area →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FINAL CTA ═══════════════ -->
+<section class="final-cta" id="book">
+  <div class="wrap inner">
+    <div class="section-label" style="justify-content:center;">Ready?</div>
+    <h2>Your ink.<br><em>Your terms.</em></h2>
+    <p>Tell us what you want. Browse the roster, pick your artist, and we'll bring the whole studio to your door.</p>
+    <a href="mailto:hello@moodswing.ink" class="btn btn-flash">Request a Booking →</a>
+    <p class="mono-note">Or book a specific artist from the roster above.</p>
+  </div>
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-brand">
+      <a href="/" class="wordmark"><span class="mood">mood</span><span class="swing">swing</span></a>
+      <p>The platform for mobile tattoo. Vetted artists, medical-grade rigs, your space. Founded by Thomas Moody.</p>
+    </div>
+    <div class="foot-links">
+      <div>
+        <h4>Platform</h4>
+        <a href="#artists">Browse Artists</a>
+        <a href="#how">How It Works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#events">Events</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="#">About</a>
+        <a href="#">For Artists</a>
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <a href="#">Instagram</a>
+        <a href="#">TikTok</a>
+        <a href="mailto:hello@moodswing.ink">hello@moodswing.ink</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="foot-fine">
+      <span>© 2026 Mood Swing · Mobile tattoo platform</span>
+      <span>Designed by Sunserif · sunserif.design</span>
+    </div>
+  </div>
+</footer>
+
+<div class="proto-tag">THE ROSTER · concept 1/5</div>
+
+</body>
+</html>

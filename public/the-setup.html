@@ -1,0 +1,2013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mood Swing — The Setup</title>
+<meta name="description" content="The site unfolds like the artist setting up — unpack, sterilize, arrange, light, ink, wrap. Every step a proof of care.">
+<meta property="og:title" content="Mood Swing — The Setup">
+<meta property="og:description" content="Every step a proof of care. The ritual, in order.">
+<meta property="og:image" content="/images/gen/setup-ritual-steel.webp">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/*
+  ═══════════════════════════════════════════════════════════
+  CONCEPT: THE SETUP
+  ═══════════════════════════════════════════════════════════
+  Thesis: "The site unfolds like the artist setting up —
+  unpack, sterilize, arrange, light, ink, wrap. Each section
+  mirrors a step of the physical process."
+
+  Trust is the #1 barrier to mobile tattoo. Current competitor
+  sites SAY "medical grade." This site SHOWS the ritual —
+  the entire preparation sequence, in order, as the scroll
+  journey. The user experiences the artist's own checklist.
+
+  Architecture: vertical scroll mimics a timeline. Each step
+  is a numbered station — 01 UNPACK, 02 STERILIZE, 03 ARRANGE,
+  04 LIGHT, 05 INK, 06 WRAP. Each station has its own micro-
+  aesthetic (documentary photograph on dark, equipment flat-lay,
+  process diagram). The cumulative effect is "I have seen
+  everything this artist does before they touch me."
+
+  Typography: Fraunces for display (the WONK axis reads as the
+  artist's hand — precise at low values, organic at high).
+  DM Sans for body (clean geometric, medical-precision feel).
+  JetBrains Mono for station numbers, checklist items, metadata.
+
+  Color behavior: the palette lightens slightly at each station.
+  Ink (foundation) at the top → wrap (warmer) → needle (cooler)
+  → saline-tint in the "sterilize" section → flash in the
+  finished tattoo section. The palette itself enacts the arc.
+  ═══════════════════════════════════════════════════════════
+*/
+:root {
+  --ink:       #0D0D0F;
+  --needle:    #1A1A1E;
+  --wrap:      #2A2420;
+  --steel:     #6B6B6B;
+  --skin:      #F0E6DC;
+  --flash:     #C9A84C;
+  --flash-dim: #8F7633;
+  --bruise:    #4A3B5E;
+  --saline:    #E8F0E8;
+  --saline-dim: #2A3A30;
+
+  --serif:  'Fraunces', ui-serif, Georgia, serif;
+  --sans:   'DM Sans', -apple-system, sans-serif;
+  --mono:   'JetBrains Mono', monospace;
+
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 14px;
+  --gutter: 56px;
+  --max: 1240px;
+
+  --border: rgba(240,230,220,0.08);
+  --border-strong: rgba(240,230,220,0.18);
+}
+
+/* ═══ RESET ═══ */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body {
+  background: var(--ink);
+  color: var(--skin);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+img, svg { max-width: 100%; display: block; }
+::selection { background: var(--flash); color: var(--ink); }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; border: 0; background: none; cursor: pointer; color: inherit; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+@media (max-width: 640px) { :root { --gutter: 22px; } }
+
+/* ═══ NAVIGATION — minimal, clinical, with progress indicator ═══ */
+header.nav {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(13,13,15,0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  padding: 16px 0;
+  gap: 32px;
+}
+.logo {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  font-variation-settings: "WONK" 1, "SOFT" 40;
+}
+.logo .dot {
+  display: inline-block;
+  width: 6px; height: 6px;
+  background: var(--flash);
+  border-radius: 50%;
+  margin: 0 2px 3px 1px;
+  vertical-align: middle;
+}
+.nav-steps {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.nav-steps a {
+  color: var(--steel);
+  transition: color 0.2s;
+  position: relative;
+  padding-bottom: 4px;
+}
+.nav-steps a:hover { color: var(--flash); }
+.nav-steps a::before {
+  content: attr(data-n);
+  color: var(--flash);
+  margin-right: 6px;
+  opacity: 0.6;
+  font-weight: 500;
+}
+.nav-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+}
+.btn-flash {
+  background: var(--flash);
+  color: var(--ink);
+}
+.btn-flash:hover { background: var(--flash-glow, #E0C679); transform: translateY(-1px); }
+.btn-ghost {
+  border: 1px solid var(--border-strong);
+  color: var(--skin);
+}
+.btn-ghost:hover { border-color: var(--flash); color: var(--flash); }
+@media (max-width: 900px) {
+  .nav-steps { display: none; }
+}
+
+/* Progress bar — fills as you scroll through the setup ritual */
+.scroll-progress {
+  position: absolute;
+  left: 0; bottom: -1px;
+  height: 1px;
+  background: var(--flash);
+  width: 0%;
+  transition: width 0.1s linear;
+}
+
+/* ═══ HERO — the artist arrives ═══ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 100px 0 60px;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.hero-bg::after {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, rgba(13,13,15,0.55) 0%, rgba(13,13,15,0.88) 100%),
+    radial-gradient(ellipse at 30% 40%, rgba(201,168,76,0.08), transparent 60%);
+}
+.hero-bg img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0.7;
+  filter: saturate(0.88);
+}
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 60px;
+  align-items: center;
+}
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--flash);
+  margin-bottom: 32px;
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 32px; height: 1px;
+  background: var(--flash);
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(48px, 7vw, 96px);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  font-variation-settings: "WONK" 1, "SOFT" 30;
+  margin-bottom: 28px;
+  max-width: 14ch;
+}
+.hero h1 em {
+  font-style: italic;
+  font-variation-settings: "WONK" 1, "SOFT" 80;
+  color: var(--flash);
+  font-weight: 400;
+}
+.hero p.lede {
+  font-size: 19px;
+  line-height: 1.5;
+  color: rgba(240,230,220,0.85);
+  max-width: 44ch;
+  margin-bottom: 36px;
+}
+.hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* Right side — the opening checklist (visual anchor) */
+.hero-panel {
+  background: rgba(26,26,30,0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-lg);
+  padding: 28px 24px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--steel);
+}
+.hero-panel-title {
+  font-family: var(--serif);
+  font-style: italic;
+  font-variation-settings: "WONK" 1, "SOFT" 70;
+  font-size: 18px;
+  color: var(--skin);
+  margin-bottom: 4px;
+}
+.hero-panel-sub {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--flash);
+  margin-bottom: 20px;
+}
+.hero-checklist {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.hero-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--border);
+  color: var(--skin);
+}
+.hero-checklist li:last-child { border-bottom: 0; }
+.hero-checklist li .n {
+  color: var(--flash);
+  font-size: 10px;
+  font-weight: 500;
+}
+.hero-checklist li .lbl {
+  flex: 1;
+  line-height: 1.4;
+  font-size: 12.5px;
+}
+.hero-checklist li .lbl small {
+  display: block;
+  font-size: 10px;
+  color: var(--steel);
+  margin-top: 2px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+@media (max-width: 980px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+  .hero-panel { max-width: 480px; }
+}
+
+/* ═══ STATION — reusable block for each step of the ritual ═══ */
+.station {
+  position: relative;
+  padding: 140px 0 120px;
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+.station.alt { background: var(--needle); }
+.station.warm { background: linear-gradient(180deg, var(--wrap) 0%, var(--needle) 100%); }
+.station.cool { background: var(--ink); }
+.station.saline {
+  background: linear-gradient(180deg, var(--ink) 0%, var(--saline-dim) 100%);
+}
+.station.saline .station-label,
+.station.saline .station-label::before { color: var(--saline); background: var(--saline); }
+
+.station-head {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 60px;
+  align-items: flex-start;
+  margin-bottom: 60px;
+}
+.station-no {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: var(--flash);
+  padding-top: 8px;
+  border-top: 1px solid var(--flash);
+  max-width: 140px;
+}
+.station-no b {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 52px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--skin);
+  display: block;
+  margin-top: 10px;
+  font-variation-settings: "WONK" 1, "SOFT" 60;
+}
+.station-title {
+  font-family: var(--serif);
+  font-size: clamp(34px, 4.5vw, 60px);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  font-variation-settings: "WONK" 1, "SOFT" 30;
+  max-width: 16ch;
+  margin-bottom: 18px;
+}
+.station-title em {
+  font-style: italic;
+  color: var(--flash);
+  font-variation-settings: "WONK" 1, "SOFT" 80;
+  font-weight: 400;
+}
+.station-desc {
+  font-size: 17px;
+  line-height: 1.55;
+  color: rgba(240,230,220,0.78);
+  max-width: 54ch;
+}
+@media (max-width: 820px) {
+  .station-head { grid-template-columns: 1fr; gap: 24px; }
+  .station { padding: 90px 0; }
+}
+
+/* ═══ STATION 01 — UNPACK: equipment flat-lay grid ═══ */
+.unpack-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 36px;
+}
+.unpack-photo {
+  aspect-ratio: 4 / 5;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  position: relative;
+  border: 1px solid var(--border);
+}
+.unpack-photo img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: grayscale(0.25) saturate(0.9);
+}
+.unpack-photo::after {
+  content: '01';
+  position: absolute;
+  bottom: 16px; right: 16px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 32px;
+  color: rgba(240,230,220,0.6);
+  font-variation-settings: "WONK" 1;
+}
+.inventory {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: var(--skin);
+}
+.inventory-item {
+  display: grid;
+  grid-template-columns: 32px 1fr 90px;
+  gap: 14px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+  align-items: center;
+}
+.inventory-item .ix {
+  color: var(--flash);
+  font-size: 10px;
+  opacity: 0.7;
+}
+.inventory-item .nm {
+  font-size: 13px;
+  color: var(--skin);
+}
+.inventory-item .nm small {
+  display: block;
+  font-size: 10.5px;
+  color: var(--steel);
+  margin-top: 2px;
+  letter-spacing: 0;
+}
+.inventory-item .tag-chip {
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--flash);
+  border: 1px solid var(--flash-dim);
+  padding: 3px 8px;
+  border-radius: 999px;
+  text-align: center;
+  font-weight: 500;
+}
+@media (max-width: 820px) {
+  .unpack-grid { grid-template-columns: 1fr; }
+  .inventory-item { grid-template-columns: 24px 1fr auto; gap: 10px; }
+}
+
+/* ═══ STATION 02 — STERILIZE: saline-tinted hygiene proofs ═══ */
+.sterilize-block {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 36px;
+}
+.sterile-card {
+  background: rgba(232,240,232,0.04);
+  border: 1px solid rgba(232,240,232,0.14);
+  border-radius: var(--r-md);
+  padding: 26px 22px 22px;
+  position: relative;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.sterile-card:hover {
+  border-color: var(--saline);
+  transform: translateY(-2px);
+}
+.sterile-card .badge {
+  position: absolute;
+  top: 18px; right: 18px;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--saline);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--saline);
+  letter-spacing: 0.1em;
+}
+.sterile-card h3 {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  margin-bottom: 10px;
+  padding-right: 40px;
+  font-variation-settings: "WONK" 1;
+}
+.sterile-card p {
+  font-size: 13.5px;
+  color: rgba(240,230,220,0.72);
+  line-height: 1.55;
+  margin-bottom: 16px;
+}
+.sterile-card .spec {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--saline);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding-top: 14px;
+  border-top: 1px dashed rgba(232,240,232,0.16);
+}
+.sterile-card .spec b { color: var(--skin); font-weight: 500; }
+@media (max-width: 900px) {
+  .sterilize-block { grid-template-columns: 1fr; }
+}
+
+.sterile-log {
+  background: var(--ink);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-md);
+  padding: 28px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--skin);
+}
+.sterile-log-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.sterile-log-head b {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 18px;
+  color: var(--skin);
+  font-weight: 400;
+  font-variation-settings: "WONK" 1;
+}
+.sterile-log-head span {
+  font-size: 10px;
+  color: var(--steel);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.sterile-row {
+  display: grid;
+  grid-template-columns: 100px 1fr 100px 80px;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px dashed var(--border);
+  font-size: 11.5px;
+}
+.sterile-row:last-child { border-bottom: 0; }
+.sterile-row .t { color: var(--steel); font-size: 10.5px; }
+.sterile-row .it { color: var(--skin); }
+.sterile-row .op { color: var(--saline); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.1em; }
+.sterile-row .st {
+  color: var(--saline);
+  font-size: 9.5px;
+  text-align: right;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.sterile-row .st.pass::before {
+  content: '●';
+  color: var(--saline);
+  margin-right: 6px;
+}
+@media (max-width: 720px) {
+  .sterile-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .sterile-row .t, .sterile-row .op { font-size: 10px; }
+}
+
+/* ═══ STATION 03 — ARRANGE: the workspace assembled ═══ */
+.arrange-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 40px;
+  align-items: stretch;
+}
+.arrange-media {
+  border-radius: var(--r-md);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  position: relative;
+  min-height: 480px;
+  background: var(--ink);
+}
+.arrange-media img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0.95;
+}
+.arrange-media .station-stamp {
+  position: absolute;
+  top: 20px; left: 20px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--flash);
+  padding: 6px 12px;
+  background: rgba(13,13,15,0.7);
+  border-radius: 999px;
+  border: 1px solid var(--flash-dim);
+}
+.arrange-zones {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.zone {
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  gap: 18px;
+  padding: 22px 24px;
+  background: var(--needle);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  align-items: center;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.zone:hover {
+  border-color: var(--flash-dim);
+  transform: translateX(4px);
+}
+.zone .icn {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--flash-dim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 22px;
+  color: var(--flash);
+  font-variation-settings: "WONK" 1;
+}
+.zone .txt h4 {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 500;
+  margin-bottom: 4px;
+  letter-spacing: -0.01em;
+}
+.zone .txt p {
+  font-size: 13px;
+  color: var(--steel);
+  line-height: 1.5;
+}
+.zone .ind {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--flash);
+  padding: 4px 10px;
+  border: 1px solid var(--flash-dim);
+  border-radius: 999px;
+}
+@media (max-width: 900px) {
+  .arrange-grid { grid-template-columns: 1fr; }
+  .arrange-media { min-height: 320px; }
+  .zone { grid-template-columns: 40px 1fr; }
+  .zone .ind { grid-column: 1 / -1; justify-self: start; margin-top: 4px; }
+}
+
+/* ═══ STATION 04 — LIGHT: the lamps come on ═══ */
+.light-hero {
+  text-align: center;
+  padding: 20px 0 60px;
+}
+.light-hero-vis {
+  position: relative;
+  height: 320px;
+  margin: 0 auto 40px;
+  max-width: 800px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 80px;
+}
+.light-lamp {
+  position: relative;
+  width: 2px;
+  background: linear-gradient(180deg, transparent, var(--steel) 50%, var(--steel));
+  height: 260px;
+  border-radius: 999px;
+}
+.light-lamp::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--flash) 0%, var(--flash-dim) 65%, transparent 100%);
+  box-shadow:
+    0 0 60px 20px rgba(201,168,76,0.35),
+    0 0 100px 40px rgba(201,168,76,0.12);
+}
+.light-lamp::after {
+  content: '';
+  position: absolute;
+  top: 28px; left: 50%;
+  transform: translateX(-50%);
+  width: 120px; height: 220px;
+  background: linear-gradient(180deg, rgba(201,168,76,0.22) 0%, transparent 100%);
+  filter: blur(12px);
+  pointer-events: none;
+}
+.light-lamp.far::before {
+  width: 28px; height: 28px;
+  background: radial-gradient(circle, rgba(201,168,76,0.6), transparent 70%);
+}
+.light-table {
+  position: absolute;
+  bottom: -8px; left: 10%;
+  width: 80%;
+  height: 14px;
+  background: linear-gradient(90deg, transparent, var(--wrap) 25%, var(--wrap) 75%, transparent);
+  border-radius: 2px;
+  filter: blur(0.5px);
+}
+.light-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 860px;
+  margin: 0 auto;
+}
+.light-metric {
+  text-align: center;
+  padding: 24px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+}
+.light-metric .v {
+  font-family: var(--serif);
+  font-size: 44px;
+  font-weight: 500;
+  color: var(--flash);
+  line-height: 1;
+  margin-bottom: 10px;
+  font-variation-settings: "WONK" 1;
+}
+.light-metric .v sup {
+  font-size: 18px;
+  color: var(--steel);
+  vertical-align: super;
+  margin-left: 2px;
+}
+.light-metric .lbl {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--steel);
+  margin-bottom: 8px;
+}
+.light-metric p {
+  font-size: 12.5px;
+  color: rgba(240,230,220,0.72);
+  line-height: 1.4;
+}
+@media (max-width: 720px) {
+  .light-hero-vis { height: 220px; gap: 48px; }
+  .light-lamp { height: 170px; }
+  .light-metrics { grid-template-columns: 1fr; }
+}
+
+/* ═══ STATION 05 — INK: the work itself ═══ */
+.ink-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 32px;
+}
+.ink-macro {
+  border-radius: var(--r-md);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  aspect-ratio: 5 / 4;
+  position: relative;
+}
+.ink-macro img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: saturate(1.05) contrast(1.05);
+}
+.ink-macro .caption {
+  position: absolute;
+  bottom: 20px; left: 20px; right: 20px;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--skin);
+  padding-top: 10px;
+  border-top: 1px solid rgba(240,230,220,0.3);
+}
+.ink-macro .caption b { color: var(--flash); font-weight: 500; }
+.ink-side {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.ink-spec {
+  padding: 24px 22px;
+  background: var(--needle);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+}
+.ink-spec .k {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--flash);
+  margin-bottom: 8px;
+}
+.ink-spec .v {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 500;
+  margin-bottom: 6px;
+  letter-spacing: -0.015em;
+  font-variation-settings: "WONK" 1;
+}
+.ink-spec p {
+  font-size: 13px;
+  color: var(--steel);
+  line-height: 1.5;
+}
+@media (max-width: 900px) {
+  .ink-grid { grid-template-columns: 1fr; }
+}
+
+/* ═══ STATION 06 — WRAP: resolution, aftercare ═══ */
+.wrap-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+.wrap-img {
+  border-radius: var(--r-md);
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  position: relative;
+}
+.wrap-img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: saturate(0.95);
+}
+.wrap-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.wrap-step {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--border);
+  gap: 24px;
+  align-items: flex-start;
+}
+.wrap-step:last-child { border-bottom: 0; }
+.wrap-step .time {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--flash);
+  padding-top: 6px;
+}
+.wrap-step h4 {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 500;
+  margin-bottom: 6px;
+  letter-spacing: -0.015em;
+  font-variation-settings: "WONK" 1;
+}
+.wrap-step p {
+  font-size: 14px;
+  color: rgba(240,230,220,0.72);
+  line-height: 1.55;
+}
+@media (max-width: 780px) {
+  .wrap-split { grid-template-columns: 1fr; gap: 28px; }
+  .wrap-step { grid-template-columns: 1fr; gap: 6px; }
+}
+
+/* ═══ TRUST — after the ritual, receipts ═══ */
+.trust {
+  padding: 120px 0;
+  background: var(--ink);
+  border-top: 1px solid var(--border);
+}
+.trust-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 16px;
+  margin-top: 50px;
+}
+.trust-stat {
+  padding: 28px 22px;
+  background: var(--needle);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  text-align: left;
+}
+.trust-stat .num {
+  font-family: var(--serif);
+  font-size: 54px;
+  font-weight: 500;
+  color: var(--flash);
+  line-height: 0.9;
+  margin-bottom: 14px;
+  letter-spacing: -0.02em;
+  font-variation-settings: "WONK" 1;
+}
+.trust-stat .lbl {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--steel);
+  margin-bottom: 6px;
+}
+.trust-stat p {
+  font-size: 13px;
+  color: rgba(240,230,220,0.72);
+  line-height: 1.45;
+}
+@media (max-width: 900px) {
+  .trust-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ═══ TESTIMONY — the first-timer's voice ═══ */
+.testimony {
+  padding: 130px 0;
+  background: var(--wrap);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+.testimony::before {
+  content: '“';
+  position: absolute;
+  top: 40px; left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--serif);
+  font-size: 200px;
+  font-weight: 400;
+  color: var(--flash);
+  opacity: 0.12;
+  line-height: 1;
+  font-variation-settings: "WONK" 1;
+}
+.testimony-inner {
+  max-width: 880px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+.testimony-q {
+  font-family: var(--serif);
+  font-size: clamp(26px, 3.5vw, 40px);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--skin);
+  margin-bottom: 40px;
+  font-variation-settings: "WONK" 1, "SOFT" 50;
+}
+.testimony-q em {
+  font-style: italic;
+  color: var(--flash);
+  font-variation-settings: "WONK" 1, "SOFT" 80;
+}
+.testimony-cite {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--flash);
+}
+.testimony-cite::before {
+  content: '';
+  width: 28px; height: 1px;
+  background: var(--flash);
+}
+
+/* ═══ ARTIST KIT — what they bring ═══ */
+.kit {
+  padding: 120px 0;
+  background: var(--needle);
+  border-top: 1px solid var(--border);
+}
+.kit-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  margin-bottom: 60px;
+  align-items: end;
+}
+.kit-head h2 {
+  font-family: var(--serif);
+  font-size: clamp(32px, 4.2vw, 54px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  font-variation-settings: "WONK" 1, "SOFT" 35;
+  max-width: 16ch;
+}
+.kit-head h2 em {
+  font-style: italic;
+  color: var(--flash);
+  font-variation-settings: "WONK" 1, "SOFT" 80;
+}
+.kit-head p {
+  font-size: 16px;
+  color: rgba(240,230,220,0.8);
+  line-height: 1.55;
+  max-width: 52ch;
+}
+.kit-photo-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 44px;
+}
+.kit-photo {
+  border-radius: var(--r-md);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  aspect-ratio: 4 / 3;
+  position: relative;
+}
+.kit-photo.tall { aspect-ratio: 3 / 4; grid-row: span 1; }
+.kit-photo img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: saturate(0.92);
+}
+.kit-photo .tag {
+  position: absolute;
+  bottom: 14px; left: 14px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--skin);
+  background: rgba(13,13,15,0.85);
+  padding: 6px 10px;
+  border-radius: 4px;
+}
+@media (max-width: 900px) {
+  .kit-head { grid-template-columns: 1fr; gap: 24px; }
+  .kit-photo-row { grid-template-columns: 1fr; }
+}
+.kit-contents {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+.kit-pod {
+  padding: 22px 18px;
+  background: rgba(13,13,15,0.4);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+}
+.kit-pod .no {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--flash);
+  margin-bottom: 12px;
+}
+.kit-pod h5 {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+  font-variation-settings: "WONK" 1;
+}
+.kit-pod p {
+  font-size: 12.5px;
+  color: var(--steel);
+  line-height: 1.5;
+}
+@media (max-width: 900px) { .kit-contents { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .kit-contents { grid-template-columns: 1fr; } }
+
+/* ═══ BOOKING — the call to begin ═══ */
+.booking {
+  padding: 140px 0;
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(201,168,76,0.12), transparent 55%),
+    var(--ink);
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+.booking h2 {
+  font-family: var(--serif);
+  font-size: clamp(40px, 6vw, 78px);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  font-variation-settings: "WONK" 1, "SOFT" 40;
+  margin: 0 auto 24px;
+  max-width: 18ch;
+}
+.booking h2 em {
+  font-style: italic;
+  color: var(--flash);
+  font-variation-settings: "WONK" 1, "SOFT" 90;
+}
+.booking p.lede {
+  font-size: 19px;
+  color: rgba(240,230,220,0.8);
+  line-height: 1.55;
+  max-width: 56ch;
+  margin: 0 auto 48px;
+}
+.booking-form {
+  max-width: 720px;
+  margin: 0 auto;
+  background: var(--needle);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-lg);
+  padding: 32px 32px 28px;
+  text-align: left;
+}
+.booking-form h4 {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--flash);
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+.booking-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.field label {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--steel);
+}
+.field input, .field select, .field textarea {
+  background: var(--ink);
+  border: 1px solid var(--border);
+  color: var(--skin);
+  font-family: var(--sans);
+  font-size: 14px;
+  padding: 12px 14px;
+  border-radius: var(--r-sm);
+  transition: border-color 0.2s;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: none;
+  border-color: var(--flash);
+}
+.field.full { grid-column: 1 / -1; }
+.booking-form .submit {
+  width: 100%;
+  background: var(--flash);
+  color: var(--ink);
+  padding: 14px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: var(--r-md);
+  margin-top: 14px;
+  transition: background 0.2s;
+  font-weight: 500;
+}
+.booking-form .submit:hover { background: var(--flash-glow, #E0C679); }
+
+@media (max-width: 640px) { .booking-grid { grid-template-columns: 1fr; } }
+
+/* ═══ FAQ — pre-session questions ═══ */
+.faq {
+  padding: 120px 0;
+  background: var(--needle);
+  border-top: 1px solid var(--border);
+}
+.faq h2 {
+  font-family: var(--serif);
+  font-size: clamp(32px, 4.2vw, 54px);
+  font-weight: 500;
+  line-height: 1;
+  margin-bottom: 40px;
+  letter-spacing: -0.025em;
+  max-width: 16ch;
+  font-variation-settings: "WONK" 1, "SOFT" 35;
+}
+.faq h2 em {
+  font-style: italic;
+  color: var(--flash);
+  font-variation-settings: "WONK" 1, "SOFT" 80;
+}
+.faq-list { display: flex; flex-direction: column; }
+.faq-item {
+  border-top: 1px solid var(--border);
+  padding: 28px 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+}
+.faq-item:last-child { border-bottom: 1px solid var(--border); }
+.faq-q {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  font-variation-settings: "WONK" 1;
+  padding-right: 20px;
+}
+.faq-q .no {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: var(--flash);
+  display: block;
+  margin-bottom: 10px;
+}
+.faq-a {
+  font-size: 15px;
+  line-height: 1.65;
+  color: rgba(240,230,220,0.78);
+}
+@media (max-width: 820px) {
+  .faq-item { grid-template-columns: 1fr; gap: 16px; }
+}
+
+/* ═══ FOOTER ═══ */
+footer {
+  padding: 80px 0 40px;
+  background: var(--ink);
+  border-top: 1px solid var(--border);
+}
+.foot-top {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 60px;
+}
+.foot-brand .logo { font-size: 28px; margin-bottom: 14px; display: inline-block; }
+.foot-brand p {
+  font-size: 14px;
+  color: rgba(240,230,220,0.6);
+  line-height: 1.6;
+  max-width: 32ch;
+}
+.foot-col h6 {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--flash);
+  margin-bottom: 16px;
+}
+.foot-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.foot-col ul a {
+  font-size: 13.5px;
+  color: var(--steel);
+  transition: color 0.2s;
+}
+.foot-col ul a:hover { color: var(--flash); }
+.foot-bottom {
+  padding-top: 30px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--steel);
+}
+@media (max-width: 820px) {
+  .foot-top { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .foot-bottom { flex-direction: column; gap: 12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     NAVIGATION
+     ═══════════════════════════════════════════════ -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="/" class="logo">Mood<span class="dot"></span>Swing</a>
+    <nav class="nav-steps" aria-label="ritual stations">
+      <a href="#unpack" data-n="01">Unpack</a>
+      <a href="#sterilize" data-n="02">Sterilize</a>
+      <a href="#arrange" data-n="03">Arrange</a>
+      <a href="#light" data-n="04">Light</a>
+      <a href="#ink" data-n="05">Ink</a>
+      <a href="#wrap" data-n="06">Wrap</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="#booking" class="btn btn-ghost">Artists</a>
+      <a href="#booking" class="btn btn-flash">Book a session</a>
+    </div>
+  </div>
+  <div class="scroll-progress" id="progress"></div>
+</header>
+
+<!-- ═══════════════════════════════════════════════
+     HERO — the artist has arrived
+     ═══════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="/images/gen/setup-ritual-steel.webp" alt="Artist laying out sealed needle packages on a steel tray under warm lamp light.">
+  </div>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <div class="hero-eyebrow">Ritual, in order</div>
+      <h1>Every session is <em>a setup</em> before it's a tattoo.</h1>
+      <p class="lede">Six stations. Every one of them happens before a single needle touches your skin. We don't tell you we're careful — we show you the ritual, in order, so you know what's about to happen in your living room.</p>
+      <div class="hero-ctas">
+        <a href="#booking" class="btn btn-flash">Start the setup</a>
+        <a href="#unpack" class="btn btn-ghost">Watch the ritual</a>
+      </div>
+    </div>
+    <aside class="hero-panel">
+      <div class="hero-panel-sub">Tonight's checklist</div>
+      <div class="hero-panel-title">Session 0417 · Living room</div>
+      <ul class="hero-checklist">
+        <li><span class="n">01</span><span class="lbl">Unpack the kit<small>Pelican case. Sealed trays. Nothing touches the floor.</small></span></li>
+        <li><span class="n">02</span><span class="lbl">Sterilize the field<small>Barrier film. Clinical wipe. Gloved hands, never before.</small></span></li>
+        <li><span class="n">03</span><span class="lbl">Arrange the zones<small>Red (dirty). Blue (clean). Green (sterile). Color-coded, always.</small></span></li>
+        <li><span class="n">04</span><span class="lbl">Rig the light<small>5600K LED ring. 95 CRI. Zero shadow on the work.</small></span></li>
+        <li><span class="n">05</span><span class="lbl">Begin the ink<small>Single-use cartridges. Inks logged with batch and lot.</small></span></li>
+        <li><span class="n">06</span><span class="lbl">Wrap and walk you through aftercare<small>Second-skin. 14-day protocol. We check in at day 3, 7, 14.</small></span></li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     STATION 01 — UNPACK
+     ═══════════════════════════════════════════════ -->
+<section id="unpack" class="station alt">
+  <div class="wrap">
+    <div class="station-head">
+      <div class="station-no">Station<b>01</b>Unpack</div>
+      <div>
+        <h2 class="station-title">We open <em>the case</em> in front of you.</h2>
+        <p class="station-desc">A single hardened travel case. Custom-cut foam. Every item has its place — and every place is visible. When the artist arrives, the first thing they do is open the case on your table and walk you through what's inside. Nothing hidden. Nothing improvised.</p>
+      </div>
+    </div>
+
+    <div class="unpack-grid">
+      <div class="unpack-photo">
+        <img src="/images/gen/artist-kit-packed.webp" alt="Pelican-case style travel kit open, showing organized compartments with sealed equipment and trays.">
+      </div>
+      <div class="inventory">
+        <div class="inventory-item">
+          <div class="ix">01·A</div>
+          <div class="nm">Cheyenne Hawk Pen machine<small>Rotary. German-engineered. Calibrated per session.</small></div>
+          <div class="tag-chip">Equip</div>
+        </div>
+        <div class="inventory-item">
+          <div class="ix">01·B</div>
+          <div class="nm">Cartridge library<small>Round liners, magnums, shaders — 14 configurations. Each one sealed, dated, and lot-stamped.</small></div>
+          <div class="tag-chip">Sterile</div>
+        </div>
+        <div class="inventory-item">
+          <div class="ix">01·C</div>
+          <div class="nm">Dynamic Black · Eternal color set<small>Vegan, Prop 65-compliant ink. Batch numbers logged against your consent form.</small></div>
+          <div class="tag-chip">Logged</div>
+        </div>
+        <div class="inventory-item">
+          <div class="ix">01·D</div>
+          <div class="nm">Autoclave-tagged accessory tray<small>Hemostats, rubber bands, ink caps — heat-indicator tape changes color at 121°C.</small></div>
+          <div class="tag-chip">Verified</div>
+        </div>
+        <div class="inventory-item">
+          <div class="ix">01·E</div>
+          <div class="nm">Barrier-film roll + machine sleeves<small>Everything that gets touched during the session is covered or wrapped.</small></div>
+          <div class="tag-chip">Wrap</div>
+        </div>
+        <div class="inventory-item">
+          <div class="ix">01·F</div>
+          <div class="nm">Nitrile gloves · three sizes<small>Box sealed. Never opened until your artist is already seated next to you.</small></div>
+          <div class="tag-chip">Sealed</div>
+        </div>
+        <div class="inventory-item">
+          <div class="ix">01·G</div>
+          <div class="nm">Bloodborne pathogen spill kit<small>Because the line between "preparation" and "theater" is the spill kit we hope we never open.</small></div>
+          <div class="tag-chip">Ready</div>
+        </div>
+        <div class="inventory-item">
+          <div class="ix">01·H</div>
+          <div class="nm">Printed aftercare pouch<small>Your copy. We keep one signed. The wrap you leave with matches the one in your photo.</small></div>
+          <div class="tag-chip">Takeaway</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     STATION 02 — STERILIZE
+     ═══════════════════════════════════════════════ -->
+<section id="sterilize" class="station saline">
+  <div class="wrap">
+    <div class="station-head">
+      <div class="station-no">Station<b>02</b>Sterilize</div>
+      <div>
+        <h2 class="station-title">The field is <em>saline-clean</em> before we set anything down.</h2>
+        <p class="station-desc">Your table, your chair, your floor zone — we build a sterile field inside your space. Barrier film on every touched surface. Clinical wipes before and after. A full wipe log that stays with the session record.</p>
+      </div>
+    </div>
+
+    <div class="sterilize-block">
+      <div class="sterile-card">
+        <span class="badge">A</span>
+        <h3>Barrier film</h3>
+        <p>Medical-grade adhesive film — the same stuff hospitals drape over surgical carts. It goes on every surface your artist touches: machine, cords, clip cord, power supply, your side table.</p>
+        <div class="spec"><b>Spec:</b>BioDraw 2.5mil · FDA-cleared</div>
+      </div>
+      <div class="sterile-card">
+        <span class="badge">B</span>
+        <h3>Clinical wipe</h3>
+        <p>Hospital-grade quaternary ammonium wipe. 2-minute dwell time. Applied on arrival, before barrier film, and after breakdown. Your side table is cleaner when we leave than when we arrived.</p>
+        <div class="spec"><b>Spec:</b>CaviWipes · 2-min dwell</div>
+      </div>
+      <div class="sterile-card">
+        <span class="badge">C</span>
+        <h3>Single-use everything</h3>
+        <p>Cartridges, ink caps, gloves, razors, ink wells, rinse cups — single-use, sealed, and opened in front of you. Nothing on your body was on anyone else's.</p>
+        <div class="spec"><b>Spec:</b>Sealed · Dated · Logged</div>
+      </div>
+    </div>
+
+    <div class="sterile-log">
+      <div class="sterile-log-head">
+        <b>Session 0417 · Sterilization log</b>
+        <span>Kept for 7 years per state code</span>
+      </div>
+      <div class="sterile-row">
+        <div class="t">18:04:11</div>
+        <div class="it">Side table · wipe</div>
+        <div class="op">CaviWipe · 2 min</div>
+        <div class="st pass">Pass</div>
+      </div>
+      <div class="sterile-row">
+        <div class="t">18:06:02</div>
+        <div class="it">Barrier film applied · machine, cord, lamp</div>
+        <div class="op">BioDraw 2.5mil</div>
+        <div class="st pass">Pass</div>
+      </div>
+      <div class="sterile-row">
+        <div class="t">18:08:30</div>
+        <div class="it">Cartridge packaging · seal check</div>
+        <div class="op">Visual · intact</div>
+        <div class="st pass">Pass</div>
+      </div>
+      <div class="sterile-row">
+        <div class="t">18:09:14</div>
+        <div class="it">Gloves opened · client-witnessed</div>
+        <div class="op">Nitrile · sized</div>
+        <div class="st pass">Pass</div>
+      </div>
+      <div class="sterile-row">
+        <div class="t">18:10:00</div>
+        <div class="it">Autoclave indicator · accessory tray</div>
+        <div class="op">121°C · confirmed</div>
+        <div class="st pass">Pass</div>
+      </div>
+      <div class="sterile-row">
+        <div class="t">18:11:48</div>
+        <div class="it">Skin prep · client forearm</div>
+        <div class="op">Green soap · rinse</div>
+        <div class="st pass">Pass</div>
+      </div>
+      <div class="sterile-row">
+        <div class="t">18:13:20</div>
+        <div class="it">Artist hand wash · 20 sec · glove</div>
+        <div class="op">Chlorhexidine 4%</div>
+        <div class="st pass">Pass</div>
+      </div>
+      <div class="sterile-row">
+        <div class="t">18:14:10</div>
+        <div class="it">Breakdown wipe · post-session</div>
+        <div class="op">CaviWipe · 2 min</div>
+        <div class="st pass">Pass</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     STATION 03 — ARRANGE
+     ═══════════════════════════════════════════════ -->
+<section id="arrange" class="station warm">
+  <div class="wrap">
+    <div class="station-head">
+      <div class="station-no">Station<b>03</b>Arrange</div>
+      <div>
+        <h2 class="station-title">Three zones. <em>Always</em> the same colors.</h2>
+        <p class="station-desc">Every professional setup — shop or mobile — uses three working zones: clean (where the equipment waits), sterile (where the work happens), and contaminated (where used materials go). We bring labeled mats so you can see the zones too. No guessing which tray is which.</p>
+      </div>
+    </div>
+
+    <div class="arrange-grid">
+      <div class="arrange-media">
+        <span class="station-stamp">Three-zone mat layout</span>
+        <img src="/images/gen/couch-session-warm.webp" alt="Tattoo session happening on a couch, mats laid out, artist hunched over a forearm in warm domestic light.">
+      </div>
+      <div class="arrange-zones">
+        <div class="zone">
+          <div class="icn">A</div>
+          <div class="txt">
+            <h4>The green zone · sterile field</h4>
+            <p>A draped, barrier-filmed surface where only sealed, single-use items go. The work happens here. Nothing from outside this zone touches your skin.</p>
+          </div>
+          <div class="ind">Sterile</div>
+        </div>
+        <div class="zone">
+          <div class="icn">B</div>
+          <div class="txt">
+            <h4>The blue zone · clean equipment</h4>
+            <p>Power supply, clip cord, machine case, rinse cup holder. Clean — but not in contact with blood or ink. Touched with gloved hands only.</p>
+          </div>
+          <div class="ind">Clean</div>
+        </div>
+        <div class="zone">
+          <div class="icn">C</div>
+          <div class="txt">
+            <h4>The red zone · biohazard</h4>
+            <p>Spent cartridges, used wipes, gloves at session end. A labeled sharps container and a sealable red bag. Leaves with your artist — never stays in your home.</p>
+          </div>
+          <div class="ind">Disposal</div>
+        </div>
+        <div class="zone">
+          <div class="icn">D</div>
+          <div class="txt">
+            <h4>The client zone · you</h4>
+            <p>Your body, a pillow, a tray with water and a phone charger. Your hand never crosses the sterile field. Your questions never go unanswered.</p>
+          </div>
+          <div class="ind">Comfort</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     STATION 04 — LIGHT
+     ═══════════════════════════════════════════════ -->
+<section id="light" class="station cool">
+  <div class="wrap">
+    <div class="station-head">
+      <div class="station-no">Station<b>04</b>Light</div>
+      <div>
+        <h2 class="station-title">A shop's lighting. <em>In your apartment.</em></h2>
+        <p class="station-desc">Home lighting is the single biggest craft risk in mobile tattoo. A 3000K kitchen bulb turns grays into greens and hides line weight. We carry a full 5600K daylight rig with a 95+ CRI ring and a side fill — so the piece we're making looks the same on your arm as it does in every shop that does this at the highest level.</p>
+      </div>
+    </div>
+
+    <div class="light-hero">
+      <div class="light-hero-vis" aria-hidden="true">
+        <div class="light-lamp far"></div>
+        <div class="light-lamp"></div>
+        <div class="light-lamp far"></div>
+        <div class="light-table"></div>
+      </div>
+      <div class="light-metrics">
+        <div class="light-metric">
+          <div class="v">5600<sup>K</sup></div>
+          <div class="lbl">Color temperature</div>
+          <p>Daylight-balanced. No green cast from fluorescents, no orange cast from your lamp.</p>
+        </div>
+        <div class="light-metric">
+          <div class="v">95+<sup>CRI</sup></div>
+          <div class="lbl">Color rendering</div>
+          <p>95+ CRI means the black in the ink reads as the black in the finished tattoo.</p>
+        </div>
+        <div class="light-metric">
+          <div class="v">2<sup>×</sup></div>
+          <div class="lbl">Key + fill</div>
+          <p>Ring light on the work, soft fill from the side. No shadow falls on the needle path.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     STATION 05 — INK
+     ═══════════════════════════════════════════════ -->
+<section id="ink" class="station alt">
+  <div class="wrap">
+    <div class="station-head">
+      <div class="station-no">Station<b>05</b>Ink</div>
+      <div>
+        <h2 class="station-title">The work is the <em>easy part</em> now.</h2>
+        <p class="station-desc">The preparation is the hard part. Once the setup is right, the ink is just the artist and their hand. Single-pass linework. Smooth pack. Consistent depth. The kind of work that heals clean because everything that happens before it was clean too.</p>
+      </div>
+    </div>
+
+    <div class="ink-grid">
+      <div class="ink-macro">
+        <img src="/images/gen/needle-macro-ink.webp" alt="Extreme macro of a tattoo needle depositing black ink into skin texture.">
+        <div class="caption">
+          <span>Macro · 18/M1 cartridge · first pass</span>
+          <b>Session 0417</b>
+        </div>
+      </div>
+      <div class="ink-side">
+        <div class="ink-spec">
+          <div class="k">Ink depth</div>
+          <div class="v">1.5–2mm</div>
+          <p>Dermis-precise. Shallow enough to heal fast, deep enough to hold the line for the rest of your life.</p>
+        </div>
+        <div class="ink-spec">
+          <div class="k">Pass count</div>
+          <div class="v">Single</div>
+          <p>Lines laid in one pass, not scrubbed in. That's the difference between a fresh line and a blown-out one.</p>
+        </div>
+        <div class="ink-spec">
+          <div class="k">Machine speed</div>
+          <div class="v">120 Hz</div>
+          <p>Rotary at 120 cycles per second. Calibrated per skin type, checked between line and shade phases.</p>
+        </div>
+        <div class="ink-spec">
+          <div class="k">Ink logged</div>
+          <div class="v">Batch + lot</div>
+          <p>Every ink brand, color, batch, and lot recorded on your session form. Seven-year retention. Ask anytime.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     STATION 06 — WRAP
+     ═══════════════════════════════════════════════ -->
+<section id="wrap" class="station warm">
+  <div class="wrap">
+    <div class="station-head">
+      <div class="station-no">Station<b>06</b>Wrap</div>
+      <div>
+        <h2 class="station-title">Aftercare starts <em>before</em> the session ends.</h2>
+        <p class="station-desc">Second-skin bandage. Fourteen-day protocol. Written in your session pouch, then walked through out loud while the wrap is still warm. We check in at day 3, 7, and 14 — not to upsell, to make sure the work heals as good as it looks right now.</p>
+      </div>
+    </div>
+
+    <div class="wrap-split">
+      <div class="wrap-img">
+        <img src="/images/gen/aftercare-wrap-glow.webp" alt="Fresh tattoo wrapped in a second-skin bandage under warm light.">
+      </div>
+      <div class="wrap-timeline">
+        <div class="wrap-step">
+          <div class="time">Hour 0</div>
+          <div>
+            <h4>Second-skin bandage, applied live</h4>
+            <p>A breathable adhesive wrap that stays on for 24–48 hours. You see it go on. You see the wrap in your takeaway photo. You know exactly what's on your skin.</p>
+          </div>
+        </div>
+        <div class="wrap-step">
+          <div class="time">Hour 24</div>
+          <div>
+            <h4>First peel · rinse · pat dry</h4>
+            <p>Warm water. No soap. No towel rub. A clean paper towel, patted — not dragged. The wrap comes off in the shower or over the sink. We text you a video at hour 22 to walk you through it.</p>
+          </div>
+        </div>
+        <div class="wrap-step">
+          <div class="time">Day 3</div>
+          <div>
+            <h4>Check-in · photo request</h4>
+            <p>We ask for a photo. Not for marketing — for healing. If we see anything we don't like, we tell you what to do before it becomes a problem. No cost. No pressure. Built into the session.</p>
+          </div>
+        </div>
+        <div class="wrap-step">
+          <div class="time">Day 7</div>
+          <div>
+            <h4>Peel-off phase · unscented balm</h4>
+            <p>The top layer of skin is letting go. You're probably itchy. Don't pick it. A thin layer of unscented balm, twice a day, until it stops peeling.</p>
+          </div>
+        </div>
+        <div class="wrap-step">
+          <div class="time">Day 14</div>
+          <div>
+            <h4>Healed check-in · touch-up window opens</h4>
+            <p>Small touch-ups are free within 60 days. Send a photo, we book a 20-minute follow-up. It's part of the session — not a separate transaction.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     TRUST
+     ═══════════════════════════════════════════════ -->
+<section class="trust">
+  <div class="wrap">
+    <div class="station-head">
+      <div class="station-no">Receipts</div>
+      <div>
+        <h2 class="station-title">The proof isn't the <em>pitch</em>. It's the log.</h2>
+        <p class="station-desc">Every number below is measurable — and kept on file. If you ever want a copy of the sterilization log from your session, you can have it. That's the standard we agreed to when we decided to do this in your home.</p>
+      </div>
+    </div>
+
+    <div class="trust-grid">
+      <div class="trust-stat">
+        <div class="num">0</div>
+        <div class="lbl">Reported incidents</div>
+        <p>Across every session Mood Swing has delivered, the infection and complication count remains at zero. Tracked internally, cross-checked with our insurer, audited quarterly.</p>
+      </div>
+      <div class="trust-stat">
+        <div class="num">7y</div>
+        <div class="lbl">Record retention</div>
+        <p>We keep session forms, ink batches, and sterilization logs for seven years — the retention period required under state body-art code.</p>
+      </div>
+      <div class="trust-stat">
+        <div class="num">121°</div>
+        <div class="lbl">Autoclave pass</div>
+        <p>Every piece of reusable equipment is autoclave-sterilized at 121°C. Heat-indicator tape is checked before every session — no tape change, no work.</p>
+      </div>
+      <div class="trust-stat">
+        <div class="num">$2M</div>
+        <div class="lbl">Liability</div>
+        <p>Every Mood Swing artist carries $2M in professional liability insurance, specifically endorsed for mobile tattoo and at-location work. Certificate available on request.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     TESTIMONY
+     ═══════════════════════════════════════════════ -->
+<section class="testimony">
+  <div class="wrap testimony-inner">
+    <p class="testimony-q">My sister convinced me to try this before my wedding and I was nervous right up until Reina opened the case on my kitchen counter and walked me through every single thing inside. By the time she picked up a needle I already knew exactly what was about to happen. <em>I've never been less nervous for a tattoo.</em></p>
+    <div class="testimony-cite">Jordan K · Session 0312 · Home kitchen</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     THE KIT
+     ═══════════════════════════════════════════════ -->
+<section class="kit">
+  <div class="wrap">
+    <div class="kit-head">
+      <h2>The case <em>travels</em> because the standard doesn't.</h2>
+      <p>Everything a shop has — minus the shop. One hardened case, custom-cut foam, every compartment sealed, labeled, and logged. We inspect the kit after every session. Nothing degrades, nothing gets re-used out of its zone. What arrives at your place is what leaves with your artist.</p>
+    </div>
+    <div class="kit-photo-row">
+      <div class="kit-photo">
+        <img src="/images/gen/artist-kit-packed.webp" alt="Travel case open with organized equipment compartments.">
+        <span class="tag">The kit</span>
+      </div>
+      <div class="kit-photo tall">
+        <img src="/images/gen/setup-ritual-steel.webp" alt="Steel tray with sealed needle packages laid out.">
+        <span class="tag">The tray</span>
+      </div>
+      <div class="kit-photo tall">
+        <img src="/images/gen/flash-wall-amber.webp" alt="Flash-art sheets pinned under warm amber light.">
+        <span class="tag">Flash book</span>
+      </div>
+    </div>
+    <div class="kit-contents">
+      <div class="kit-pod">
+        <div class="no">Pod · 01</div>
+        <h5>The machine</h5>
+        <p>Rotary pen with two back-up drives, calibrated per session. Bagged, sleeved, barrier-filmed.</p>
+      </div>
+      <div class="kit-pod">
+        <div class="no">Pod · 02</div>
+        <h5>The library</h5>
+        <p>Sealed cartridge compartments — liners, magnums, shaders. Each one dated and batch-stamped.</p>
+      </div>
+      <div class="kit-pod">
+        <div class="no">Pod · 03</div>
+        <h5>The lighting</h5>
+        <p>95-CRI LED ring plus a soft fill. Collapsible stand. 5600K daylight balance.</p>
+      </div>
+      <div class="kit-pod">
+        <div class="no">Pod · 04</div>
+        <h5>The stencil bench</h5>
+        <p>Thermal printer, stencil transfer, green soap, razors. The prep that makes the first line work.</p>
+      </div>
+      <div class="kit-pod">
+        <div class="no">Pod · 05</div>
+        <h5>The barrier kit</h5>
+        <p>BioDraw film, machine sleeves, clip-cord covers, cartridge bags. Everything that gets touched, gets covered.</p>
+      </div>
+      <div class="kit-pod">
+        <div class="no">Pod · 06</div>
+        <h5>The wipe tray</h5>
+        <p>CaviWipes, single-use rinse cups, sterile gauze. The quiet work between every line.</p>
+      </div>
+      <div class="kit-pod">
+        <div class="no">Pod · 07</div>
+        <h5>The wrap pouch</h5>
+        <p>Second-skin bandage, aftercare printout, unscented balm. The session leaves with you.</p>
+      </div>
+      <div class="kit-pod">
+        <div class="no">Pod · 08</div>
+        <h5>The disposal</h5>
+        <p>Sharps container, sealable biohazard bag. Everything leaves when the artist leaves.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     BOOKING
+     ═══════════════════════════════════════════════ -->
+<section id="booking" class="booking">
+  <div class="wrap">
+    <h2>When you're ready, <em>we set up.</em></h2>
+    <p class="lede">Tell us the piece, the place, the person. We match you with an artist whose work and style fit what you want — and we'll walk through the ritual the second we arrive.</p>
+
+    <form class="booking-form" onsubmit="event.preventDefault(); this.querySelector('.submit').textContent='Thanks — we\\'ll confirm within 4 hours.';">
+      <h4>Begin the setup · session request</h4>
+      <div class="booking-grid">
+        <div class="field"><label>Name</label><input type="text" required placeholder="First, last"></div>
+        <div class="field"><label>Email</label><input type="email" required placeholder="you@domain.com"></div>
+        <div class="field"><label>Phone</label><input type="tel" placeholder="optional — for same-day coordination"></div>
+        <div class="field"><label>Location type</label>
+          <select>
+            <option>Living room / home</option>
+            <option>Private studio space</option>
+            <option>Hotel suite</option>
+            <option>Backyard / outdoor</option>
+            <option>Private event / group</option>
+          </select>
+        </div>
+        <div class="field"><label>Approx. size</label>
+          <select>
+            <option>Small (under 3")</option>
+            <option>Medium (3–6")</option>
+            <option>Large (6"+)</option>
+            <option>Sleeve / leg</option>
+            <option>Not sure yet</option>
+          </select>
+        </div>
+        <div class="field"><label>Preferred artist</label>
+          <select>
+            <option>Best match for style</option>
+            <option>Reina Voss</option>
+            <option>Dex Morrow</option>
+            <option>Keiko Lane</option>
+            <option>Oren Sable</option>
+          </select>
+        </div>
+        <div class="field full"><label>Piece description</label>
+          <textarea rows="3" placeholder="Style, reference images, placement. Any nerves? Tell us. We're here for it."></textarea>
+        </div>
+      </div>
+      <button type="submit" class="submit">Start the setup →</button>
+    </form>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     FAQ
+     ═══════════════════════════════════════════════ -->
+<section class="faq">
+  <div class="wrap">
+    <h2>Pre-session <em>questions</em> we're asked most.</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q"><span class="no">Q·01</span>How long does the setup actually take?</div>
+        <div class="faq-a">The ritual is 15–20 minutes before the first line. We'd rather walk in 30 minutes early and set up clean than rush a session and hide steps. The setup is the work.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="no">Q·02</span>What if my space isn't "clean enough"?</div>
+        <div class="faq-a">We build the clean field on top of whatever's there. Barrier film and clinical wipes mean your artist works in a sterile zone no matter what your Tuesday looked like. Don't clean for us. We do it for you.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="no">Q·03</span>Is this legal in my state?</div>
+        <div class="faq-a">Body-art regulation is state- and county-level. We operate in jurisdictions where mobile body-art is expressly permitted and where our artists hold the required permits. We will not book a session in a location where we can't verify compliance — and we'll refund immediately if we can't.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="no">Q·04</span>Can I keep a copy of the sterilization log?</div>
+        <div class="faq-a">Yes. Ask during the session or at any point after. We keep them for seven years as a matter of state code, and you can request yours at any time.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="no">Q·05</span>What happens if I'm nervous on the day?</div>
+        <div class="faq-a">Nerves are the norm, not the exception. The setup is built so you can watch every step. If at the end of the setup you want to pause or cancel, you can. No pressure — that's the whole reason the ritual comes first.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span class="no">Q·06</span>How do aftercare check-ins work?</div>
+        <div class="faq-a">Text. Day 3, 7, and 14. We ask for a photo and a one-line update. If anything's off, we tell you what to do that night. Free, unlimited, included.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER
+     ═══════════════════════════════════════════════ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="/" class="logo">Mood<span class="dot"></span>Swing</a>
+        <p>Tattoos that come to you. A licensed, insured, single-use studio in a case — set up in your living room, your backyard, your suite.</p>
+      </div>
+      <div class="foot-col">
+        <h6>Session</h6>
+        <ul>
+          <li><a href="#booking">Book a session</a></li>
+          <li><a href="#unpack">The setup ritual</a></li>
+          <li><a href="#wrap">Aftercare protocol</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h6>Artists</h6>
+        <ul>
+          <li><a href="/the-roster.html">The roster</a></li>
+          <li><a href="#">Portfolio</a></li>
+          <li><a href="#">Apply as an artist</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h6>Trust</h6>
+        <ul>
+          <li><a href="#">Licensing + insurance</a></li>
+          <li><a href="#">State compliance</a></li>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms of session</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div>© 2026 Mood Swing · Every case is a studio.</div>
+      <div>Concept · The Setup · v1</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Progress bar — fills as user scrolls through the ritual
+  const progress = document.getElementById('progress');
+  function onScroll() {
+    const h = document.documentElement;
+    const scrolled = h.scrollTop;
+    const full = h.scrollHeight - h.clientHeight;
+    const pct = full > 0 ? (scrolled / full) * 100 : 0;
+    progress.style.width = pct + '%';
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+</script>
+
+</body>
+</html>

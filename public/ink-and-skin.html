@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mood Swing — Ink & Skin</title>
+<meta name="description" content="Black ink on skin. One material, one surface. The site is as minimal as the act itself.">
+<meta property="og:title" content="Mood Swing — Ink & Skin">
+<meta property="og:description" content="One material. One surface. Everything else is decoration.">
+<meta property="og:image" content="/images/gen/needle-macro-ink.webp">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,300..900,0..100,0..1&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/*
+  ═══════════════════════════════════════════════════════════
+  CONCEPT: INK & SKIN
+  ═══════════════════════════════════════════════════════════
+  Thesis: "Stripped-back, nearly monochrome — the site is as
+  minimal as the act itself. Black ink on skin. Nothing else."
+
+  Tattoo at its core is ONE material on ONE surface. The site
+  should feel that elemental. Where the other concepts add
+  (roster, location sections, ritual stations, event framing),
+  this one subtracts. The restraint IS the argument: we don't
+  need to over-explain. The work is the work.
+
+  This is the most differentiated concept in the pack by a
+  large margin. While The Roster / Your Couch / The Setup /
+  The Party all run dark-mode with gold accents, Ink & Skin
+  inverts: SKIN is the canvas background, INK is the text.
+  The palette becomes the thesis. A reader's first reaction
+  should be "oh — this one feels different." That's the job.
+
+  Typography: Fraunces large-format display (the WONK + SOFT
+  axes treated like a single tattoo line, organic and warm).
+  DM Sans micro for labels. JetBrains Mono for the occasional
+  metadata stamp. Type is the entire interface — there are
+  no boxes, no cards, no bento grids. Only a stack of very
+  large, very quiet marks on a skin-colored page.
+
+  Structure: full-bleed text and image columns. Long vertical
+  rhythm. Occasional hairline rules. The only "accent" is
+  a single flash-gold dot used as a punctuation device.
+  ═══════════════════════════════════════════════════════════
+*/
+:root {
+  --ink:       #0D0D0F;
+  --needle:    #1A1A1E;
+  --wrap:      #2A2420;
+  --steel:     #6B6B6B;
+  --skin:      #F0E6DC;
+  --flash:     #C9A84C;
+  --bruise:    #4A3B5E;
+  --saline:    #E8F0E8;
+
+  --bg: var(--skin);
+  --fg: var(--ink);
+  --mute: #5A4F47;
+  --hair: rgba(13,13,15,0.18);
+  --hair-soft: rgba(13,13,15,0.08);
+
+  --serif:  'Fraunces', ui-serif, Georgia, serif;
+  --sans:   'DM Sans', -apple-system, sans-serif;
+  --mono:   'JetBrains Mono', monospace;
+
+  --r-sm: 4px;
+  --gutter: 48px;
+  --max: 1180px;
+
+  --edge-max: 1560px;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { max-width: 100%; display: block; }
+::selection { background: var(--fg); color: var(--bg); }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; border: 0; background: none; cursor: pointer; color: inherit; }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+.wide { max-width: var(--edge-max); margin: 0 auto; padding: 0 var(--gutter); }
+@media (max-width: 640px) { :root { --gutter: 22px; } }
+
+/* ═══ PAPER TEXTURE — very subtle flash-sheet paper grain ═══ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  mix-blend-mode: multiply;
+  opacity: 0.06;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(13,13,15,0.8) 0.3px, transparent 0.8px),
+    radial-gradient(circle at 70% 60%, rgba(13,13,15,0.6) 0.3px, transparent 0.8px),
+    radial-gradient(circle at 45% 80%, rgba(13,13,15,0.7) 0.3px, transparent 0.8px);
+  background-size: 3px 3px, 5px 5px, 7px 7px;
+}
+
+/* ═══ NAVIGATION — hairline only ═══ */
+header.nav {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: var(--bg);
+  border-bottom: 1px solid var(--hair);
+}
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.logo {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  font-variation-settings: "WONK" 1, "SOFT" 80;
+  color: var(--fg);
+}
+.logo .bullet {
+  display: inline-block;
+  width: 6px; height: 6px;
+  background: var(--flash);
+  border-radius: 50%;
+  margin: 0 4px 3px 3px;
+  vertical-align: middle;
+}
+.nav-links { display: flex; gap: 32px; }
+.nav-links a { color: var(--mute); transition: color 0.2s; }
+.nav-links a:hover { color: var(--fg); }
+.nav-cta {
+  padding: 10px 22px;
+  border: 1px solid var(--fg);
+  border-radius: 999px;
+  color: var(--fg);
+  transition: background 0.2s, color 0.2s;
+}
+.nav-cta:hover { background: var(--fg); color: var(--bg); }
+@media (max-width: 820px) { .nav-links { display: none; } }
+
+/* ═══ HERO — one single mark on a page ═══ */
+.hero {
+  padding: clamp(80px, 14vh, 180px) 0 clamp(80px, 14vh, 180px);
+  position: relative;
+}
+.hero-kicker {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--mute);
+  margin-bottom: 60px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.hero-kicker::before {
+  content: '';
+  width: 40px; height: 1px;
+  background: var(--fg);
+}
+.hero-mark {
+  font-family: var(--serif);
+  font-size: clamp(72px, 14vw, 220px);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  font-variation-settings: "WONK" 1, "SOFT" 30, "opsz" 144;
+  color: var(--fg);
+  max-width: 12ch;
+}
+.hero-mark em {
+  font-style: italic;
+  font-variation-settings: "WONK" 1, "SOFT" 100, "opsz" 144;
+}
+.hero-mark .gold {
+  color: var(--flash);
+  font-style: italic;
+  font-variation-settings: "WONK" 1, "SOFT" 100;
+}
+.hero-after {
+  margin-top: 80px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  max-width: 900px;
+}
+.hero-after p {
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--fg);
+  max-width: 42ch;
+}
+.hero-after p + p { color: var(--mute); }
+@media (max-width: 820px) {
+  .hero-after { grid-template-columns: 1fr; gap: 32px; }
+}
+
+/* ═══ MANIFESTO — a single long statement, typographically measured ═══ */
+.manifesto {
+  border-top: 1px solid var(--fg);
+  border-bottom: 1px solid var(--fg);
+  padding: clamp(80px, 12vh, 160px) 0;
+  background: var(--bg);
+}
+.manifesto-lines {
+  font-family: var(--serif);
+  font-size: clamp(28px, 4vw, 46px);
+  line-height: 1.22;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  font-variation-settings: "WONK" 1, "SOFT" 40, "opsz" 100;
+  max-width: 24ch;
+}
+.manifesto-lines .l {
+  display: block;
+  margin-bottom: 0.35em;
+}
+.manifesto-lines .dim { color: var(--mute); }
+.manifesto-lines .gold { color: var(--flash); font-style: italic; font-variation-settings: "WONK" 1, "SOFT" 90; }
+.manifesto-footnote {
+  margin-top: 60px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mute);
+  max-width: 56ch;
+  line-height: 1.6;
+}
+
+/* ═══ ONE PIECE — single image, enormous, no frame ═══ */
+.one-piece {
+  padding: clamp(60px, 10vh, 120px) 0;
+}
+.one-piece .eye {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mute);
+  margin-bottom: 32px;
+}
+.one-piece figure {
+  margin: 0;
+}
+.one-piece .frame {
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: var(--fg);
+}
+.one-piece .frame img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: saturate(0.9) contrast(1.05);
+}
+.one-piece figcaption {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  padding: 28px 0 0;
+  border-top: 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+.one-piece figcaption b {
+  font-weight: 500;
+  color: var(--fg);
+}
+@media (max-width: 720px) {
+  .one-piece figcaption { grid-template-columns: 1fr; gap: 12px; }
+}
+
+/* ═══ PROCESS — four-step stack, very quiet ═══ */
+.process {
+  border-top: 1px solid var(--hair);
+  padding: clamp(80px, 10vh, 140px) 0;
+}
+.process-title {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--mute);
+  margin-bottom: 40px;
+}
+.process-title::before {
+  content: '//';
+  color: var(--flash);
+  margin-right: 12px;
+}
+.process-row {
+  display: grid;
+  grid-template-columns: 80px 1fr 1fr;
+  gap: 60px;
+  padding: 48px 0;
+  border-top: 1px solid var(--hair);
+  align-items: start;
+}
+.process-row:last-child { border-bottom: 1px solid var(--hair); }
+.process-row .n {
+  font-family: var(--serif);
+  font-size: 48px;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--flash);
+  line-height: 1;
+  font-variation-settings: "WONK" 1, "SOFT" 100, "opsz" 120;
+}
+.process-row h3 {
+  font-family: var(--serif);
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variation-settings: "WONK" 1, "SOFT" 30, "opsz" 100;
+  max-width: 14ch;
+}
+.process-row h3 em {
+  font-style: italic;
+  font-variation-settings: "WONK" 1, "SOFT" 90;
+}
+.process-row p {
+  font-size: 15px;
+  color: var(--mute);
+  line-height: 1.7;
+  max-width: 40ch;
+}
+.process-row p b {
+  color: var(--fg);
+  font-weight: 500;
+}
+@media (max-width: 880px) {
+  .process-row { grid-template-columns: 1fr; gap: 16px; padding: 32px 0; }
+  .process-row .n { font-size: 36px; }
+}
+
+/* ═══ TWO-COLUMN — Ink / Skin — the brand name, visualized ═══ */
+.twocol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 80vh;
+}
+.twocol-side {
+  padding: clamp(60px, 10vh, 140px) clamp(32px, 5vw, 100px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 40px;
+}
+.twocol-ink {
+  background: var(--fg);
+  color: var(--bg);
+  border-right: 1px solid var(--hair);
+}
+.twocol-skin {
+  background: var(--bg);
+  color: var(--fg);
+}
+.twocol-side .ch {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.55;
+}
+.twocol-side h3 {
+  font-family: var(--serif);
+  font-size: clamp(64px, 10vw, 140px);
+  font-weight: 400;
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  font-variation-settings: "WONK" 1, "SOFT" 50, "opsz" 144;
+}
+.twocol-side h3 em {
+  font-style: italic;
+  font-variation-settings: "WONK" 1, "SOFT" 100;
+}
+.twocol-ink h3 em { color: var(--flash); }
+.twocol-skin h3 em { color: var(--flash); }
+.twocol-side p {
+  font-size: 16.5px;
+  line-height: 1.55;
+  max-width: 38ch;
+  opacity: 0.86;
+}
+.twocol-side .metric {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding-top: 20px;
+  border-top: 1px solid rgba(240,230,220,0.18);
+  opacity: 0.7;
+}
+.twocol-skin .metric { border-color: var(--hair); }
+@media (max-width: 820px) {
+  .twocol { grid-template-columns: 1fr; }
+  .twocol-ink { border-right: 0; border-bottom: 1px solid var(--hair-soft); }
+}
+
+/* ═══ ARTISTS — text list only, no photos ═══ */
+.artists {
+  padding: clamp(80px, 12vh, 160px) 0;
+  border-top: 1px solid var(--fg);
+}
+.artists-head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  margin-bottom: 60px;
+  align-items: end;
+}
+.artists-head h2 {
+  font-family: var(--serif);
+  font-size: clamp(44px, 6vw, 84px);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  font-variation-settings: "WONK" 1, "SOFT" 40, "opsz" 120;
+  max-width: 14ch;
+}
+.artists-head h2 em {
+  font-style: italic;
+  color: var(--flash);
+  font-variation-settings: "WONK" 1, "SOFT" 100;
+}
+.artists-head p {
+  font-size: 17px;
+  color: var(--mute);
+  line-height: 1.6;
+  max-width: 42ch;
+}
+.artist-list {
+  border-top: 1px solid var(--fg);
+}
+.artist-row {
+  display: grid;
+  grid-template-columns: 60px 2fr 1.2fr 1.2fr 80px;
+  gap: 24px;
+  padding: 36px 0;
+  border-bottom: 1px solid var(--hair);
+  align-items: baseline;
+  transition: background 0.2s, padding 0.25s;
+  cursor: pointer;
+}
+.artist-row:hover {
+  background: var(--fg);
+  color: var(--bg);
+  padding: 36px 24px;
+}
+.artist-row:hover .a-style,
+.artist-row:hover .a-city { color: rgba(240,230,220,0.75); }
+.artist-row:hover .a-go { color: var(--flash); }
+.artist-row .a-no {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--mute);
+  padding-top: 6px;
+}
+.artist-row:hover .a-no { color: rgba(240,230,220,0.55); }
+.artist-row .a-name {
+  font-family: var(--serif);
+  font-size: clamp(28px, 3.2vw, 44px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  font-variation-settings: "WONK" 1, "SOFT" 30, "opsz" 80;
+}
+.artist-row .a-name em {
+  font-style: italic;
+  font-variation-settings: "WONK" 1, "SOFT" 90;
+}
+.artist-row .a-style {
+  font-size: 13.5px;
+  color: var(--mute);
+  line-height: 1.5;
+}
+.artist-row .a-city {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+.artist-row .a-go {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mute);
+  text-align: right;
+}
+.artist-row .a-go::after { content: ' →'; }
+@media (max-width: 900px) {
+  .artists-head { grid-template-columns: 1fr; gap: 20px; }
+  .artist-row {
+    grid-template-columns: 40px 1fr 60px;
+    row-gap: 10px;
+    padding: 24px 0;
+  }
+  .artist-row .a-style { grid-column: 2 / 4; }
+  .artist-row .a-city { grid-column: 2 / 4; font-size: 10.5px; }
+  .artist-row:hover { padding: 24px 12px; }
+}
+
+/* ═══ CLOSE-UP — single macro image, full-bleed ═══ */
+.bleed {
+  width: 100%;
+  aspect-ratio: 21 / 9;
+  overflow: hidden;
+  background: var(--fg);
+}
+.bleed img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: saturate(0.95) contrast(1.08);
+}
+
+/* ═══ WHAT WE DON'T DO — the anti-feature list ═══ */
+.dont {
+  padding: clamp(80px, 12vh, 160px) 0;
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+}
+.dont-head {
+  font-family: var(--serif);
+  font-size: clamp(40px, 5.5vw, 72px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variation-settings: "WONK" 1, "SOFT" 40, "opsz" 120;
+  max-width: 16ch;
+  margin-bottom: 64px;
+}
+.dont-head em { font-style: italic; color: var(--flash); font-variation-settings: "WONK" 1, "SOFT" 100; }
+.dont-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 80px;
+  row-gap: 24px;
+  font-family: var(--serif);
+  font-size: clamp(22px, 2.4vw, 30px);
+  line-height: 1.25;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  font-variation-settings: "WONK" 1, "SOFT" 30;
+}
+.dont-list li {
+  list-style: none;
+  padding: 20px 0 20px 40px;
+  border-top: 1px solid var(--hair);
+  position: relative;
+}
+.dont-list li::before {
+  content: '×';
+  position: absolute;
+  left: 0; top: 18px;
+  font-size: 28px;
+  color: var(--flash);
+  font-style: italic;
+  font-variation-settings: "WONK" 1, "SOFT" 100;
+}
+.dont-list li small {
+  display: block;
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--mute);
+  margin-top: 6px;
+  max-width: 42ch;
+  line-height: 1.55;
+  letter-spacing: 0;
+}
+@media (max-width: 820px) {
+  .dont-list { grid-template-columns: 1fr; }
+}
+
+/* ═══ PRICING — stripped, three prices on a page ═══ */
+.pricing {
+  padding: clamp(100px, 14vh, 200px) 0;
+}
+.pricing-intro {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--mute);
+  margin-bottom: 24px;
+}
+.pricing-intro::before { content: '//'; color: var(--flash); margin-right: 10px; }
+.pricing h2 {
+  font-family: var(--serif);
+  font-size: clamp(44px, 5.6vw, 76px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variation-settings: "WONK" 1, "SOFT" 40, "opsz" 120;
+  max-width: 18ch;
+  margin-bottom: 56px;
+}
+.pricing h2 em { font-style: italic; color: var(--flash); font-variation-settings: "WONK" 1, "SOFT" 100; }
+.prices {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  border-top: 1px solid var(--fg);
+  border-bottom: 1px solid var(--fg);
+}
+.price {
+  padding: 48px 32px 40px;
+  border-right: 1px solid var(--hair);
+}
+.price:last-child { border-right: 0; }
+.price .lvl {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mute);
+  margin-bottom: 22px;
+}
+.price .n {
+  font-family: var(--serif);
+  font-size: clamp(60px, 7vw, 100px);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  font-variation-settings: "WONK" 1, "SOFT" 30, "opsz" 120;
+  margin-bottom: 10px;
+}
+.price .n sup {
+  font-size: 24px;
+  vertical-align: super;
+  color: var(--mute);
+}
+.price .range {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mute);
+  margin-bottom: 28px;
+}
+.price p {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--fg);
+  margin-bottom: 26px;
+  max-width: 36ch;
+}
+.price .line {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--flash);
+  padding-top: 16px;
+  border-top: 1px solid var(--hair);
+}
+@media (max-width: 900px) {
+  .prices { grid-template-columns: 1fr; }
+  .price { border-right: 0; border-bottom: 1px solid var(--hair); }
+  .price:last-child { border-bottom: 0; }
+}
+
+/* ═══ FIELD NOTE — a quiet quote ═══ */
+.field-note {
+  padding: clamp(100px, 16vh, 220px) 0;
+  border-top: 1px solid var(--hair);
+}
+.field-note p {
+  font-family: var(--serif);
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  font-variation-settings: "WONK" 1, "SOFT" 40, "opsz" 100;
+  max-width: 32ch;
+  color: var(--fg);
+}
+.field-note p em {
+  font-style: italic;
+  color: var(--flash);
+  font-variation-settings: "WONK" 1, "SOFT" 100;
+}
+.field-note cite {
+  display: block;
+  margin-top: 40px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mute);
+  font-style: normal;
+}
+
+/* ═══ BOOK — a quiet form that doesn't overdesign ═══ */
+.book {
+  padding: clamp(80px, 12vh, 160px) 0;
+  border-top: 1px solid var(--fg);
+}
+.book-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+}
+.book-left h2 {
+  font-family: var(--serif);
+  font-size: clamp(44px, 6vw, 88px);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  font-variation-settings: "WONK" 1, "SOFT" 40, "opsz" 120;
+  max-width: 14ch;
+  margin-bottom: 36px;
+}
+.book-left h2 em { font-style: italic; color: var(--flash); font-variation-settings: "WONK" 1, "SOFT" 100; }
+.book-left p {
+  font-size: 16px;
+  color: var(--mute);
+  line-height: 1.65;
+  max-width: 40ch;
+  margin-bottom: 28px;
+}
+.book-contact {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 30px;
+  border-top: 1px solid var(--hair);
+}
+.book-contact span:first-child { color: var(--mute); }
+.book-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.book-form .row {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 24px;
+  align-items: baseline;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--hair);
+}
+.book-form .row:first-child { border-top: 1px solid var(--fg); }
+.book-form label {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+.book-form input,
+.book-form textarea,
+.book-form select {
+  background: transparent;
+  border: 0;
+  color: var(--fg);
+  font-family: var(--serif);
+  font-size: 20px;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  font-variation-settings: "WONK" 1, "SOFT" 30;
+  padding: 4px 0;
+  resize: vertical;
+  outline: none;
+}
+.book-form input::placeholder,
+.book-form textarea::placeholder { color: rgba(13,13,15,0.3); }
+.book-form .submit {
+  margin-top: 36px;
+  align-self: flex-start;
+  padding: 18px 36px;
+  background: var(--fg);
+  color: var(--bg);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  transition: background 0.2s, color 0.2s;
+}
+.book-form .submit:hover { background: var(--flash); color: var(--fg); }
+@media (max-width: 900px) {
+  .book-grid { grid-template-columns: 1fr; gap: 40px; }
+  .book-form .row { grid-template-columns: 1fr; gap: 6px; }
+}
+
+/* ═══ CODA — closing mark on page ═══ */
+.coda {
+  padding: clamp(80px, 12vh, 180px) 0;
+  text-align: center;
+  border-top: 1px solid var(--hair);
+}
+.coda-mark {
+  font-family: var(--serif);
+  font-size: clamp(80px, 18vw, 280px);
+  font-weight: 400;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  font-variation-settings: "WONK" 1, "SOFT" 100, "opsz" 144;
+  font-style: italic;
+  color: var(--fg);
+}
+.coda-mark .gold { color: var(--flash); }
+
+/* ═══ FOOTER ═══ */
+footer {
+  padding: 48px 0 32px;
+  border-top: 1px solid var(--fg);
+  background: var(--bg);
+}
+.foot-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 44px;
+}
+.foot-brand .logo { font-size: 28px; display: inline-block; margin-bottom: 16px; }
+.foot-brand p {
+  font-size: 14px;
+  color: var(--mute);
+  line-height: 1.6;
+  max-width: 36ch;
+}
+.foot-col h6 {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--mute);
+  margin-bottom: 16px;
+}
+.foot-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.foot-col a {
+  font-family: var(--serif);
+  font-size: 16px;
+  color: var(--fg);
+  transition: color 0.2s;
+}
+.foot-col a:hover { color: var(--flash); }
+.foot-bottom {
+  padding-top: 28px;
+  border-top: 1px solid var(--hair);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+@media (max-width: 820px) {
+  .foot-top { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .foot-bottom { flex-direction: column; gap: 12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     NAVIGATION
+     ═══════════════════════════════════════════════ -->
+<header class="nav">
+  <div class="wide nav-inner">
+    <a href="/" class="logo">Mood<span class="bullet"></span>Swing</a>
+    <nav class="nav-links">
+      <a href="#manifesto">Manifesto</a>
+      <a href="#process">Process</a>
+      <a href="#artists">Artists</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#book">Book</a>
+    </nav>
+    <a href="#book" class="nav-cta">Book a session</a>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════════
+     HERO
+     ═══════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-kicker">A tattoo brand, stripped to its elements</div>
+    <h1 class="hero-mark">
+      Ink. Skin. <em>A</em> <span class="gold">room</span> you already trust.
+    </h1>
+    <div class="hero-after">
+      <p>Mood Swing is mobile tattoo, done at the highest standard, inside your home. Nothing more, nothing less. One material on one surface by a person who has done it a thousand times before.</p>
+      <p>We removed the studio. We kept the licensing, the autoclave, the insurance, and the years. The studio was never the work. This is.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     MANIFESTO
+     ═══════════════════════════════════════════════ -->
+<section id="manifesto" class="manifesto">
+  <div class="wrap">
+    <div class="manifesto-lines">
+      <span class="l">A tattoo is one material</span>
+      <span class="l">laid at one depth</span>
+      <span class="l dim">by one hand.</span>
+      <span class="l">The rest is decoration —</span>
+      <span class="l">neon signs, brick walls,</span>
+      <span class="l dim">a counter you pay at.</span>
+      <span class="l">We keep the hand.</span>
+      <span class="l">We keep the material.</span>
+      <span class="l gold">We bring them to you.</span>
+    </div>
+    <div class="manifesto-footnote">
+      Fifty-two thousand people in the United States get a tattoo on any given day. Every one of those sessions requires a steady hand, a clean field, and a few hours of quiet. The shop is the most forgettable part of that experience. We built a studio that fits in a hard case — and left the rest behind.
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     ONE PIECE
+     ═══════════════════════════════════════════════ -->
+<section class="one-piece">
+  <div class="wide">
+    <div class="eye">Session 0417 · Macro · Black ink, clean field</div>
+    <figure>
+      <div class="frame">
+        <img src="/images/gen/needle-macro-ink.webp" alt="Extreme macro of a tattoo needle depositing black ink into skin texture.">
+      </div>
+      <figcaption>
+        <div><b>The mark.</b> Black ink, single pass, 18-magnum, first line.</div>
+        <div>Photographed at 60mm · f/4 · during session · unretouched.</div>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     PROCESS — four quiet rows
+     ═══════════════════════════════════════════════ -->
+<section id="process" class="process">
+  <div class="wrap">
+    <div class="process-title">The entire process, in four sentences</div>
+
+    <div class="process-row">
+      <div class="n">I</div>
+      <div>
+        <h3>You <em>ask.</em></h3>
+      </div>
+      <p>Send a message with what you want. Words or pictures — we read both. We respond within four working hours with an artist match, a quoted range, and a proposed afternoon. <b>No booking deposit until we've talked.</b></p>
+    </div>
+
+    <div class="process-row">
+      <div class="n">II</div>
+      <div>
+        <h3>We <em>arrive.</em></h3>
+      </div>
+      <p>Your artist walks in with a single hard case and a soft bag. The case opens on your table — sealed trays, numbered compartments, a working surface already measured. The room becomes a studio in under twenty minutes.</p>
+    </div>
+
+    <div class="process-row">
+      <div class="n">III</div>
+      <div>
+        <h3>We <em>ink.</em></h3>
+      </div>
+      <p>The work runs the length of the piece. You see it happen. You can stop it, breathe, stand up, come back. No one is waiting behind you. Nobody is timing the chair. <b>The session is yours for as long as it takes.</b></p>
+    </div>
+
+    <div class="process-row">
+      <div class="n">IV</div>
+      <div>
+        <h3>We <em>wrap</em> and leave.</h3>
+      </div>
+      <p>Fresh bandage, a printed aftercare pouch, a photo together. The case closes. The room goes back to being your room. Day 3, day 7, day 14 — we check in. If the work needs a touch-up inside sixty days, we come back, free.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     TWO-COLUMN — INK / SKIN
+     ═══════════════════════════════════════════════ -->
+<section class="twocol">
+  <div class="twocol-side twocol-ink">
+    <div class="ch">Material</div>
+    <h3>Ink.</h3>
+    <p>Vegan, Prop 65-compliant pigment. Black, white, and a curated set of color. Every bottle and batch logged on your session form — seven-year retention, available to you on request, for life.</p>
+    <div class="metric">Dynamic Black · Eternal color · Batch logged</div>
+  </div>
+  <div class="twocol-side twocol-skin">
+    <div class="ch">Surface</div>
+    <h3>Skin.</h3>
+    <p>Yours. Prepped with green soap, rinsed, shaved where needed, photographed before and after. Aftercare starts before the session ends — second-skin bandage on a warm wrap, fourteen days, text check-ins.</p>
+    <div class="metric">Green soap · Barrier film · Fourteen-day protocol</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     ARTISTS — text list only
+     ═══════════════════════════════════════════════ -->
+<section id="artists" class="artists">
+  <div class="wrap">
+    <div class="artists-head">
+      <h2>The <em>people</em> who do the work.</h2>
+      <p>Four artists, six cities between them, a combined forty-one years at the chair. We vetted every portfolio, every license, every insurance certificate. We watched them set up in person before we added them to the roster. You don't browse a directory — you choose from a short list of people we trust to walk into your home.</p>
+    </div>
+    <div class="artist-list">
+      <a href="#" class="artist-row">
+        <span class="a-no">01</span>
+        <span class="a-name">Reina <em>Voss</em></span>
+        <span class="a-style">Fine-line botanical, single-needle portrait, blackwork script. Twelve years at the chair.</span>
+        <span class="a-city">New Orleans · Baton Rouge</span>
+        <span class="a-go">Portfolio</span>
+      </a>
+      <a href="#" class="artist-row">
+        <span class="a-no">02</span>
+        <span class="a-name">Dex <em>Morrow</em></span>
+        <span class="a-style">Neo-traditional, flash-style Americana, bold-line color. Nine years, former apprentice out of Portland.</span>
+        <span class="a-city">Austin · San Antonio</span>
+        <span class="a-go">Portfolio</span>
+      </a>
+      <a href="#" class="artist-row">
+        <span class="a-no">03</span>
+        <span class="a-name">Keiko <em>Lane</em></span>
+        <span class="a-style">Micro-realism, single-needle detail, delicate memorial work. Eleven years, originally based in Osaka.</span>
+        <span class="a-city">Los Angeles · Ojai</span>
+        <span class="a-go">Portfolio</span>
+      </a>
+      <a href="#" class="artist-row">
+        <span class="a-no">04</span>
+        <span class="a-name">Oren <em>Sable</em></span>
+        <span class="a-style">Geometric blackwork, sacred geometry, ornamental pattern. Nine years, fine-art background.</span>
+        <span class="a-city">Brooklyn · Philadelphia</span>
+        <span class="a-go">Portfolio</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     FULL-BLEED CLOSE-UP
+     ═══════════════════════════════════════════════ -->
+<div class="bleed">
+  <img src="/images/gen/aftercare-wrap-glow.webp" alt="Fresh tattoo wrapped in second-skin bandage under warm light.">
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     WHAT WE DON'T DO
+     ═══════════════════════════════════════════════ -->
+<section class="dont">
+  <div class="wrap">
+    <h2 class="dont-head">What Mood Swing <em>doesn't</em> do.</h2>
+    <ul class="dont-list">
+      <li>
+        Walk-ins.
+        <small>Every session is matched, quoted, and scheduled. No mystery about who's in your home.</small>
+      </li>
+      <li>
+        Flash sheets off the wall.
+        <small>Flash is available, but every piece is re-drawn and sized for your placement. No copy-paste.</small>
+      </li>
+      <li>
+        Tipped pricing.
+        <small>Prices are final. The number you're quoted is the number you pay. Tipping isn't a hidden cost.</small>
+      </li>
+      <li>
+        Deposits before we talk.
+        <small>You get a real conversation, a real quote, and a real match — then you decide whether to book.</small>
+      </li>
+      <li>
+        Touch-up upsells.
+        <small>Small touch-ups inside sixty days are included. We'd rather spend an extra hour than send you a new invoice.</small>
+      </li>
+      <li>
+        Sessions in unlicensed jurisdictions.
+        <small>If mobile body-art isn't permitted where you live, we'll tell you up front and refund immediately.</small>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     PRICING
+     ═══════════════════════════════════════════════ -->
+<section id="pricing" class="pricing">
+  <div class="wrap">
+    <div class="pricing-intro">Three tiers. No hidden line items.</div>
+    <h2>Pricing, <em>spoken plainly.</em></h2>
+    <div class="prices">
+      <div class="price">
+        <div class="lvl">Tier · 01</div>
+        <div class="n"><sup>$</sup>150</div>
+        <div class="range">to $350 · small pieces</div>
+        <p>Single-line work under three inches. Tiny letters, small symbols, matching couple pieces. Session under ninety minutes.</p>
+        <div class="line">Includes setup · aftercare · check-ins</div>
+      </div>
+      <div class="price">
+        <div class="lvl">Tier · 02</div>
+        <div class="n"><sup>$</sup>350</div>
+        <div class="range">to $800 · medium pieces</div>
+        <p>Three to six inches, blackwork, fine-line, single-session color. Two to four hours, one artist, one room.</p>
+        <div class="line">Includes setup · aftercare · check-ins</div>
+      </div>
+      <div class="price">
+        <div class="lvl">Tier · 03</div>
+        <div class="n"><sup>$</sup>800</div>
+        <div class="range">and up · large pieces · multi-session</div>
+        <p>Half-sleeve, back, thigh, large custom. Quoted per hour after consult. First consult is free, in your home or on a call.</p>
+        <div class="line">Includes setup · aftercare · check-ins</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     FIELD NOTE
+     ═══════════════════════════════════════════════ -->
+<section class="field-note">
+  <div class="wrap">
+    <p>I've been tattooed in four cities. <em>The quietest session I've ever had was the one in my own kitchen.</em> I could hear the machine. I could hear my dog breathing. I could hear Reina ask if I was okay. That was it.</p>
+    <cite>Noa M · Session 0394 · Uptown kitchen</cite>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     BOOK
+     ═══════════════════════════════════════════════ -->
+<section id="book" class="book">
+  <div class="wrap">
+    <div class="book-grid">
+      <div class="book-left">
+        <h2>Say what you <em>want.</em> We'll write back.</h2>
+        <p>No deposit, no pressure, no chatbot. A real human answers every message — within four working hours, usually less. Tell us what you're thinking, what you're nervous about, what the room looks like. We take it from there.</p>
+        <div class="book-contact">
+          <span>Or write to us directly</span>
+          <span>hello@moodswing.ink</span>
+          <span>+1 504 ███ ████</span>
+        </div>
+      </div>
+      <form class="book-form" onsubmit="event.preventDefault(); this.querySelector('.submit').textContent='thank you — we\\'ll write back';">
+        <div class="row">
+          <label>Name</label>
+          <input type="text" placeholder="First and last" required>
+        </div>
+        <div class="row">
+          <label>Email</label>
+          <input type="email" placeholder="you@domain.com" required>
+        </div>
+        <div class="row">
+          <label>City</label>
+          <input type="text" placeholder="Where are we coming?" required>
+        </div>
+        <div class="row">
+          <label>The piece</label>
+          <textarea rows="3" placeholder="Describe it in a sentence or three. Reference images welcome — include links." required></textarea>
+        </div>
+        <div class="row">
+          <label>Anything else</label>
+          <textarea rows="2" placeholder="Nerves? First tattoo? A partner joining? Tell us."></textarea>
+        </div>
+        <button type="submit" class="submit">Send →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     CODA
+     ═══════════════════════════════════════════════ -->
+<section class="coda">
+  <div class="wrap">
+    <div class="coda-mark">Ink <span class="gold">&amp;</span> Skin.</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER
+     ═══════════════════════════════════════════════ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="/" class="logo">Mood<span class="bullet"></span>Swing</a>
+        <p>A tattoo brand pared back to its two materials. Mobile by choice, not by compromise. Licensed, insured, scheduled, and quiet.</p>
+      </div>
+      <div class="foot-col">
+        <h6>Session</h6>
+        <ul>
+          <li><a href="#book">Book</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#manifesto">Manifesto</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h6>Artists</h6>
+        <ul>
+          <li><a href="#artists">The roster</a></li>
+          <li><a href="#">Portfolio</a></li>
+          <li><a href="#">Apply</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h6>Fine print</h6>
+        <ul>
+          <li><a href="#">Licensing</a></li>
+          <li><a href="#">Insurance</a></li>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div>© 2026 Mood Swing · Ink. Skin. A room you already trust.</div>
+      <div>Concept · Ink &amp; Skin · v1</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
